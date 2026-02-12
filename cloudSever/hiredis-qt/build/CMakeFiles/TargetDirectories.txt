@@ -1,0 +1,7 @@
+D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/hiredis.dir
+D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/hiredis-test.dir
+D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/PACKAGE.dir
+D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/RUN_TESTS.dir
+D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/INSTALL.dir
+D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/ALL_BUILD.dir
+D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/ZERO_CHECK.dir

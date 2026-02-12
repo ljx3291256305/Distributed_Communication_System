@@ -1,0 +1,10 @@
+debug/friendlistwidget.o
+debug/friendmanager.o
+debug/groupchatlist.o
+debug/main.o
+debug/mainwindow.o
+debug/mythread.o
+debug/moc_friendlistwidget.o
+debug/moc_friendmanager.o
+debug/moc_groupchatlist.o
+debug/moc_mainwindow.o

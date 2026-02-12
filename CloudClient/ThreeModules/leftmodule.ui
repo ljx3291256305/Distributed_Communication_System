@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>leftModule</class>
+ <widget class="QWidget" name="leftModule">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>90</width>
+    <height>579</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>90</width>
+    <height>0</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>90</width>
+    <height>16777215</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QHBoxLayout" name="horizontalLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>0</number>
+   </property>
+   <property name="topMargin">
+    <number>0</number>
+   </property>
+   <property name="rightMargin">
+    <number>0</number>
+   </property>
+   <property name="bottomMargin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QWidget" name="SideBar" native="true">
+     <property name="minimumSize">
+      <size>
+       <width>0</width>
+       <height>0</height>
+      </size>
+     </property>
+     <property name="maximumSize">
+      <size>
+       <width>90</width>
+       <height>16777215</height>
+      </size>
+     </property>
+     <property name="font">
+      <font>
+       <pointsize>1</pointsize>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">/* 侧栏容器（QWidget#SideBar） */
+QWidget#SideBar {
+    background-color:#F4F5F5; /* 浅灰白色背景，营造沉稳感 */
+    padding: 10px;             /* 内边距，避免元素贴边 */
+    border-top-left-radius: 15px; /* 左上角圆角，数值可根据需要调整 */
+    border-bottom-left-radius: 15px; /* 左下角圆角，数值可按需调整 */
+    border: 0px solid transparent;
+}
+
+/* 所有按钮（QPushButton）基础样式 */
+QPushButton {
+    background-color: transparent; /* 透明背景，与侧栏融合 */
+    color: #rgb(0, 0, 0);                /* 浅灰文字，保证可读性 */
+    border: none;                  /* 无边框，极简风 */
+    font-size: 16px;
+    padding: 4px 4px;             /* 上下+左右内边距，扩大点击区 */
+    border-radius: 14px;            /* 按钮自身圆角， hover/选中时更柔和 */
+}
+
+/* 按钮 hover 状态（鼠标悬浮） */
+QPushButton:hover {
+    background-color: #E8E8E8; /* 亮蓝色背景，强交互反馈 */
+    color: #FFFFFF;            /* 白色文字，对比更清晰 */
+}
+
+/* 按钮按下状态（可选，增强点击反馈） */
+QPushButton:pressed {
+    background-color: #2980B9; /* 更深的蓝色，模拟“按下”质感 */
+}
+
+/* 按钮选中状态（需代码中用 `setProperty(&quot;selected&quot;, true)` 标记） */
+QPushButton[selected=&quot;true&quot;] {
+    background-color: #1ABC9C; /* 青绿色背景，区分“选中”与“hover” */
+    color: #FFFFFF;
+}
+
+/* 所有标签（QLabel）基础样式 */
+QLabel {
+    color: #ECF0F1;
+    padding: 4px 0; /* 上下内边距，优化文字垂直分布 */
+}
+
+/* 用户名标签（QLabel#UserName）：突出用户身份 */
+QLabel#UserName {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <property name="spacing">
+       <number>14</number>
+      </property>
+      <property name="leftMargin">
+       <number>16</number>
+      </property>
+      <property name="topMargin">
+       <number>9</number>
+      </property>
+      <property name="rightMargin">
+       <number>16</number>
+      </property>
+      <property name="bottomMargin">
+       <number>9</number>
+      </property>
+      <item>
+       <widget class="QPushButton" name="DevBtn">
+        <property name="minimumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>-1</pointsize>
+         </font>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="../pic.qrc">
+          <normaloff>:/Pic_icon/device.svg</normaloff>:/Pic_icon/device.svg</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="InfoBtn">
+        <property name="minimumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="font">
+         <font>
+          <pointsize>-1</pointsize>
+          <weight>50</weight>
+          <bold>false</bold>
+         </font>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="../pic.qrc">
+          <normaloff>:/Pic_icon/msg.svg</normaloff>:/Pic_icon/msg.svg</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="FriendBtn">
+        <property name="minimumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="../pic.qrc">
+          <normaloff>:/Pic_icon/friend.svg</normaloff>:/Pic_icon/friend.svg</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="pushButton">
+        <property name="minimumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="../pic.qrc">
+          <normaloff>:/Pic_icon/file.svg</normaloff>:/Pic_icon/file.svg</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="verticalSpacer_3">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>80</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QPushButton" name="SelfBtn">
+        <property name="minimumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>60</width>
+          <height>60</height>
+         </size>
+        </property>
+        <property name="baseSize">
+         <size>
+          <width>0</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true"/>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="icon">
+         <iconset resource="../pic.qrc">
+          <normaloff>:/Pic_icon/my.svg</normaloff>:/Pic_icon/my.svg</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>30</width>
+          <height>30</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources>
+  <include location="../pic.qrc"/>
+ </resources>
+ <connections/>
+</ui>

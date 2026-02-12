@@ -1,0 +1,7 @@
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/Debug/alloc.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/Debug/async.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/Debug/hiredis.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/Debug/net.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/Debug/read.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/Debug/sds.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/Debug/sockcompat.obj

@@ -1,0 +1,10 @@
+release/friendlistwidget.o
+release/friendmanager.o
+release/groupchatlist.o
+release/main.o
+release/mainwindow.o
+release/mythread.o
+release/moc_friendlistwidget.o
+release/moc_friendmanager.o
+release/moc_groupchatlist.o
+release/moc_mainwindow.o
