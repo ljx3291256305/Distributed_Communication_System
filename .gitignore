@@ -1,0 +1,7 @@
+# Visual Studio 缓存目录
+.vs/
+# 可选：添加其他 VS 相关的无用文件
+*.suo
+*.user
+*.userosscache
+*.sln.docstates

@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/">
+        <file>pic/default_head_pic.png</file>
+        <file>Pic_icon/close.svg</file>
+        <file>Pic_icon/maximize.svg</file>
+        <file>Pic_icon/minimize.svg</file>
+        <file>Pic_icon/file.svg</file>
+        <file>Pic_icon/device.svg</file>
+        <file>Pic_icon/friend.svg</file>
+        <file>Pic_icon/msg.svg</file>
+        <file>Pic_icon/my.svg</file>
+        <file>Pic_icon/find.svg</file>
+        <file>Pic_icon/scan.svg</file>
+        <file>Pic_icon/qq.svg</file>
+    </qresource>
+</RCC>

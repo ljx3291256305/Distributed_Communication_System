@@ -1,0 +1,10 @@
+^D:\DEVELOP_TOOL\REDIS\HIREDIS-MASTER\CMAKELISTS.TXT
+setlocal
+D:\develop_tool\minGW_w64\mingw64\bin\cmake.exe -SD:/develop_tool/Redis/hiredis-master -BD:/develop_tool/Redis/hiredis-master/build --check-stamp-file D:/develop_tool/Redis/hiredis-master/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

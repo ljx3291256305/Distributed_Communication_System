@@ -1,0 +1,7 @@
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/MinSizeRel/alloc.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/MinSizeRel/async.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/MinSizeRel/hiredis.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/MinSizeRel/net.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/MinSizeRel/read.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/MinSizeRel/sds.obj
+D:/develop_tool/Redis/hiredis-master/build/hiredis.dir/MinSizeRel/sockcompat.obj

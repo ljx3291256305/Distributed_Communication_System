@@ -1,0 +1,22 @@
+[
+  {
+    "MOD": 1,
+    "SERV": "UserService"
+  },
+  {
+    "MOD": 2,
+    "SERV": "SearchService"
+  },
+  {
+    "MOD": 3,
+    "SERV": "FriendService"
+  },
+  {
+    "MOD": 4,
+    "SERV": "FileService"
+  },
+  {
+    "MOD": 5,
+    "SERV": "DeviceService"
+  }
+]
