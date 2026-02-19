@@ -1,6 +1,5 @@
 #ifndef MQDEVSTATUSSERVICE_H
 #define MQDEVSTATUSSERVICE_H
-#include "Core/innerdynamicinfo.h"
 #include <QObject>
 #include "WorkServe/mqservcore.h"
 #include "Global/Global.h"

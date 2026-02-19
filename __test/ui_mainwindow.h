@@ -36,8 +36,17 @@ public:
         centralwidget->setObjectName(QString::fromUtf8("centralwidget"));
         pushButton = new QPushButton(centralwidget);
         pushButton->setObjectName(QString::fromUtf8("pushButton"));
-        pushButton->setGeometry(QRect(100, 140, 81, 51));
-        pushButton->setStyleSheet(QString::fromUtf8("QPushButton{color:rgb(85, 255, 0);background:red;border:10px solid blue;border-radius:50px;}"));
+        pushButton->setGeometry(QRect(70, 220, 471, 171));
+        pushButton->setStyleSheet(QString::fromUtf8("QPushButton{\n"
+"	color:rgb(85, 255, 0);\n"
+"	background:rgb(0, 170, 255);\n"
+"	border:5px solid blue;\n"
+"	border-radius:15px;\n"
+"	padding-left:5px;\n"
+"}\n"
+"QPushButton:hover{\n"
+"	color:green;\n"
+"}"));
         MainWindow->setCentralWidget(centralwidget);
         menubar = new QMenuBar(MainWindow);
         menubar->setObjectName(QString::fromUtf8("menubar"));

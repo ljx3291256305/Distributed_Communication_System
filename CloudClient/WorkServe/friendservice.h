@@ -40,9 +40,9 @@ signals:
 
     void GlobalNoticeAddFriendStatus(QJsonObject);
 
-    void sig_add_item(QString id,QString name,GroupChatItem::TYPE type);
+    void sigFriendInfomation(QString id,QString name,QString Text);
 
-    void sig_info_notify(QListWidgetItem * item,QString text);
+
 
 };
 

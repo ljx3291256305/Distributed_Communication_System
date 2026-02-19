@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>442</width>
-    <height>643</height>
+    <height>564</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -18,7 +18,7 @@
   </property>
   <property name="maximumSize">
    <size>
-    <width>447</width>
+    <width>475</width>
     <height>16777215</height>
    </size>
   </property>
@@ -45,13 +45,13 @@
     <widget class="QWidget" name="widget_2" native="true">
      <property name="minimumSize">
       <size>
-       <width>437</width>
+       <width>442</width>
        <height>0</height>
       </size>
      </property>
      <property name="maximumSize">
       <size>
-       <width>442</width>
+       <width>522</width>
        <height>16777215</height>
       </size>
      </property>
@@ -206,15 +206,13 @@ QWidget#HeadSearch {
         </property>
         <property name="styleSheet">
          <string notr="true">
-QStackedWidget#UserAction {
+#UserAction {
     background-color: #F6F6F6;
 }</string>
         </property>
         <property name="currentIndex">
-         <number>0</number>
+         <number>-1</number>
         </property>
-        <widget class="QWidget" name="page"/>
-        <widget class="QWidget" name="page_2"/>
        </widget>
       </item>
      </layout>

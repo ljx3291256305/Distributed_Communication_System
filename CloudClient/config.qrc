@@ -1,5 +1,7 @@
 <RCC>
     <qresource prefix="/">
         <file>Client.config</file>
+        <file>friendCategory.json</file>
+        <file>groupCategory.json</file>
     </qresource>
 </RCC>

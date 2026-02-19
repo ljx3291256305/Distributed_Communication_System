@@ -19,7 +19,7 @@ CXXFLAGS      = -fno-keep-inline-dllexport -g -std=gnu++11 -Wall -W -Wextra -fex
 INCPATH       = -I. -I..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\include -I..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\include\QtWidgets -I..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\include\QtGui -I..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\include\QtANGLE -I..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\include\QtNetwork -I..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\include\QtCore -Idebug -I. -I/include -I..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\win32-g++ 
 LINKER      =        g++
 LFLAGS        =        -Wl,-subsystem,windows -mthreads
-LIBS        =        D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Widgetsd.a D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Guid.a D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Networkd.a D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Cored.a  -lmingw32 D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libqtmaind.a -LC:\openssl\lib -LC:\Utils\my_sql\mysql-5.6.11-winx64\lib -LC:\Utils\postgresql\pgsql\lib -lshell32 
+LIBS        =        -ldwmapi D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Widgetsd.a D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Guid.a D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Networkd.a D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libQt5Cored.a  -lmingw32 D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\libqtmaind.a -LC:\openssl\lib -LC:\Utils\my_sql\mysql-5.6.11-winx64\lib -LC:\Utils\postgresql\pgsql\lib -lshell32 
 QMAKE         = D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\bin\qmake.exe
 IDC           = idc
 IDL           = midl
@@ -666,6 +666,35 @@ debug/moc_mainwindow.cpp: mainwindow.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QTimer \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtimer.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbasictimer.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkAccessManager \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkaccessmanager.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetworkglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetwork-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkrequest.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QSharedDataPointer \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QUrl \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVariant \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVector \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QObject \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslConfiguration \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslconfiguration.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtcpsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qabstractsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslerror.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslcertificate.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcryptographichash.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdatetime.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qssl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QFlags \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMetaType \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkReply \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkreply.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QIODevice \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkRequest \
 		debug/moc_predefs.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/bin/moc.exe
 	D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\bin\moc.exe $(DEFINES) --include D:/VScode_code_information/qt_code/cloudProject/__test/debug/moc_predefs.h -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/win32-g++ -ID:/VScode_code_information/qt_code/cloudProject/__test -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtANGLE -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++ -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++/x86_64-w64-mingw32 -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++/backward -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include-fixed -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/x86_64-w64-mingw32/include mainwindow.h -o debug\moc_mainwindow.cpp
@@ -1259,7 +1288,54 @@ debug/main.o: main.cpp ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_6
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qlabel.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QHBoxLayout \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/QPixmap \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
+		friendmanager.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QListWidget \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qlistwidget.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qlistview.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QStackedWidget \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qstackedwidget.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QStyleOption \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/QPainter \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpainter.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtextoption.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpen.h \
+		mainwindow.h \
+		mythread.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QThread \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qthread.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QTimer \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtimer.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbasictimer.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkAccessManager \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkaccessmanager.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetworkglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetwork-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkrequest.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QSharedDataPointer \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QUrl \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVariant \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVector \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QObject \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslConfiguration \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslconfiguration.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtcpsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qabstractsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslerror.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslcertificate.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcryptographichash.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdatetime.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qssl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QFlags \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMetaType \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkReply \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkreply.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QIODevice \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkRequest
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\main.o main.cpp
 
 debug/mainwindow.o: mainwindow.cpp mainwindow.h \
@@ -1375,8 +1451,36 @@ debug/mainwindow.o: mainwindow.cpp mainwindow.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QTimer \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtimer.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbasictimer.h \
-		ui_mainwindow.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkAccessManager \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkaccessmanager.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetworkglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetwork-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkrequest.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QSharedDataPointer \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QUrl \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVariant \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVector \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QObject \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslConfiguration \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslconfiguration.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtcpsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qabstractsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslerror.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslcertificate.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcryptographichash.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdatetime.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qssl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QFlags \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslPreSharedKeyAuthenticator \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qsslpresharedkeyauthenticator.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMetaType \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkReply \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkreply.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QIODevice \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkRequest \
+		ui_mainwindow.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QApplication \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qapplication.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcoreapplication.h \

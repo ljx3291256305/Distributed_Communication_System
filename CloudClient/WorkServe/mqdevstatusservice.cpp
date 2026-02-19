@@ -1,6 +1,6 @@
 #include "mqdevstatusservice.h"
 #include <QDebug>
-#include "Core/innerdynamicinfo.h"
+//#include "Core/innerdynamicinfo.h"
 MqDevStatusService::MqDevStatusService(QObject *parent) : MqServCore(parent)
 {
     devStatus_work();

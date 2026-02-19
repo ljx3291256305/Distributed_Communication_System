@@ -24,42 +24,30 @@ public:
 
     ~FriendMassager();
 
-    void SetFriendItem(QString HeadPic,QString id,QString Name,int Div);
 
     void InitForUi();
 
-    void InitHandler();
-
-    void linkTcpServiceSignalAndSlot();
+    void linkInner();
 
 private slots:
     void on_FriendInformBtn_clicked();
-
-    //void ActNoticeAddFriendSlot(QJsonObject);
-
-    void on_FlashFriendBtn_clicked();
-
-    void ActFriendListRespond(QJsonArray list);
-
-    void on_FriendTree_itemClicked(QTreeWidgetItem *item, int column);
-
-    void on_FriendTree_customContextMenuRequested(const QPoint &pos);
-
     void on_GroupInformBtn_clicked();
 
+
+    void on_groBtn_clicked();
+    void on_friBtn_clicked();
+
+    void slot_for_FriTree(QString id,QString name);
+
 signals:
-    void Sig_PullFriendList(myuint Type,QJsonObject Body);
-
-    void sig_add_list_item(QString id,QString name,GroupChatItem::TYPE type);
-
     void sig_inform_show(int index);
 
+    void sig_Friendinform_show();
+    void sig_groupinform_show();
+
+    void sig_FChatShow(QString id,QString name);
 private:
     Ui::FriendMassager *ui;
-
-    QMap<myuint,QTreeWidgetItem*>FriendDivideHandler;
-
-    void ReSetFriendTree();
 };
 
 #endif // FRIENDMASSAGER_H

@@ -26,26 +26,7 @@
    <string>Form</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">/* 联系人Widget整体容器 - 深色边框+浅灰内部核心样式 */
-#FriendItem {
-    background-color: #F8F8F8; /* 浅灰色内部背景，干净柔和 */
-    border: 3px solid #999999; /* 深色边框（#999），强化轮廓对比 */
-    border-radius: 6px; /* 适度圆角，平衡硬朗感 */
-    padding: 10px 12px; /* 内边距，避免内容贴边 */
-    transition: all 0.2s ease; /* 平滑过渡，交互更自然 */
-}
-
-/* 鼠标悬浮时 - 强化轮廓和交互反馈 */
-#FriendItem:hover {
-    background-color: #F0F0F0; /* 内部背景加深，突出状态 */
-    border-color: #666666; /* 边框进一步加深（#666），轮廓更醒目 */
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* 轻微阴影，增强立体层次 */
-    cursor: pointer; /* 手型指针，提示可交互 */
-}
-/* 姓名标签 - 仅设置背景透明 */
-QLabel {
-    background: transparent;
-}</string>
+   <string notr="true"/>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="spacing">
@@ -66,7 +47,7 @@ QLabel {
    <item>
     <layout class="QHBoxLayout" name="horizontalLayout">
      <property name="spacing">
-      <number>6</number>
+      <number>16</number>
      </property>
      <property name="leftMargin">
       <number>10</number>
@@ -147,6 +128,7 @@ QLabel {
          </property>
          <property name="font">
           <font>
+           <pointsize>10</pointsize>
            <weight>75</weight>
            <bold>true</bold>
           </font>
@@ -197,17 +179,10 @@ QLabel {
             </font>
            </property>
            <property name="text">
-            <string>签名</string>
+            <string>签名:</string>
            </property>
            <property name="alignment">
             <set>Qt::AlignCenter</set>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="Line" name="line">
-           <property name="orientation">
-            <enum>Qt::Vertical</enum>
            </property>
           </widget>
          </item>

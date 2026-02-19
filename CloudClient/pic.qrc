@@ -12,5 +12,7 @@
         <file>Pic_icon/find.svg</file>
         <file>Pic_icon/scan.svg</file>
         <file>Pic_icon/qq.svg</file>
+        <file>Pic_icon/friendMgr.svg</file>
+        <file>Pic_icon/rightarrow.svg</file>
     </qresource>
 </RCC>
