@@ -6,12 +6,7 @@
 namespace Ui {
 class leftModule;
 }
-enum ACTto{
-    ACT_DEV=0,
-    ACT_INF,
-    ACT_FRIEND,
-    ACT_FILE,
-};
+
 class leftModule : public QWidget
 {
     Q_OBJECT
@@ -30,7 +25,9 @@ private slots:
     void on_pushButton_clicked();
 
 signals:
-    void sig_Side(int act);
+    void sig_devBtn_click();
+    void sig_infoBtn_click();
+    void sig_friendBtn_click();
 
 private:
     Ui::leftModule *ui;

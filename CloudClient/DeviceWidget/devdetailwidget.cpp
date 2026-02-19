@@ -6,7 +6,7 @@
 #include "protocol.h"
 #include "Core/selfinfomgr.h"
 #include "Core/mqttclient.h"
-#include "Core/innerdynamicinfo.h"
+//#include "Core/innerdynamicinfo.h"
 #include "Core/tcpclient.h"
 #include <QDateTime>
 #include <QJsonObject>

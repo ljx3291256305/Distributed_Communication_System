@@ -6,14 +6,14 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1211</width>
-    <height>1085</height>
+    <width>1336</width>
+    <height>1087</height>
    </rect>
   </property>
   <property name="minimumSize">
    <size>
-    <width>1200</width>
-    <height>1000</height>
+    <width>1336</width>
+    <height>1087</height>
    </size>
   </property>
   <property name="maximumSize">
@@ -26,171 +26,200 @@
    <string>Form</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">QWidget#ActionWidget{
-	background-color:#5BB8F2;
-	border-top-left-radius: 10px;    /* 左上角圆角 */
-    border-top-right-radius: 10px;   /* 右上角圆角 */
-    border-bottom-left-radius: 10px; /* 左下角圆角 */
-    border-bottom-right-radius: 10px; /* 右下角圆角 */
-	border: 0px solid transparent;
-}</string>
+   <string notr="true"/>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_4">
    <property name="spacing">
     <number>0</number>
    </property>
    <property name="leftMargin">
-    <number>7</number>
+    <number>0</number>
    </property>
    <property name="topMargin">
-    <number>8</number>
+    <number>0</number>
    </property>
    <property name="rightMargin">
-    <number>7</number>
+    <number>0</number>
    </property>
    <property name="bottomMargin">
-    <number>5</number>
+    <number>0</number>
    </property>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_4">
-     <item>
-      <widget class="QPushButton" name="title">
-       <property name="minimumSize">
-        <size>
-         <width>45</width>
-         <height>45</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>70</width>
-         <height>45</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">#title{ background-color: transparent;
+    <widget class="QWidget" name="titlewidget" native="true">
+     <property name="styleSheet">
+      <string notr="true">#titlewidget
+{
+	background-color: transparent;
+	border-radius: 13px;
+	border: 2px solid rgb(85, 170, 255); /* 2px宽的浅灰色实线边框 */
+	padding: 1px;
+}</string>
+     </property>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <property name="spacing">
+       <number>0</number>
+      </property>
+      <property name="leftMargin">
+       <number>15</number>
+      </property>
+      <property name="rightMargin">
+       <number>15</number>
+      </property>
+      <property name="bottomMargin">
+       <number>15</number>
+      </property>
+      <item>
+       <layout class="QHBoxLayout" name="horizontalLayout_4">
+        <item>
+         <widget class="QPushButton" name="title">
+          <property name="minimumSize">
+           <size>
+            <width>45</width>
+            <height>45</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>70</width>
+            <height>45</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">#title{ background-color: transparent;
     color: white;
     border: none;
     border-radius: 4px;
     font-size: 15px;}</string>
-       </property>
-       <property name="text">
-        <string>Q币</string>
-       </property>
-       <property name="icon">
-        <iconset resource="pic.qrc">
-         <normaloff>:/Pic_icon/qq.svg</normaloff>:/Pic_icon/qq.svg</iconset>
-       </property>
-       <property name="iconSize">
-        <size>
-         <width>42</width>
-         <height>42</height>
-        </size>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="label">
-       <property name="text">
-        <string/>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="Line" name="line">
-       <property name="orientation">
-        <enum>Qt::Vertical</enum>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="label_2">
-       <property name="text">
-        <string>       </string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="HeadPicBtn">
-       <property name="minimumSize">
-        <size>
-         <width>65</width>
-         <height>65</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>65</width>
-         <height>65</height>
-        </size>
-       </property>
-       <property name="layoutDirection">
-        <enum>Qt::LeftToRight</enum>
-       </property>
-       <property name="styleSheet">
-        <string notr="true">/* 头像按钮（QPushButton#HeadPicBtn）：模拟圆形头像容器 */
+          </property>
+          <property name="text">
+           <string>Q币</string>
+          </property>
+          <property name="icon">
+           <iconset resource="pic.qrc">
+            <normaloff>:/Pic_icon/qq.svg</normaloff>:/Pic_icon/qq.svg</iconset>
+          </property>
+          <property name="iconSize">
+           <size>
+            <width>42</width>
+            <height>42</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label">
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_2">
+          <property name="minimumSize">
+           <size>
+            <width>47</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="HeadPicBtn">
+          <property name="minimumSize">
+           <size>
+            <width>65</width>
+            <height>65</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>65</width>
+            <height>65</height>
+           </size>
+          </property>
+          <property name="layoutDirection">
+           <enum>Qt::LeftToRight</enum>
+          </property>
+          <property name="styleSheet">
+           <string notr="true">/* 头像按钮（QPushButton#HeadPicBtn）：模拟圆形头像容器 */
 QPushButton#HeadPicBtn {
     border: 2px solid #3498DB; /* 蓝色边框强调头像区 */
-    border-radius: 20px;        /* 圆形边框，符合头像视觉习惯 */
+    border-radius: 30px;        /* 圆形边框，符合头像视觉习惯 */
     padding: 2px;              /* 边框与内部头像的间距 */
 }</string>
-       </property>
-       <property name="text">
-        <string>头像</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="UserName">
-       <property name="minimumSize">
-        <size>
-         <width>0</width>
-         <height>30</height>
-        </size>
-       </property>
-       <property name="font">
-        <font>
-         <weight>75</weight>
-         <bold>true</bold>
-        </font>
-       </property>
-       <property name="text">
-        <string>用户名</string>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <spacer name="horizontalSpacer">
-       <property name="orientation">
-        <enum>Qt::Horizontal</enum>
-       </property>
-       <property name="sizeHint" stdset="0">
-        <size>
-         <width>507</width>
-         <height>17</height>
-        </size>
-       </property>
-      </spacer>
-     </item>
-     <item>
-      <widget class="QPushButton" name="miniBtn">
-       <property name="minimumSize">
-        <size>
-         <width>40</width>
-         <height>40</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>40</width>
-         <height>40</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true"> #miniBtn {
+          </property>
+          <property name="text">
+           <string>头像</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="label_3">
+          <property name="minimumSize">
+           <size>
+            <width>32</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="UserName">
+          <property name="minimumSize">
+           <size>
+            <width>0</width>
+            <height>30</height>
+           </size>
+          </property>
+          <property name="font">
+           <font>
+            <weight>75</weight>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>用户名</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>507</width>
+            <height>17</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QPushButton" name="miniBtn">
+          <property name="minimumSize">
+           <size>
+            <width>40</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>40</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"> #miniBtn {
     background-color: transparent;
     color: white;
     border: none;
@@ -201,38 +230,38 @@ QPushButton#HeadPicBtn {
  #miniBtn:hover  {
     background-color: #4a6585; /* hover加深，反馈明确 */
 }</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-       <property name="icon">
-        <iconset resource="pic.qrc">
-         <normaloff>:/Pic_icon/minimize.svg</normaloff>:/Pic_icon/minimize.svg</iconset>
-       </property>
-       <property name="iconSize">
-        <size>
-         <width>25</width>
-         <height>25</height>
-        </size>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="maxiBtn">
-       <property name="minimumSize">
-        <size>
-         <width>40</width>
-         <height>40</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>40</width>
-         <height>40</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true"> #maxiBtn {
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="icon">
+           <iconset resource="pic.qrc">
+            <normaloff>:/Pic_icon/minimize.svg</normaloff>:/Pic_icon/minimize.svg</iconset>
+          </property>
+          <property name="iconSize">
+           <size>
+            <width>25</width>
+            <height>25</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="maxiBtn">
+          <property name="minimumSize">
+           <size>
+            <width>40</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>40</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"> #maxiBtn {
     background-color: transparent;
     color: white;
     border: none;
@@ -243,38 +272,38 @@ QPushButton#HeadPicBtn {
  #maxiBtn:hover  {
     background-color: #4a6585; /* hover加深，反馈明确 */
 }</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-       <property name="icon">
-        <iconset resource="pic.qrc">
-         <normaloff>:/Pic_icon/maximize.svg</normaloff>:/Pic_icon/maximize.svg</iconset>
-       </property>
-       <property name="iconSize">
-        <size>
-         <width>25</width>
-         <height>25</height>
-        </size>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="closeBtn">
-       <property name="minimumSize">
-        <size>
-         <width>40</width>
-         <height>40</height>
-        </size>
-       </property>
-       <property name="maximumSize">
-        <size>
-         <width>40</width>
-         <height>40</height>
-        </size>
-       </property>
-       <property name="styleSheet">
-        <string notr="true"> #closeBtn {
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="icon">
+           <iconset resource="pic.qrc">
+            <normaloff>:/Pic_icon/maximize.svg</normaloff>:/Pic_icon/maximize.svg</iconset>
+          </property>
+          <property name="iconSize">
+           <size>
+            <width>25</width>
+            <height>25</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="closeBtn">
+          <property name="minimumSize">
+           <size>
+            <width>40</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="maximumSize">
+           <size>
+            <width>40</width>
+            <height>40</height>
+           </size>
+          </property>
+          <property name="styleSheet">
+           <string notr="true"> #closeBtn {
     background-color: transparent;
     color: white;
     border: none;
@@ -285,537 +314,32 @@ QPushButton#HeadPicBtn {
  #closeBtn:hover  {
     background-color: #4a6585; /* hover加深，反馈明确 */
 }</string>
-       </property>
-       <property name="text">
-        <string/>
-       </property>
-       <property name="icon">
-        <iconset resource="pic.qrc">
-         <normaloff>:/Pic_icon/close.svg</normaloff>:/Pic_icon/close.svg</iconset>
-       </property>
-       <property name="iconSize">
-        <size>
-         <width>25</width>
-         <height>25</height>
-        </size>
-       </property>
-      </widget>
-     </item>
-    </layout>
-   </item>
-   <item>
-    <widget class="QWidget" name="widget" native="true">
-     <layout class="QHBoxLayout" name="horizontalLayout_8">
-      <property name="spacing">
-       <number>0</number>
-      </property>
-      <property name="leftMargin">
-       <number>0</number>
-      </property>
-      <property name="topMargin">
-       <number>0</number>
-      </property>
-      <property name="rightMargin">
-       <number>0</number>
-      </property>
-      <property name="bottomMargin">
-       <number>0</number>
-      </property>
+          </property>
+          <property name="text">
+           <string/>
+          </property>
+          <property name="icon">
+           <iconset resource="pic.qrc">
+            <normaloff>:/Pic_icon/close.svg</normaloff>:/Pic_icon/close.svg</iconset>
+          </property>
+          <property name="iconSize">
+           <size>
+            <width>25</width>
+            <height>25</height>
+           </size>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
       <item>
-       <widget class="QWidget" name="SideBar" native="true">
+       <widget class="Form" name="widget" native="true">
         <property name="minimumSize">
          <size>
           <width>0</width>
-          <height>0</height>
+          <height>999</height>
          </size>
         </property>
-        <property name="maximumSize">
-         <size>
-          <width>90</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <property name="font">
-         <font>
-          <pointsize>1</pointsize>
-         </font>
-        </property>
-        <property name="styleSheet">
-         <string notr="true">/* 侧栏容器（QWidget#SideBar） */
-QWidget#SideBar {
-    background-color:#F4F5F5; /* 浅灰白色背景，营造沉稳感 */
-    padding: 10px;             /* 内边距，避免元素贴边 */
-    border-top-left-radius: 15px; /* 左上角圆角，数值可根据需要调整 */
-    border-bottom-left-radius: 15px; /* 左下角圆角，数值可按需调整 */
-    border: 0px solid transparent;
-}
-
-/* 所有按钮（QPushButton）基础样式 */
-QPushButton {
-    background-color: transparent; /* 透明背景，与侧栏融合 */
-    color: #rgb(0, 0, 0);                /* 浅灰文字，保证可读性 */
-    border: none;                  /* 无边框，极简风 */
-    font-size: 16px;
-    padding: 4px 4px;             /* 上下+左右内边距，扩大点击区 */
-    border-radius: 14px;            /* 按钮自身圆角， hover/选中时更柔和 */
-}
-
-/* 按钮 hover 状态（鼠标悬浮） */
-QPushButton:hover {
-    background-color: #E8E8E8; /* 亮蓝色背景，强交互反馈 */
-    color: #FFFFFF;            /* 白色文字，对比更清晰 */
-}
-
-/* 按钮按下状态（可选，增强点击反馈） */
-QPushButton:pressed {
-    background-color: #2980B9; /* 更深的蓝色，模拟“按下”质感 */
-}
-
-/* 按钮选中状态（需代码中用 `setProperty(&quot;selected&quot;, true)` 标记） */
-QPushButton[selected=&quot;true&quot;] {
-    background-color: #1ABC9C; /* 青绿色背景，区分“选中”与“hover” */
-    color: #FFFFFF;
-}
-
-/* 所有标签（QLabel）基础样式 */
-QLabel {
-    color: #ECF0F1;
-    padding: 4px 0; /* 上下内边距，优化文字垂直分布 */
-}
-
-/* 用户名标签（QLabel#UserName）：突出用户身份 */
-QLabel#UserName {
-    font-size: 15px;
-    font-weight: 500;
-}
-
-</string>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout">
-         <property name="spacing">
-          <number>14</number>
-         </property>
-         <item>
-          <widget class="QPushButton" name="pushButton_2">
-           <property name="minimumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="font">
-            <font>
-             <pointsize>-1</pointsize>
-            </font>
-           </property>
-           <property name="text">
-            <string/>
-           </property>
-           <property name="icon">
-            <iconset resource="pic.qrc">
-             <normaloff>:/Pic_icon/device.svg</normaloff>:/Pic_icon/device.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>30</width>
-             <height>30</height>
-            </size>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="InfoBtn">
-           <property name="minimumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="font">
-            <font>
-             <pointsize>-1</pointsize>
-             <weight>50</weight>
-             <bold>false</bold>
-            </font>
-           </property>
-           <property name="text">
-            <string/>
-           </property>
-           <property name="icon">
-            <iconset resource="pic.qrc">
-             <normaloff>:/Pic_icon/msg.svg</normaloff>:/Pic_icon/msg.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>30</width>
-             <height>30</height>
-            </size>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="FriendBtn">
-           <property name="minimumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="text">
-            <string/>
-           </property>
-           <property name="icon">
-            <iconset resource="pic.qrc">
-             <normaloff>:/Pic_icon/friend.svg</normaloff>:/Pic_icon/friend.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>30</width>
-             <height>30</height>
-            </size>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QPushButton" name="pushButton">
-           <property name="minimumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="text">
-            <string/>
-           </property>
-           <property name="icon">
-            <iconset resource="pic.qrc">
-             <normaloff>:/Pic_icon/file.svg</normaloff>:/Pic_icon/file.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>30</width>
-             <height>30</height>
-            </size>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <spacer name="verticalSpacer_3">
-           <property name="orientation">
-            <enum>Qt::Vertical</enum>
-           </property>
-           <property name="sizeHint" stdset="0">
-            <size>
-             <width>20</width>
-             <height>80</height>
-            </size>
-           </property>
-          </spacer>
-         </item>
-         <item>
-          <widget class="QPushButton" name="SelfBtn">
-           <property name="minimumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>60</width>
-             <height>60</height>
-            </size>
-           </property>
-           <property name="baseSize">
-            <size>
-             <width>0</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="styleSheet">
-            <string notr="true"/>
-           </property>
-           <property name="text">
-            <string/>
-           </property>
-           <property name="icon">
-            <iconset resource="pic.qrc">
-             <normaloff>:/Pic_icon/my.svg</normaloff>:/Pic_icon/my.svg</iconset>
-           </property>
-           <property name="iconSize">
-            <size>
-             <width>30</width>
-             <height>30</height>
-            </size>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item>
-       <widget class="QWidget" name="widget_2" native="true">
-        <property name="minimumSize">
-         <size>
-          <width>437</width>
-          <height>0</height>
-         </size>
-        </property>
-        <property name="maximumSize">
-         <size>
-          <width>442</width>
-          <height>16777215</height>
-         </size>
-        </property>
-        <layout class="QVBoxLayout" name="verticalLayout_3">
-         <property name="spacing">
-          <number>0</number>
-         </property>
-         <property name="leftMargin">
-          <number>0</number>
-         </property>
-         <property name="topMargin">
-          <number>0</number>
-         </property>
-         <property name="rightMargin">
-          <number>0</number>
-         </property>
-         <property name="bottomMargin">
-          <number>0</number>
-         </property>
-         <item>
-          <widget class="QWidget" name="HeadSearch" native="true">
-           <property name="minimumSize">
-            <size>
-             <width>0</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>16777215</width>
-             <height>100</height>
-            </size>
-           </property>
-           <property name="styleSheet">
-            <string notr="true">
-QWidget#HeadSearch {
-    background-color: #F6F6F6; /* 侧栏色#2c3e50 → 浅化后#34495e，同色系过渡 */
-    color: white; /* 文字白色，保持高对比度 */
-}</string>
-           </property>
-           <layout class="QHBoxLayout" name="horizontalLayout">
-            <item>
-             <widget class="MyScanLineEdit" name="HSearchEdit">
-              <property name="styleSheet">
-               <string notr="true">
-#HSearchEdit {
-    background-color: #EAEAEA; /* 白色背景，突出输入区域 */
-    border: 6px solid #rgb(0, 0, 0); /* 深蓝灰色边框（与侧栏同色），贴合风格 */
-    border-radius: 4px;
-    padding: 6px 10px;
-    color: #2c3e50; /* 文字深色，适配白色背景 */
-    placeholder-color: #94a3b8; /* 占位文字浅灰蓝，不突兀 */
-}
-、#HSearchEdit:focus {
-    border-color: #3498db; /* 聚焦时蓝色高亮，增强交互反馈 */
-    outline: none; /* 清除默认外边框，更精致 */
-}</string>
-              </property>
-              <property name="text">
-               <string/>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="ScanBtn">
-              <property name="minimumSize">
-               <size>
-                <width>40</width>
-                <height>40</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>40</width>
-                <height>40</height>
-               </size>
-              </property>
-              <property name="styleSheet">
-               <string notr="true"> #ScanBtn {
-    background-color: #E8E8E8;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
-}
- #ScanBtn:hover  {
-    background-color: #D8D8D8; /* hover加深，反馈明确 */
-}
-</string>
-              </property>
-              <property name="text">
-               <string/>
-              </property>
-              <property name="icon">
-               <iconset resource="pic.qrc">
-                <normaloff>:/Pic_icon/scan.svg</normaloff>:/Pic_icon/scan.svg</iconset>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="FindBtn">
-              <property name="minimumSize">
-               <size>
-                <width>40</width>
-                <height>40</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>40</width>
-                <height>40</height>
-               </size>
-              </property>
-              <property name="styleSheet">
-               <string notr="true"> #FindBtn {
-    background-color: #E8E8E8;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 14px;
- 
-}
- #FindBtn:hover  {
-    background-color: #D8D8D8; /* hover加深，反馈明确 */
-}</string>
-              </property>
-              <property name="text">
-               <string/>
-              </property>
-              <property name="icon">
-               <iconset resource="pic.qrc">
-                <normaloff>:/Pic_icon/find.svg</normaloff>:/Pic_icon/find.svg</iconset>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QStackedWidget" name="UserAction_2">
-           <property name="minimumSize">
-            <size>
-             <width>0</width>
-             <height>0</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>16777215</width>
-             <height>16777215</height>
-            </size>
-           </property>
-           <property name="styleSheet">
-            <string notr="true">
-QStackedWidget#UserAction {
-    background-color: #F6F6F6;
-}</string>
-           </property>
-           <property name="currentIndex">
-            <number>1</number>
-           </property>
-           <widget class="QWidget" name="page"/>
-           <widget class="QWidget" name="page_2"/>
-          </widget>
-         </item>
-        </layout>
-       </widget>
-      </item>
-      <item>
-       <widget class="QWidget" name="rightwig" native="true">
-        <layout class="QVBoxLayout" name="verticalLayout_2">
-         <property name="spacing">
-          <number>0</number>
-         </property>
-         <property name="leftMargin">
-          <number>0</number>
-         </property>
-         <property name="topMargin">
-          <number>0</number>
-         </property>
-         <property name="rightMargin">
-          <number>0</number>
-         </property>
-         <property name="bottomMargin">
-          <number>0</number>
-         </property>
-         <item>
-          <widget class="QWidget" name="headWidget" native="true">
-           <property name="minimumSize">
-            <size>
-             <width>0</width>
-             <height>58</height>
-            </size>
-           </property>
-           <property name="maximumSize">
-            <size>
-             <width>16777215</width>
-             <height>58</height>
-            </size>
-           </property>
-           <property name="styleSheet">
-            <string notr="true">
-QWidget#headWidget {
-    background-color: #34495e; /* 侧栏色#2c3e50 → 浅化后#34495e，同色系过渡 */
-    color: white; /* 文字白色，保持高对比度 */
-border-top-right-radius: 15px; /* 左上角圆角，数值可根据需要调整 */
-    /* 可选：如果需要让圆角生效不受背景裁剪影响，可添加以下属性 */
-    border: 0px solid transparent;
-}</string>
-           </property>
-          </widget>
-         </item>
-         <item>
-          <widget class="QStackedWidget" name="StackMake_2">
-           <property name="styleSheet">
-            <string notr="true">
-QStackedWidget#StackMake_2
-{
-    background-color: #F6F6F6;
-	border-bottom-right-radius: 15px; /* 左下角圆角，数值可按需调整 */
-}</string>
-           </property>
-           <property name="currentIndex">
-            <number>-1</number>
-           </property>
-          </widget>
-         </item>
-        </layout>
        </widget>
       </item>
      </layout>
@@ -825,9 +349,10 @@ QStackedWidget#StackMake_2
  </widget>
  <customwidgets>
   <customwidget>
-   <class>MyScanLineEdit</class>
-   <extends>QLineEdit</extends>
-   <header>myscanlineedit.h</header>
+   <class>Form</class>
+   <extends>QWidget</extends>
+   <header location="global">ThreeModules/Form.h</header>
+   <container>1</container>
   </customwidget>
  </customwidgets>
  <resources>

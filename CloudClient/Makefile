@@ -238,6 +238,7 @@ Makefile: CloudClient.pro ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw7
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/features/yacc.prf \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/features/lex.prf \
 		CloudClient.pro \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5WinExtras.prl \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5Widgets.prl \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5Gui.prl \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5Mqtt.prl \
@@ -421,6 +422,7 @@ Makefile: CloudClient.pro ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw7
 ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/features/yacc.prf:
 ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/features/lex.prf:
 CloudClient.pro:
+../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5WinExtras.prl:
 ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5Widgets.prl:
 ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5Gui.prl:
 ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/lib/Qt5Mqtt.prl:

@@ -9,14 +9,13 @@
 #ifndef UI_FRIENDMASSAGER_H
 #define UI_FRIENDMASSAGER_H
 
+#include <OtherWidget/mytreewidget.h>
 #include <QtCore/QVariant>
+#include <QtGui/QIcon>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
-#include <QtWidgets/QHeaderView>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QSpacerItem>
-#include <QtWidgets/QTabWidget>
-#include <QtWidgets/QTreeWidget>
+#include <QtWidgets/QStackedWidget>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
 
@@ -26,168 +25,255 @@ class Ui_FriendMassager
 {
 public:
     QVBoxLayout *verticalLayout_2;
+    QWidget *topw;
+    QHBoxLayout *horizontalLayout_3;
     QPushButton *FriendMassageBtn;
-    QWidget *InformWidget;
-    QVBoxLayout *verticalLayout;
+    QWidget *midw;
+    QVBoxLayout *verticalLayout_4;
     QPushButton *FriendInformBtn;
     QPushButton *GroupInformBtn;
-    QTabWidget *tabWidget;
-    QWidget *FriendShow;
-    QVBoxLayout *verticalLayout_3;
+    QWidget *loww;
+    QVBoxLayout *verticalLayout;
+    QWidget *tabContainer;
     QHBoxLayout *horizontalLayout;
-    QSpacerItem *horizontalSpacer;
-    QPushButton *FlashFriendBtn;
-    QSpacerItem *horizontalSpacer_2;
-    QTreeWidget *FriendTree;
-    QWidget *ClassShow;
-    QHBoxLayout *horizontalLayout_2;
-    QTreeWidget *GroupTree;
+    QPushButton *friBtn;
+    QPushButton *groBtn;
+    QStackedWidget *stackedWidget;
+    MyTreeWidget *fri;
+    MyTreeWidget *gro;
 
     void setupUi(QWidget *FriendMassager)
     {
         if (FriendMassager->objectName().isEmpty())
             FriendMassager->setObjectName(QString::fromUtf8("FriendMassager"));
-        FriendMassager->resize(490, 585);
-        FriendMassager->setStyleSheet(QString::fromUtf8("#FriendMassager{\n"
-"background-color:rgb(255, 255, 255);\n"
-"}"));
+        FriendMassager->resize(434, 685);
+        FriendMassager->setStyleSheet(QString::fromUtf8(""));
         verticalLayout_2 = new QVBoxLayout(FriendMassager);
         verticalLayout_2->setSpacing(0);
         verticalLayout_2->setObjectName(QString::fromUtf8("verticalLayout_2"));
         verticalLayout_2->setContentsMargins(0, 0, 0, 0);
-        FriendMassageBtn = new QPushButton(FriendMassager);
-        FriendMassageBtn->setObjectName(QString::fromUtf8("FriendMassageBtn"));
-        FriendMassageBtn->setMinimumSize(QSize(0, 40));
-
-        verticalLayout_2->addWidget(FriendMassageBtn);
-
-        InformWidget = new QWidget(FriendMassager);
-        InformWidget->setObjectName(QString::fromUtf8("InformWidget"));
-        verticalLayout = new QVBoxLayout(InformWidget);
-        verticalLayout->setSpacing(1);
-        verticalLayout->setObjectName(QString::fromUtf8("verticalLayout"));
-        verticalLayout->setContentsMargins(2, 0, 2, 0);
-        FriendInformBtn = new QPushButton(InformWidget);
-        FriendInformBtn->setObjectName(QString::fromUtf8("FriendInformBtn"));
-        FriendInformBtn->setMinimumSize(QSize(0, 30));
-        FriendInformBtn->setStyleSheet(QString::fromUtf8("\n"
-"#FriendInformBtn {\n"
-"        background-color: #FFFFFF; /* \347\231\275\350\211\262\350\203\214\346\231\257 */\n"
-"        border: 3px solid #165DFF; /* \345\237\272\347\241\200\350\223\235\350\211\262\350\276\271\346\241\206\357\274\2102px\346\233\264\351\206\222\347\233\256\357\274\211 */\n"
-"        border-radius: 6px; /* \345\234\206\350\247\222\344\274\230\345\214\226\350\247\206\350\247\211 */\n"
-"        font-size: 14px; /* \345\255\227\344\275\223\345\244\247\345\260\217\351\200\202\351\205\215\346\214\211\351\222\256 */\n"
-"        padding: 8px 16px; /* \345\206\205\350\276\271\350\267\235\350\256\251\346\214\211\351\222\256\346\233\264\351\245\261\346\273\241 */\n"
-"        color: #333333; /* \345\255\227\344\275\223\351\242\234\350\211\262\357\274\210\346\267\261\350\211\262\346\230\223\350\257\273\357\274\211 */\n"
-"    }\n"
-"\n"
-"    /* \346\202\254\346\265\256\347\212\266\346\200\201\357\274\232\346\267\261\350\211\262\350\276\271\346\241\206 + \346\265\205\350\223\235\350\211\262\350\203\214"
-                        "\346\231\257 */\n"
-"    #FriendInformBtn:hover {\n"
-"        background-color: #E8F3FF; /* \346\267\241\350\223\235\350\211\262\350\203\214\346\231\257\357\274\210\346\237\224\345\222\214\344\270\215\345\210\272\347\234\274\357\274\211 */\n"
-"        border-color: #0A4CD0; /* \346\267\261\350\211\262\350\276\271\346\241\206\357\274\210\346\257\224\345\237\272\347\241\200\350\211\262\346\267\2612\344\270\252\345\261\202\347\272\247\357\274\211 */\n"
-"        cursor: pointer; /* \351\274\240\346\240\207\345\217\230\346\214\207\351\222\210\357\274\214\346\217\220\347\244\272\345\217\257\347\202\271\345\207\273 */\n"
-"    }\n"
-"\n"
-"    /* \346\214\211\344\270\213\347\212\266\346\200\201\357\274\232\345\212\240\346\267\261\350\203\214\346\231\257 + \350\276\271\346\241\206\345\206\205\351\231\267\346\225\210\346\236\234 */\n"
-"    #FriendInformBtn:pressed {\n"
-"        background-color: #C9E0FF; /* \346\233\264\346\267\261\347\232\204\346\265\205\350\223\235\350\211\262\357\274\210\346\214\211\344\270\213\345\217\215"
-                        "\351\246\210\357\274\211 */\n"
-"        border-color: #083AA8; /* \346\236\201\346\267\261\350\276\271\346\241\206\357\274\210\345\274\272\345\214\226\346\214\211\344\270\213\346\204\237\357\274\211 */\n"
-"        border-style: inset; /* \350\276\271\346\241\206\345\206\205\351\231\267\357\274\210\346\250\241\346\213\237\346\214\211\345\216\213\345\207\271\351\231\267\357\274\211 */\n"
-"        padding: 9px 15px 7px 17px; /* \345\276\256\350\260\203\345\206\205\350\276\271\350\267\235\357\274\214\345\242\236\345\274\272\346\214\211\345\216\213\344\275\215\347\247\273\346\204\237 */\n"
-"    }"));
-
-        verticalLayout->addWidget(FriendInformBtn);
-
-        GroupInformBtn = new QPushButton(InformWidget);
-        GroupInformBtn->setObjectName(QString::fromUtf8("GroupInformBtn"));
-        GroupInformBtn->setMinimumSize(QSize(0, 30));
-        GroupInformBtn->setStyleSheet(QString::fromUtf8("\n"
-"#GroupInformBtn {\n"
-"        background-color: #FFFFFF; /* \347\231\275\350\211\262\350\203\214\346\231\257 */\n"
-"        border: 3px solid #165DFF; /* \345\237\272\347\241\200\350\223\235\350\211\262\350\276\271\346\241\206\357\274\2102px\346\233\264\351\206\222\347\233\256\357\274\211 */\n"
-"        border-radius: 6px; /* \345\234\206\350\247\222\344\274\230\345\214\226\350\247\206\350\247\211 */\n"
-"        font-size: 14px; /* \345\255\227\344\275\223\345\244\247\345\260\217\351\200\202\351\205\215\346\214\211\351\222\256 */\n"
-"        padding: 8px 16px; /* \345\206\205\350\276\271\350\267\235\350\256\251\346\214\211\351\222\256\346\233\264\351\245\261\346\273\241 */\n"
-"        color: #333333; /* \345\255\227\344\275\223\351\242\234\350\211\262\357\274\210\346\267\261\350\211\262\346\230\223\350\257\273\357\274\211 */\n"
-"    }\n"
-"\n"
-"    /* \346\202\254\346\265\256\347\212\266\346\200\201\357\274\232\346\267\261\350\211\262\350\276\271\346\241\206 + \346\265\205\350\223\235\350\211\262\350\203\214"
-                        "\346\231\257 */\n"
-"    #GroupInformBtn:hover {\n"
-"        background-color: #E8F3FF; /* \346\267\241\350\223\235\350\211\262\350\203\214\346\231\257\357\274\210\346\237\224\345\222\214\344\270\215\345\210\272\347\234\274\357\274\211 */\n"
-"        border-color: #0A4CD0; /* \346\267\261\350\211\262\350\276\271\346\241\206\357\274\210\346\257\224\345\237\272\347\241\200\350\211\262\346\267\2612\344\270\252\345\261\202\347\272\247\357\274\211 */\n"
-"        cursor: pointer; /* \351\274\240\346\240\207\345\217\230\346\214\207\351\222\210\357\274\214\346\217\220\347\244\272\345\217\257\347\202\271\345\207\273 */\n"
-"    }\n"
-"\n"
-"    /* \346\214\211\344\270\213\347\212\266\346\200\201\357\274\232\345\212\240\346\267\261\350\203\214\346\231\257 + \350\276\271\346\241\206\345\206\205\351\231\267\346\225\210\346\236\234 */\n"
-"    #GroupInformBtn:pressed {\n"
-"        background-color: #C9E0FF; /* \346\233\264\346\267\261\347\232\204\346\265\205\350\223\235\350\211\262\357\274\210\346\214\211\344\270\213\345\217\215"
-                        "\351\246\210\357\274\211 */\n"
-"        border-color: #083AA8; /* \346\236\201\346\267\261\350\276\271\346\241\206\357\274\210\345\274\272\345\214\226\346\214\211\344\270\213\346\204\237\357\274\211 */\n"
-"        border-style: inset; /* \350\276\271\346\241\206\345\206\205\351\231\267\357\274\210\346\250\241\346\213\237\346\214\211\345\216\213\345\207\271\351\231\267\357\274\211 */\n"
-"        padding: 9px 15px 7px 17px; /* \345\276\256\350\260\203\345\206\205\350\276\271\350\267\235\357\274\214\345\242\236\345\274\272\346\214\211\345\216\213\344\275\215\347\247\273\346\204\237 */\n"
-"    }\n"
+        topw = new QWidget(FriendMassager);
+        topw->setObjectName(QString::fromUtf8("topw"));
+        topw->setStyleSheet(QString::fromUtf8("/* \344\270\273\345\256\271\345\231\250 QWidget \346\240\267\345\274\217\357\274\210\346\267\273\345\212\240\344\270\212\350\276\271\347\272\277\357\274\211 */\n"
+"QWidget#topw {\n"
+"    background-color: #F5F5F5; /* \346\265\205\347\201\260\350\211\262\350\203\214\346\231\257\357\274\214\344\270\216\346\210\252\345\233\276\344\270\200\350\207\264 */\n"
+"    border: none;               /* \346\270\205\347\251\272\351\273\230\350\256\244\350\276\271\346\241\206 */\n"
+"    border-top: 1px solid #E0E0E0; /* \346\265\205\347\201\260\350\211\262\344\270\212\350\276\271\347\272\277\357\274\214\345\222\214\345\210\206\345\211\262\347\272\277\351\243\216\346\240\274\347\273\237\344\270\200 */\n"
+"    padding: 0;                 /* \346\227\240\345\206\205\350\276\271\350\267\235 */\n"
+"}\n"
 ""));
+        horizontalLayout_3 = new QHBoxLayout(topw);
+        horizontalLayout_3->setObjectName(QString::fromUtf8("horizontalLayout_3"));
+        horizontalLayout_3->setContentsMargins(15, -1, 15, -1);
+        FriendMassageBtn = new QPushButton(topw);
+        FriendMassageBtn->setObjectName(QString::fromUtf8("FriendMassageBtn"));
+        FriendMassageBtn->setMinimumSize(QSize(0, 54));
+        QFont font;
+        font.setPointSize(12);
+        font.setBold(true);
+        font.setWeight(75);
+        FriendMassageBtn->setFont(font);
+        FriendMassageBtn->setStyleSheet(QString::fromUtf8("/* \345\245\275\345\217\213\347\256\241\347\220\206\345\231\250\346\214\211\351\222\256\346\240\267\345\274\217 */\n"
+"QPushButton#FriendMassageBtn {\n"
+"    padding: 0 17px;\n"
+"\n"
+"    /* \345\234\206\350\247\222\344\270\216\350\276\271\346\241\206 */\n"
+"    border: 1px solid #D1D5DB;  /* \346\265\205\347\201\260\350\211\262\350\276\271\346\241\206\357\274\214\346\216\245\350\277\221\346\210\252\345\233\276\346\225\210\346\236\234 */\n"
+"    border-radius: 18px;         /* \351\253\230\345\272\246\347\232\204\344\270\200\345\215\212\357\274\214\345\275\242\346\210\220\345\256\214\347\276\216\345\234\206\350\247\222 */\n"
+"\n"
+"    /* \350\203\214\346\231\257\344\270\216\346\226\207\345\255\227 */\n"
+"    background-color: #ffffff;\n"
+"\n"
+"    /* \345\233\276\346\240\207\344\270\216\346\226\207\345\255\227\351\227\264\350\267\235 */\n"
+"    spacing: 8px; /* \345\233\276\346\240\207\345\222\214\346\226\207\345\255\227\344\271\213\351\227\264\347\232\204\350\267\235\347\246\273 */\n"
+"\n"
+"    /* \350\277\207"
+                        "\346\270\241\345\212\250\347\224\273 */\n"
+"    transition: all 0.2s ease;\n"
+"}\n"
+"\n"
+"/* \351\274\240\346\240\207\346\202\254\345\201\234\346\225\210\346\236\234 */\n"
+"QPushButton#FriendMassageBtn:hover {\n"
+"    background-color: #f5f5f5;\n"
+"    border-color: #b0b0b0;\n"
+"}\n"
+"\n"
+"/* \351\274\240\346\240\207\346\214\211\344\270\213\346\225\210\346\236\234 */\n"
+"QPushButton#FriendMassageBtn:pressed {\n"
+"    background-color: #e8e8e8;\n"
+"    border-color: #999999;\n"
+"}\n"
+"\n"
+"/* \347\246\201\347\224\250\347\212\266\346\200\201 */\n"
+"QPushButton#FriendMassageBtn:disabled {\n"
+"    background-color: #f0f0f0;\n"
+"    color: #999999;\n"
+"    border-color: #d0d0d0;\n"
+"}"));
+        QIcon icon;
+        icon.addFile(QString::fromUtf8(":/Pic_icon/friendMgr.svg"), QSize(), QIcon::Normal, QIcon::Off);
+        FriendMassageBtn->setIcon(icon);
+        FriendMassageBtn->setIconSize(QSize(20, 20));
 
-        verticalLayout->addWidget(GroupInformBtn);
+        horizontalLayout_3->addWidget(FriendMassageBtn);
 
 
-        verticalLayout_2->addWidget(InformWidget);
+        verticalLayout_2->addWidget(topw);
 
-        tabWidget = new QTabWidget(FriendMassager);
-        tabWidget->setObjectName(QString::fromUtf8("tabWidget"));
-        tabWidget->setMinimumSize(QSize(0, 323));
-        FriendShow = new QWidget();
-        FriendShow->setObjectName(QString::fromUtf8("FriendShow"));
-        verticalLayout_3 = new QVBoxLayout(FriendShow);
-        verticalLayout_3->setObjectName(QString::fromUtf8("verticalLayout_3"));
-        horizontalLayout = new QHBoxLayout();
+        midw = new QWidget(FriendMassager);
+        midw->setObjectName(QString::fromUtf8("midw"));
+        midw->setStyleSheet(QString::fromUtf8("/* \344\270\273\345\256\271\345\231\250 QWidget \346\240\267\345\274\217\357\274\210\346\267\273\345\212\240\344\270\212\350\276\271\347\272\277\357\274\211 */\n"
+"QWidget#midw {\n"
+"    background-color: #F5F5F5; /* \346\265\205\347\201\260\350\211\262\350\203\214\346\231\257\357\274\214\344\270\216\346\210\252\345\233\276\344\270\200\350\207\264 */\n"
+"    border: none;               /* \346\270\205\347\251\272\351\273\230\350\256\244\350\276\271\346\241\206 */\346\240\274\347\273\237\344\270\200 */\n"
+"    padding: 0;                 /* \346\227\240\345\206\205\350\276\271\350\267\235 */\n"
+"}\n"
+""));
+        verticalLayout_4 = new QVBoxLayout(midw);
+        verticalLayout_4->setSpacing(0);
+        verticalLayout_4->setObjectName(QString::fromUtf8("verticalLayout_4"));
+        verticalLayout_4->setContentsMargins(0, 0, 0, 0);
+        FriendInformBtn = new QPushButton(midw);
+        FriendInformBtn->setObjectName(QString::fromUtf8("FriendInformBtn"));
+        FriendInformBtn->setMinimumSize(QSize(0, 50));
+        QFont font1;
+        font1.setPointSize(11);
+        font1.setBold(true);
+        font1.setWeight(75);
+        FriendInformBtn->setFont(font1);
+#ifndef QT_NO_TOOLTIP
+        FriendInformBtn->setToolTip(QString::fromUtf8(""));
+#endif // QT_NO_TOOLTIP
+        FriendInformBtn->setLayoutDirection(Qt::RightToLeft);
+        FriendInformBtn->setStyleSheet(QString::fromUtf8("/* \345\216\237\346\234\211\346\240\267\345\274\217\345\256\214\345\205\250\344\277\235\347\225\231 */\n"
+"QPushButton#FriendInformBtn {\n"
+"    background-color: #F5F5F5; /* \346\265\205\347\201\260\350\211\262\350\203\214\346\231\257\357\274\214\344\270\216\346\210\252\345\233\276\344\270\200\350\207\264 */\n"
+"    border: none;               /* \346\270\205\347\251\272\351\273\230\350\256\244\350\276\271\346\241\206 */\n"
+"    padding: 0;                 /* \346\227\240\345\206\205\350\276\271\350\267\235 */\n"
+"}\n"
+"\n"
+"/* \351\200\211\344\270\255+\346\202\254\345\201\234\346\225\210\346\236\234\357\274\210\344\274\230\345\214\226\344\272\244\344\272\222\357\274\211 */\n"
+"QPushButton#FriendInformBtn:hover {\n"
+"    background-color: #D8D8D8;\n"
+"}\n"
+"QPushButton#FriendInformBtn:pressed {\n"
+"    background-color: #E0E0E0; /* \346\214\211\344\270\213\346\227\266\346\233\264\346\267\261\347\232\204\347\201\260\350\211\262\357\274\214\345\217\215\351\246\210\346\230\216\346\230\276 */\n"
+"    color: #2222"
+                        "22;            /* \346\226\207\345\255\227\347\250\215\345\212\240\346\267\261\357\274\214\345\242\236\345\274\272\345\257\271\346\257\224 */\n"
+"}"));
+        QIcon icon1;
+        icon1.addFile(QString::fromUtf8(":/Pic_icon/rightarrow.svg"), QSize(), QIcon::Normal, QIcon::Off);
+        FriendInformBtn->setIcon(icon1);
+
+        verticalLayout_4->addWidget(FriendInformBtn);
+
+        GroupInformBtn = new QPushButton(midw);
+        GroupInformBtn->setObjectName(QString::fromUtf8("GroupInformBtn"));
+        GroupInformBtn->setMinimumSize(QSize(0, 50));
+        GroupInformBtn->setFont(font1);
+        GroupInformBtn->setLayoutDirection(Qt::RightToLeft);
+        GroupInformBtn->setStyleSheet(QString::fromUtf8("/* \344\270\273\345\256\271\345\231\250 QWidget \346\240\267\345\274\217\357\274\210\346\267\273\345\212\240\344\270\212\350\276\271\347\272\277\357\274\211 */\n"
+"QPushButton#GroupInformBtn {\n"
+"    background-color: #F5F5F5; /* \346\265\205\347\201\260\350\211\262\350\203\214\346\231\257\357\274\214\344\270\216\346\210\252\345\233\276\344\270\200\350\207\264 */\n"
+"    border: none;               /* \346\270\205\347\251\272\351\273\230\350\256\244\350\276\271\346\241\206 */\347\273\237\344\270\200 */\n"
+"    padding: 0;                 /* \346\227\240\345\206\205\350\276\271\350\267\235 */\n"
+"}\n"
+"\n"
+"/* \351\200\211\344\270\255+\346\202\254\345\201\234\346\225\210\346\236\234\357\274\210\344\274\230\345\214\226\344\272\244\344\272\222\357\274\211 */\n"
+"QPushButton#GroupInformBtn:hover {\n"
+"    background-color: #D8D8D8;\n"
+"}\n"
+"QPushButton#GroupInformBtn:pressed {\n"
+"    background-color: #E0E0E0; /* \346\214\211\344\270\213\346\227\266\346\233\264\346\267\261\347\232\204\347\201\260\350\211\262\357"
+                        "\274\214\345\217\215\351\246\210\346\230\216\346\230\276 */\n"
+"    color: #222222;            /* \346\226\207\345\255\227\347\250\215\345\212\240\346\267\261\357\274\214\345\242\236\345\274\272\345\257\271\346\257\224 */\n"
+"}"));
+        GroupInformBtn->setIcon(icon1);
+
+        verticalLayout_4->addWidget(GroupInformBtn);
+
+
+        verticalLayout_2->addWidget(midw);
+
+        loww = new QWidget(FriendMassager);
+        loww->setObjectName(QString::fromUtf8("loww"));
+        loww->setStyleSheet(QString::fromUtf8("/* \344\270\273\345\256\271\345\231\250 QWidget \346\240\267\345\274\217\357\274\210\346\267\273\345\212\240\344\270\212\350\276\271\347\272\277\357\274\211 */\n"
+"QWidget#loww {\n"
+"    background-color: #F5F5F5; /* \346\265\205\347\201\260\350\211\262\350\203\214\346\231\257\357\274\214\344\270\216\346\210\252\345\233\276\344\270\200\350\207\264 */\n"
+"    border: none;               /* \346\270\205\347\251\272\351\273\230\350\256\244\350\276\271\346\241\206 */\n"
+"    border-top: 1px solid #E0E0E0; /* \346\265\205\347\201\260\350\211\262\344\270\212\350\276\271\347\272\277\357\274\214\345\222\214\345\210\206\345\211\262\347\272\277\351\243\216\346\240\274\347\273\237\344\270\200 */\n"
+"    padding: 0;                 /* \346\227\240\345\206\205\350\276\271\350\267\235 */\n"
+"}\n"
+""));
+        verticalLayout = new QVBoxLayout(loww);
+        verticalLayout->setObjectName(QString::fromUtf8("verticalLayout"));
+        verticalLayout->setContentsMargins(-1, 7, -1, -1);
+        tabContainer = new QWidget(loww);
+        tabContainer->setObjectName(QString::fromUtf8("tabContainer"));
+        tabContainer->setMinimumSize(QSize(0, 42));
+        tabContainer->setStyleSheet(QString::fromUtf8("/* \346\225\264\344\275\223\345\256\271\345\231\250\346\240\267\345\274\217 */\n"
+"QWidget#tabContainer {\n"
+"    background-color: #f0f0f0;\n"
+"    border-radius: 16px;\n"
+"    padding: 4px;\n"
+"}\n"
+"\n"
+"/* \346\234\252\351\200\211\344\270\255\347\232\204\346\240\207\347\255\276\346\240\267\345\274\217 */\n"
+"QPushButton#groBtn, QPushButton#friBtn {\n"
+"    background-color: transparent;\n"
+"    border: none;\n"
+"    border-radius: 12px;\n"
+"    color: #888888;\n"
+"    font-size: 14px;\n"
+"    padding: 8px 16px;\n"
+"}\n"
+"\n"
+"/* \351\200\211\344\270\255\347\232\204\346\240\207\347\255\276\346\240\267\345\274\217 */\n"
+"QPushButton#groBtn:checked, QPushButton#friBtn:checked {\n"
+"    background-color: #ffffff;\n"
+"    color: #1677ff;\n"
+"}\n"
+"\n"
+"/* \351\274\240\346\240\207\346\202\254\345\201\234\346\225\210\346\236\234\357\274\210\345\217\257\351\200\211\357\274\211 */\n"
+"QPushButton#friBtn:hover, QPushButton#groBtn:hover {\n"
+"    color: #555555;\n"
+"}"));
+        horizontalLayout = new QHBoxLayout(tabContainer);
         horizontalLayout->setObjectName(QString::fromUtf8("horizontalLayout"));
-        horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
+        horizontalLayout->setContentsMargins(-1, 5, 9, 5);
+        friBtn = new QPushButton(tabContainer);
+        friBtn->setObjectName(QString::fromUtf8("friBtn"));
+        friBtn->setMinimumSize(QSize(0, 36));
+        friBtn->setCheckable(true);
 
-        horizontalLayout->addItem(horizontalSpacer);
+        horizontalLayout->addWidget(friBtn);
 
-        FlashFriendBtn = new QPushButton(FriendShow);
-        FlashFriendBtn->setObjectName(QString::fromUtf8("FlashFriendBtn"));
+        groBtn = new QPushButton(tabContainer);
+        groBtn->setObjectName(QString::fromUtf8("groBtn"));
+        groBtn->setMinimumSize(QSize(0, 36));
+        groBtn->setCheckable(true);
 
-        horizontalLayout->addWidget(FlashFriendBtn);
-
-        horizontalSpacer_2 = new QSpacerItem(40, 20, QSizePolicy::Expanding, QSizePolicy::Minimum);
-
-        horizontalLayout->addItem(horizontalSpacer_2);
+        horizontalLayout->addWidget(groBtn);
 
 
-        verticalLayout_3->addLayout(horizontalLayout);
+        verticalLayout->addWidget(tabContainer);
 
-        FriendTree = new QTreeWidget(FriendShow);
-        new QTreeWidgetItem(FriendTree);
-        new QTreeWidgetItem(FriendTree);
-        new QTreeWidgetItem(FriendTree);
-        FriendTree->setObjectName(QString::fromUtf8("FriendTree"));
+        stackedWidget = new QStackedWidget(loww);
+        stackedWidget->setObjectName(QString::fromUtf8("stackedWidget"));
+        fri = new MyTreeWidget();
+        fri->setObjectName(QString::fromUtf8("fri"));
+        stackedWidget->addWidget(fri);
+        gro = new MyTreeWidget();
+        gro->setObjectName(QString::fromUtf8("gro"));
+        stackedWidget->addWidget(gro);
 
-        verticalLayout_3->addWidget(FriendTree);
+        verticalLayout->addWidget(stackedWidget);
 
-        tabWidget->addTab(FriendShow, QString());
-        ClassShow = new QWidget();
-        ClassShow->setObjectName(QString::fromUtf8("ClassShow"));
-        horizontalLayout_2 = new QHBoxLayout(ClassShow);
-        horizontalLayout_2->setObjectName(QString::fromUtf8("horizontalLayout_2"));
-        GroupTree = new QTreeWidget(ClassShow);
-        new QTreeWidgetItem(GroupTree);
-        GroupTree->setObjectName(QString::fromUtf8("GroupTree"));
 
-        horizontalLayout_2->addWidget(GroupTree);
-
-        tabWidget->addTab(ClassShow, QString());
-
-        verticalLayout_2->addWidget(tabWidget);
+        verticalLayout_2->addWidget(loww);
 
 
         retranslateUi(FriendMassager);
-
-        tabWidget->setCurrentIndex(0);
-
 
         QMetaObject::connectSlotsByName(FriendMassager);
     } // setupUi
@@ -196,33 +282,10 @@ public:
     {
         FriendMassager->setWindowTitle(QApplication::translate("FriendMassager", "Form", nullptr));
         FriendMassageBtn->setText(QApplication::translate("FriendMassager", "\345\245\275\345\217\213\347\256\241\347\220\206\345\231\250", nullptr));
-        FriendInformBtn->setText(QApplication::translate("FriendMassager", "\345\245\275\345\217\213\351\200\232\347\237\245", nullptr));
-        GroupInformBtn->setText(QApplication::translate("FriendMassager", "\347\276\244\351\200\232\347\237\245", nullptr));
-        FlashFriendBtn->setText(QApplication::translate("FriendMassager", "\345\210\267\346\226\260\345\245\275\345\217\213\345\210\227\350\241\250", nullptr));
-        QTreeWidgetItem *___qtreewidgetitem = FriendTree->headerItem();
-        ___qtreewidgetitem->setText(0, QApplication::translate("FriendMassager", "\345\210\206\347\261\273", nullptr));
-
-        const bool __sortingEnabled = FriendTree->isSortingEnabled();
-        FriendTree->setSortingEnabled(false);
-        QTreeWidgetItem *___qtreewidgetitem1 = FriendTree->topLevelItem(0);
-        ___qtreewidgetitem1->setText(0, QApplication::translate("FriendMassager", "\345\245\275\345\217\213", nullptr));
-        QTreeWidgetItem *___qtreewidgetitem2 = FriendTree->topLevelItem(1);
-        ___qtreewidgetitem2->setText(0, QApplication::translate("FriendMassager", "\344\272\262\344\272\272", nullptr));
-        QTreeWidgetItem *___qtreewidgetitem3 = FriendTree->topLevelItem(2);
-        ___qtreewidgetitem3->setText(0, QApplication::translate("FriendMassager", "\345\220\214\345\255\246", nullptr));
-        FriendTree->setSortingEnabled(__sortingEnabled);
-
-        tabWidget->setTabText(tabWidget->indexOf(FriendShow), QApplication::translate("FriendMassager", "\345\245\275\345\217\213", nullptr));
-        QTreeWidgetItem *___qtreewidgetitem4 = GroupTree->headerItem();
-        ___qtreewidgetitem4->setText(0, QApplication::translate("FriendMassager", "\345\210\206\347\261\273", nullptr));
-
-        const bool __sortingEnabled1 = GroupTree->isSortingEnabled();
-        GroupTree->setSortingEnabled(false);
-        QTreeWidgetItem *___qtreewidgetitem5 = GroupTree->topLevelItem(0);
-        ___qtreewidgetitem5->setText(0, QApplication::translate("FriendMassager", "\347\276\244\350\201\212", nullptr));
-        GroupTree->setSortingEnabled(__sortingEnabled1);
-
-        tabWidget->setTabText(tabWidget->indexOf(ClassShow), QApplication::translate("FriendMassager", "\347\276\244\350\201\212", nullptr));
+        FriendInformBtn->setText(QApplication::translate("FriendMassager", "\345\245\275\345\217\213\351\200\232\347\237\245                         ", nullptr));
+        GroupInformBtn->setText(QApplication::translate("FriendMassager", "\347\276\244\351\200\232\347\237\245                           ", nullptr));
+        friBtn->setText(QApplication::translate("FriendMassager", "\345\245\275\345\217\213", nullptr));
+        groBtn->setText(QApplication::translate("FriendMassager", "\347\276\244\350\201\212", nullptr));
     } // retranslateUi
 
 };

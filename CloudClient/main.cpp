@@ -21,6 +21,11 @@
 #include <QScrollBar>
 #include "DeviceWidget/devdetailwidget.h"
 #include "DeviceWidget/alldetailwidget.h"
+#include "ThreeModules/form.h"
+#include "MyDefineControler/glasswidget.h"
+#include "MyDefineControler/cglasseffect.h"
+#include "MyDefineControler/qqtabswitchwidget.h"
+#include "OtherWidget/mytreewidget.h"
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
@@ -28,11 +33,6 @@ int main(int argc, char *argv[])
     MqttMsgDispatcher::GetInstance();
     Widget w;
     w.show();
-//    MqttMsgDispatcher::GetInstance();
-//    MqttClient::GetInstance()->mqtt_start("111","222");
-
-    AllDetailWidget * m=new AllDetailWidget();
-    m->show();
     return a.exec();
 
 }

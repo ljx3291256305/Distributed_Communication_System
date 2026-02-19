@@ -15,24 +15,24 @@ class ChatListWidget : public QWidget
 public:
     explicit ChatListWidget(QWidget *parent = nullptr);
     ~ChatListWidget();
-
-
 public slots:
-    void add_chat_item(QString id,QString name,GroupChatItem::TYPE Type);
-    void set_info_notify(QListWidgetItem*item,QString text);
+    void slotShowRedpot(QString id,QString name,QString text);
+    void createChatFitem(QString id,QString name);
 private slots:
-
-
     void on_m_listWidget_itemClicked(QListWidgetItem *item);
-
     void on_m_listWidget_customContextMenuRequested(const QPoint &pos);
+
 
 private:
     Ui::ChatListWidget *ui;
+    std::map<QString,QListWidgetItem*>identityReflect;
 private:
     void initUI();                // 初始化界面
     void initStyle();             // 初始化样式表
     void link_to_friend_server();
+signals:
+    void sigShowFchat(QString id,QString name);
+
 };
 
 

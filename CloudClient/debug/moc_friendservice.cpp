@@ -21,8 +21,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_FriendService_t {
-    QByteArrayData data[13];
-    char stringdata0[152];
+    QByteArrayData data[8];
+    char stringdata0[96];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -35,22 +35,15 @@ QT_MOC_LITERAL(0, 0, 13), // "FriendService"
 QT_MOC_LITERAL(1, 14, 19), // "EmitAddFriendInform"
 QT_MOC_LITERAL(2, 34, 0), // ""
 QT_MOC_LITERAL(3, 35, 27), // "GlobalNoticeAddFriendStatus"
-QT_MOC_LITERAL(4, 63, 12), // "sig_add_item"
-QT_MOC_LITERAL(5, 76, 2), // "id"
-QT_MOC_LITERAL(6, 79, 4), // "name"
-QT_MOC_LITERAL(7, 84, 19), // "GroupChatItem::TYPE"
-QT_MOC_LITERAL(8, 104, 4), // "type"
-QT_MOC_LITERAL(9, 109, 15), // "sig_info_notify"
-QT_MOC_LITERAL(10, 125, 16), // "QListWidgetItem*"
-QT_MOC_LITERAL(11, 142, 4), // "item"
-QT_MOC_LITERAL(12, 147, 4) // "text"
+QT_MOC_LITERAL(4, 63, 19), // "sigFriendInfomation"
+QT_MOC_LITERAL(5, 83, 2), // "id"
+QT_MOC_LITERAL(6, 86, 4), // "name"
+QT_MOC_LITERAL(7, 91, 4) // "Text"
 
     },
     "FriendService\0EmitAddFriendInform\0\0"
-    "GlobalNoticeAddFriendStatus\0sig_add_item\0"
-    "id\0name\0GroupChatItem::TYPE\0type\0"
-    "sig_info_notify\0QListWidgetItem*\0item\0"
-    "text"
+    "GlobalNoticeAddFriendStatus\0"
+    "sigFriendInfomation\0id\0name\0Text"
 };
 #undef QT_MOC_LITERAL
 
@@ -60,24 +53,22 @@ static const uint qt_meta_data_FriendService[] = {
        8,       // revision
        0,       // classname
        0,    0, // classinfo
-       4,   14, // methods
+       3,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
        0,       // flags
-       4,       // signalCount
+       3,       // signalCount
 
  // signals: name, argc, parameters, tag, flags
-       1,    1,   34,    2, 0x06 /* Public */,
-       3,    1,   37,    2, 0x06 /* Public */,
-       4,    3,   40,    2, 0x06 /* Public */,
-       9,    2,   47,    2, 0x06 /* Public */,
+       1,    1,   29,    2, 0x06 /* Public */,
+       3,    1,   32,    2, 0x06 /* Public */,
+       4,    3,   35,    2, 0x06 /* Public */,
 
  // signals: parameters
     QMetaType::Void, QMetaType::QJsonObject,    2,
     QMetaType::Void, QMetaType::QJsonObject,    2,
-    QMetaType::Void, QMetaType::QString, QMetaType::QString, 0x80000000 | 7,    5,    6,    8,
-    QMetaType::Void, 0x80000000 | 10, QMetaType::QString,   11,   12,
+    QMetaType::Void, QMetaType::QString, QMetaType::QString, QMetaType::QString,    5,    6,    7,
 
        0        // eod
 };
@@ -90,8 +81,7 @@ void FriendService::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _i
         switch (_id) {
         case 0: _t->EmitAddFriendInform((*reinterpret_cast< QJsonObject(*)>(_a[1]))); break;
         case 1: _t->GlobalNoticeAddFriendStatus((*reinterpret_cast< QJsonObject(*)>(_a[1]))); break;
-        case 2: _t->sig_add_item((*reinterpret_cast< QString(*)>(_a[1])),(*reinterpret_cast< QString(*)>(_a[2])),(*reinterpret_cast< GroupChatItem::TYPE(*)>(_a[3]))); break;
-        case 3: _t->sig_info_notify((*reinterpret_cast< QListWidgetItem*(*)>(_a[1])),(*reinterpret_cast< QString(*)>(_a[2]))); break;
+        case 2: _t->sigFriendInfomation((*reinterpret_cast< QString(*)>(_a[1])),(*reinterpret_cast< QString(*)>(_a[2])),(*reinterpret_cast< QString(*)>(_a[3]))); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -111,16 +101,9 @@ void FriendService::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _i
             }
         }
         {
-            using _t = void (FriendService::*)(QString , QString , GroupChatItem::TYPE );
-            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&FriendService::sig_add_item)) {
+            using _t = void (FriendService::*)(QString , QString , QString );
+            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&FriendService::sigFriendInfomation)) {
                 *result = 2;
-                return;
-            }
-        }
-        {
-            using _t = void (FriendService::*)(QListWidgetItem * , QString );
-            if (*reinterpret_cast<_t *>(_a[1]) == static_cast<_t>(&FriendService::sig_info_notify)) {
-                *result = 3;
                 return;
             }
         }
@@ -156,13 +139,13 @@ int FriendService::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 4)
+        if (_id < 3)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 4;
+        _id -= 3;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 4)
+        if (_id < 3)
             *reinterpret_cast<int*>(_a[0]) = -1;
-        _id -= 4;
+        _id -= 3;
     }
     return _id;
 }
@@ -182,17 +165,10 @@ void FriendService::GlobalNoticeAddFriendStatus(QJsonObject _t1)
 }
 
 // SIGNAL 2
-void FriendService::sig_add_item(QString _t1, QString _t2, GroupChatItem::TYPE _t3)
+void FriendService::sigFriendInfomation(QString _t1, QString _t2, QString _t3)
 {
     void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(&_t1)), const_cast<void*>(reinterpret_cast<const void*>(&_t2)), const_cast<void*>(reinterpret_cast<const void*>(&_t3)) };
     QMetaObject::activate(this, &staticMetaObject, 2, _a);
-}
-
-// SIGNAL 3
-void FriendService::sig_info_notify(QListWidgetItem * _t1, QString _t2)
-{
-    void *_a[] = { nullptr, const_cast<void*>(reinterpret_cast<const void*>(&_t1)), const_cast<void*>(reinterpret_cast<const void*>(&_t2)) };
-    QMetaObject::activate(this, &staticMetaObject, 3, _a);
 }
 QT_WARNING_POP
 QT_END_MOC_NAMESPACE

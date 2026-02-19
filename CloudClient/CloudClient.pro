@@ -1,9 +1,11 @@
-QT       += core gui network
+QT       += core gui network winextras
 QT       += concurrent
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets
 QT       +=mqtt
 CONFIG += c++11
-
+win32 {
+    LIBS += -ldwmapi
+}
 # The following define makes your compiler emit warnings if you use
 # any Qt feature that has been marked deprecated (the exact warnings
 # depend on your compiler). Please consult the documentation of the
@@ -18,7 +20,6 @@ DEFINES += QT_DEPRECATED_WARNINGS
 SOURCES += \
     Core/httpclient.cpp \
     Core/httpmsgdispatcher.cpp \
-    Core/innerdynamicinfo.cpp \
     Core/messagedispatcher.cpp \
     Core/mqttclient.cpp \
     Core/mqttmsgdispatcher.cpp \
@@ -46,6 +47,13 @@ SOURCES += \
     InnerWorkComponent/informwidget.cpp \
     InnerWorkComponent/scanwidget.cpp \
     MutualDataStruct/db_useraccount.cpp \
+    MyDefineControler/cglasseffect.cpp \
+    MyDefineControler/glasswidget.cpp \
+    MyDefineControler/qqtabswitchwidget.cpp \
+    OtherWidget/chatarea.cpp \
+    OtherWidget/informarea.cpp \
+    OtherWidget/mytreewidget.cpp \
+    ThreeModules/form.cpp \
     ThreeModules/leftmodule.cpp \
     ThreeModules/midmodule.cpp \
     ThreeModules/rightmodule.cpp \
@@ -80,7 +88,6 @@ SOURCES += \
 HEADERS += \
     Core/httpclient.h \
     Core/httpmsgdispatcher.h \
-    Core/innerdynamicinfo.h \
     Core/messagedispatcher.h \
     Core/mqttclient.h \
     Core/mqttmsgdispatcher.h \
@@ -108,6 +115,13 @@ HEADERS += \
     InnerWorkComponent/informwidget.h \
     InnerWorkComponent/scanwidget.h \
     MutualDataStruct/db_useraccount.h \
+    MyDefineControler/cglasseffect.h \
+    MyDefineControler/glasswidget.h \
+    MyDefineControler/qqtabswitchwidget.h \
+    OtherWidget/chatarea.h \
+    OtherWidget/informarea.h \
+    OtherWidget/mytreewidget.h \
+    ThreeModules/form.h \
     ThreeModules/leftmodule.h \
     ThreeModules/midmodule.h \
     ThreeModules/rightmodule.h \
@@ -157,6 +171,12 @@ FORMS += \
     InnerWorkComponent/friendmassager.ui \
     InnerWorkComponent/informwidget.ui \
     InnerWorkComponent/scanwidget.ui \
+    MyDefineControler/cglasseffect.ui \
+    MyDefineControler/glasswidget.ui \
+    OtherWidget/chatarea.ui \
+    OtherWidget/informarea.ui \
+    OtherWidget/mytreewidget.ui \
+    ThreeModules/form.ui \
     ThreeModules/leftmodule.ui \
     ThreeModules/midmodule.ui \
     ThreeModules/rightmodule.ui \

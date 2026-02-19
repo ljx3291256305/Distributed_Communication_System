@@ -9,7 +9,7 @@
 #include <QHBoxLayout>
 #include <QPixmap>
 #include <QDebug>
-
+#include "friendmanager.h"
 #include <iostream>
 #include <mainwindow.h>
 typedef unsigned long myuint;
@@ -36,7 +36,8 @@ PDU *get_PDU(myuint length){
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-    MainWindow w;
+    GlassWidget w;
     w.show();
     return a.exec();
 }
+

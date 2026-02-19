@@ -15,23 +15,19 @@
 #include "InnerWorkComponent/informwidget.h"
 #include <QPropertyAnimation>
 #include <QParallelAnimationGroup>
+#include <QGraphicsDropShadowEffect> // 阴影核心类
 ActionWidget::ActionWidget(QWidget *parent) :
-    QWidget(parent),
+    CglasseFfect(parent),
     ui(new Ui::ActionWidget)
 {
     ui->setupUi(this);
 
-    this->setWindowOpacity(0.0);
-    m_isShowing=false;
-    m_isClosing=false;
-    m_isMinimizing=false;
-    m_isDragging=false;
-    setMouseTracking(true);
     InitForUi();
     LinkUiToUiSignalAndSlot();
     LinkTcpSignalAndSlot();
     LinkInnerModToMod();
     //ui->ChatWidget->hide();
+
 }
 
 ActionWidget::~ActionWidget()
@@ -39,69 +35,36 @@ ActionWidget::~ActionWidget()
     delete ui;
 }
 
-FindWidget *ActionWidget::GetFindWMsg()
-{
-    return FindWMsg;
-}
-
-FriendMassager *ActionWidget::GetFriendMsg()
-{
-    return FriendMsg;
-}
 
 void ActionWidget::setUserName(QString UserName)
 {
     ui->UserName->setText(UserName);
+
 }
 
 void ActionWidget::InitForUi()
 {
-    QList<QWidget*> pages = ui->UserAction_2->findChildren<QWidget*>();
-    for (QWidget* page : pages) {
-        ui->UserAction_2->removeWidget(page);
-        page->deleteLater();
-    }
-    AllNetScanWMsg=nullptr;
-    FriendRequestMsg=nullptr;
-    HideWidget=nullptr;
-    DevWMsg=nullptr;
-
-    FriendMsg=new FriendMassager;
-    ChatWidget=new ChatListWidget;
-    FindWMsg=new FindWidget;
-    ScanWMsg=new ScanWidget;
-
-    ui->UserAction_2->addWidget(ChatWidget);
-    ui->UserAction_2->addWidget(FriendMsg);
-    ui->UserAction_2->addWidget(FindWMsg);
-    ui->UserAction_2->addWidget(ScanWMsg);
-
-    InformWidget * inform_widget=new InformWidget(ui->StackMake_2);
-    inform_widget->Set(InformWidget::FRIEND);
-    ui->StackMake_2->addWidget(inform_widget);
-
-    inform_widget=new InformWidget(ui->StackMake_2);
-    inform_widget->Set(InformWidget::GROUP);
-    ui->StackMake_2->addWidget(inform_widget);
-
+    this->setWindowOpacity(0.0);
+    setValueR(74);
+    setValueG(159);
+    setValueB(210);
+    setValueA(76);
     //顶栏
-    this->setWindowFlags(Qt :: FramelessWindowHint);
+    this->setMouseTracking(true);
+    ui->titlewidget->setMouseTracking(true);
+
+    QGraphicsDropShadowEffect *titlewidgetShadowEffect = new QGraphicsDropShadowEffect(this);
+    titlewidgetShadowEffect->setColor(QColor(255, 0, 0, 200)); // 阴影颜色（黑色，透明度50）
+    titlewidgetShadowEffect->setBlurRadius(10); // 模糊半径（值越大，阴影越模糊）
+    titlewidgetShadowEffect->setOffset(0, 3);  // 阴影偏移（x=0, y=3：向下偏移3px）
+    ui->titlewidget->setGraphicsEffect(titlewidgetShadowEffect);
+
 
 }
 
 void ActionWidget::LinkUiToUiSignalAndSlot()
 {
-    connect(ui->FindBtn,&QPushButton::clicked,
-            this,&ActionWidget::on_Find);
 
-    connect(ui->ScanBtn,&QPushButton::clicked,
-            this,&ActionWidget::on_Scan);
-
-    connect(ui->HSearchEdit,&MyScanLineEdit::GetFocus,
-            this,&ActionWidget::on_ScanLineFocus);
-
-    connect(ui->HSearchEdit,&MyScanLineEdit::textEdited,
-            this,&ActionWidget::LocalScanInfo);
 
 }
 
@@ -111,11 +74,19 @@ void ActionWidget::LinkTcpSignalAndSlot()
 
 void ActionWidget::LinkInnerModToMod()
 {
-    connect(FriendMsg,&FriendMassager::sig_add_list_item,
-            ChatWidget,&ChatListWidget::add_chat_item);
 
-    connect(FriendMsg,&FriendMassager::sig_inform_show,
-            ui->StackMake_2,&QStackedWidget::setCurrentIndex);
+
+}
+
+void ActionWidget::updateMaxBtnState(bool isMaximized)
+{
+    m_isMaximized = isMaximized;
+}
+
+void ActionWidget::mouseDoubleClickEvent(QMouseEvent *event)
+{
+    Q_UNUSED(event);
+    on_maxiBtn_clicked();
 }
 
 // 核心：判断鼠标是否在边缘5px区域
@@ -363,23 +334,29 @@ void ActionWidget::leaveEvent(QEvent *event)
     QWidget::leaveEvent(event);
 }
 
-void ActionWidget::on_InfoBtn_clicked()
+void ActionWidget::setValueG(int G)
 {
-    if(ui->UserAction_2->currentIndex()==0)return;
-    ui->UserAction_2->setCurrentIndex(0);
-    ui->StackMake_2->setCurrentIndex(0);
+    setGlassBackgroundR(G);
+    update();
+
 }
 
-void ActionWidget::on_FriendBtn_clicked()
+void ActionWidget::setValueB(int B)
 {
-    if(ui->UserAction_2->currentIndex()==1)return;
-    ui->UserAction_2->setCurrentIndex(1);
-    ui->StackMake_2->setCurrentIndex(0);
+    setGlassBackgroundB(B);
+    update();
 }
 
-void ActionWidget::on_Find()
+void ActionWidget::setValueA(int A)
 {
-    ui->UserAction_2->setCurrentIndex(2);
+    setGlassBackgroundA(A);
+    update();
+}
+
+void ActionWidget::setValueR(int R)
+{
+    setGlassBackgroundR(R);
+    update();
 }
 
 void ActionWidget::on_Scan()
@@ -390,24 +367,6 @@ void ActionWidget::on_Scan()
     }
     AllNetScanWMsg=new AllNetScanWidget;
     AllNetScanWMsg->show();
-}
-
-void ActionWidget::on_ScanLineFocus()
-{
-    if(ui->UserAction_2->currentIndex()==3) return;
-    ui->UserAction_2->setCurrentIndex(3);
-
-}
-
-void ActionWidget::LocalScanInfo()
-{
-    qDebug()<<ui->HSearchEdit->text();
-}
-
-
-void ActionWidget::on_pushButton_clicked()
-{
-    ui->StackMake_2->setCurrentIndex(1);
 }
 
 void ActionWidget::on_pushButton_2_clicked()
@@ -449,6 +408,25 @@ void ActionWidget::on_closeBtn_clicked()
 void ActionWidget::on_maxiBtn_clicked()
 {
 
+
+    if (m_isMaximized) {
+        // 还原：恢复之前的位置和大小
+        this->showNormal();
+        this->setGeometry(m_restorePos.x(), m_restorePos.y(),
+                               m_restoreSize.width(), m_restoreSize.height());
+        updateMaxBtnState(false);
+    } else {
+        // 最大化：记录当前位置和大小，然后最大化
+        m_restorePos = this->pos();
+        m_restoreSize = this->size();
+
+        // 获取屏幕可用区域（排除任务栏），避免全屏溢出
+        QRect screenRect = QApplication::desktop()->availableGeometry(this);
+        this->setGeometry(screenRect);
+        this->showMaximized();
+
+        updateMaxBtnState(true);
+    }
 }
 
 void ActionWidget::on_miniBtn_clicked()

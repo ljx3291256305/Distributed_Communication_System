@@ -9,16 +9,16 @@
 #include <QDebug>
 #include <thread>
 #include "InnerWorkComponent/chatwidget.h"
-#include "Core/innerdynamicinfo.h"
+//#include "Core/innerdynamicinfo.h"
 #include <QMenu>
+#include <QGraphicsDropShadowEffect> // 阴影核心类
 FriendMassager::FriendMassager(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::FriendMassager)
 {
     ui->setupUi(this);
     InitForUi();
-    InitHandler();
-    linkTcpServiceSignalAndSlot();
+    linkInner();
 }
 
 FriendMassager::~FriendMassager()
@@ -28,128 +28,68 @@ FriendMassager::~FriendMassager()
 
 void FriendMassager::InitForUi()
 {
-    ui->FriendTree->setHeaderHidden(true);
+    ui->fri->setCategoryFile(":/friendCategory.json",0);
+    ui->gro->setCategoryFile(":/groupCategory.json",1);
+    ui->groBtn->setChecked(true);
+    ui->friBtn->setChecked(false);
+    ui->stackedWidget->setCurrentIndex(1);
 
-    ui->GroupTree->setHeaderHidden(true);
 
-    ui->FriendTree->clear();
+    QGraphicsDropShadowEffect *FriendMassageBtnShadowEffect = new QGraphicsDropShadowEffect(this);
+    FriendMassageBtnShadowEffect->setColor(QColor(0, 0, 0, 50)); // 阴影颜色（黑色，透明度50）
+    FriendMassageBtnShadowEffect->setBlurRadius(10); // 模糊半径（值越大，阴影越模糊）
+    FriendMassageBtnShadowEffect->setOffset(0, 3);  // 阴影偏移（x=0, y=3：向下偏移3px）
+    ui->FriendMassageBtn->setGraphicsEffect(FriendMassageBtnShadowEffect);
 
-    ui->GroupTree->clear();
+    QGraphicsDropShadowEffect *friBtnShadowEffect = new QGraphicsDropShadowEffect(this);
+    friBtnShadowEffect->setColor(QColor(0, 0, 0, 50)); // 阴影颜色（黑色，透明度50）
+    friBtnShadowEffect->setBlurRadius(10); // 模糊半径（值越大，阴影越模糊）
+    friBtnShadowEffect->setOffset(0, 3);  // 阴影偏移（x=0, y=3：向下偏移3px）
+    ui->friBtn->setGraphicsEffect(friBtnShadowEffect);
 
-    ui->FriendTree->setIndentation(6);
+    QGraphicsDropShadowEffect * groBtnShadowEffect= new QGraphicsDropShadowEffect(this);
+    groBtnShadowEffect->setColor(QColor(0, 0, 0, 50)); // 阴影颜色（黑色，透明度50）
+    groBtnShadowEffect->setBlurRadius(10); // 模糊半径（值越大，阴影越模糊）
+    groBtnShadowEffect->setOffset(0, 3);  // 阴影偏移（x=0, y=3：向下偏移3px）
+    ui->groBtn->setGraphicsEffect(groBtnShadowEffect);
 
-    ui->GroupTree->setIndentation(6);
 
-    ui->FriendTree->setContextMenuPolicy(Qt::CustomContextMenu);
+
 }
 
-void FriendMassager::InitHandler()
+void FriendMassager::linkInner()
 {
-    QTreeWidgetItem *Friend=new QTreeWidgetItem(ui->FriendTree);
-    Friend->setText(0,"朋友");
-
-    FriendDivideHandler[FRIEND_FREIND]=Friend;
-
-
-    QTreeWidgetItem *Parent=new QTreeWidgetItem(ui->FriendTree);
-    Parent->setText(0,"家人");
-    FriendDivideHandler[FRIEND_PARENT]=Parent;
+    connect(ui->fri,&MyTreeWidget::sigFChatShow,this,&FriendMassager::slot_for_FriTree);
 
 }
 
-void FriendMassager::linkTcpServiceSignalAndSlot()
-{
-
-    connect((CSearchService*)MessageDispatcher::GetInstance()->get_worker(SERV_MOD_SEARCH),
-            &CSearchService::EmitFriendList,
-            this,&FriendMassager::ActFriendListRespond);
-}
-
-
-void FriendMassager::SetFriendItem(QString HeadPic,QString id,QString Name,int Div)
-{
-    QTreeWidgetItem *GetTypeItem=FriendDivideHandler[Div];
-    if(GetTypeItem==nullptr){
-        qDebug()<<" < FriendMassager Error > SetFriendItem: No The Relation";
-        return ;
-    }
-    QTreeWidgetItem *item=new QTreeWidgetItem(GetTypeItem);
-    FriendItem* itemWidget = new FriendItem();
-    itemWidget->set_info(HeadPic,id,Name,Div);
-    ui->FriendTree->setItemWidget(item,0,itemWidget);
-}
 void FriendMassager::on_FriendInformBtn_clicked()
 {
-    emit sig_inform_show(0);
-}
-
-void FriendMassager::on_FlashFriendBtn_clicked()
-{
-    ReSetFriendTree();
-    QJsonObject Body;
-    Body["USER"]=SelfInfoMgr::GetInstance()->Get_UserId();
-    emit TcpClient::GetInstance()->Sig_SendMsg(SERV_MOD_SEARCH,MOD_SEARCH::SH_PULL_FrList_REQ,Body);
-}
-
-void FriendMassager::ActFriendListRespond(QJsonArray list)
-{
-    for(int i=0;i<list.size();i++){
-        QJsonObject one=list[i].toObject();
-        SetFriendItem("头像",one["FID"].toString(),one["NAME"].toString(),one["RELATE"].toInt());
-    }
-
-}
-
-void FriendMassager::ReSetFriendTree()
-{
-    FriendDivideHandler.clear();
-    ui->FriendTree->clear();
-    InitHandler();
-
-}
-
-void FriendMassager::on_FriendTree_itemClicked(QTreeWidgetItem *item, int column)
-{
-    QWidget* w = ui->FriendTree->itemWidget(item, column);
-    if (!w || column >= ui->FriendTree->columnCount()){
-        return;
-    }
-    QString id=qobject_cast<FriendItem*>(w)->id();
-    QString name=qobject_cast<FriendItem*>(w)->name();
-    if(!InnerDynamicInfo::GetInstance()->find_list_item(id)){
-        emit sig_add_list_item(id,name,GroupChatItem::FRIEND);
-    }
-    std::shared_ptr<ChatWidget> cw=InnerDynamicInfo::GetInstance()->get_chat_window(id);
-    if(cw!=nullptr){
-        cw->set_head(id,name);
-        cw->show();
-        return;
-    }
-    std::shared_ptr<ChatWidget> one=InnerDynamicInfo::GetInstance()
-            ->create_friend_chat_widget(id,name,"");
-    one->show();
-}
-
-void FriendMassager::on_FriendTree_customContextMenuRequested(const QPoint &pos)
-{
-    QTreeWidgetItem* item = ui->FriendTree->itemAt(pos);
-    QTreeWidget *Fr=ui->FriendTree;
-    QWidget * w=Fr->itemWidget(item,0);
-    QMenu menu;
-    if(item){
-        menu.addAction("删除好友",[Fr,item,w](){
-            QJsonObject info;
-            info["FROM"]=SelfInfoMgr::GetInstance()->Get_UserId();
-            info["TAG"]=qobject_cast<FriendItem*>(w)->id();
-            emit TcpClient::GetInstance()->Sig_SendMsg(SERV_MOD_FRIND,FR_DEL_Friend_REQ,info);
-            Fr->removeItemWidget(item,0);
-            delete item;
-        });
-        menu.exec(Fr->mapToGlobal(pos));
-    }
+    emit sig_Friendinform_show();
 }
 
 void FriendMassager::on_GroupInformBtn_clicked()
 {
-    emit sig_inform_show(1);
+    emit sig_groupinform_show();
+}
+
+
+void FriendMassager::on_groBtn_clicked()
+{
+    ui->groBtn->setChecked(true);
+    ui->friBtn->setChecked(false);
+    ui->stackedWidget->setCurrentIndex(1);
+}
+
+void FriendMassager::on_friBtn_clicked()
+{
+    qDebug()<<"A";
+    ui->friBtn->setChecked(true);
+    ui->groBtn->setChecked(false);
+    ui->stackedWidget->setCurrentIndex(0);
+}
+
+void FriendMassager::slot_for_FriTree(QString id, QString name)
+{
+    emit sig_FChatShow(id,name);
 }

@@ -84,20 +84,7 @@ void FriendService::RecvFriendChatSend(std::shared_ptr<PDU> recvBag)
     QString from_id=body["FROM"].toString();
     QString name=body["FROMNAME"].toString();
     QString text=body["INFO"].toString();
-    std::shared_ptr<ChatWidget> friWidget=InnerDynamicInfo::GetInstance()
-                                          ->get_chat_window(from_id);
-    if(friWidget==nullptr){
-        friWidget=InnerDynamicInfo::GetInstance()
-                  ->create_friend_chat_widget(from_id,name,"");
-    }
-    friWidget->set_friend_info(from_id,name,text);
-    if(InnerDynamicInfo::GetInstance()->find_list_item(from_id)==false){
-        emit sig_add_item(from_id,name,GroupChatItem::FRIEND);
-    }
-    QListWidgetItem *item=InnerDynamicInfo::GetInstance()->get_friend_chat_item(from_id);
-    if(item==nullptr)return;
-    emit sig_info_notify(item,text);
-
+    emit sigFriendInfomation(from_id,name,text);
 }
 
 void FriendService::RecvFriendChatAck(std::shared_ptr<PDU> recvBag)

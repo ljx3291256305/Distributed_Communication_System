@@ -8,7 +8,7 @@
 #include <QMenu>
 #include "Core/tcpclient.h"
 #include <QMessageBox>
-#include "Core/innerdynamicinfo.h"
+//#include "Core/innerdynamicinfo.h"
 #include "Core/mqttmsgdispatcher.h"
 #include "WorkServe/mqdevtrainsservice.h"
 MonitorWidget::MonitorWidget(QWidget *parent) :
