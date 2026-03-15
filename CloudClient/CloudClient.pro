@@ -18,6 +18,7 @@ DEFINES += QT_DEPRECATED_WARNINGS
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    Core/filemgr.cpp \
     Core/httpclient.cpp \
     Core/httpmsgdispatcher.cpp \
     Core/messagedispatcher.cpp \
@@ -86,6 +87,7 @@ SOURCES += \
     widget.cpp
 
 HEADERS += \
+    Core/filemgr.h \
     Core/httpclient.h \
     Core/httpmsgdispatcher.h \
     Core/messagedispatcher.h \

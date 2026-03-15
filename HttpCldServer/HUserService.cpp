@@ -38,19 +38,13 @@ int HUserService::login(std::shared_ptr<HttpConnect> cli)
         std::cout << "< HUserService Error > Parse Fail " << std::endl;
         return false;
     }
-    bool isExist = true;
-    if (SqlMgr::getInstance()->isExist_User(UserName, Jres, isExist) != SQL_INFO::SQL_INFO_SUCCESS) {
+    std::future<Json::Value> ret=SqlMgr::getInstance()->push_onlyRet_task(&SqlMgr::query_User, SqlMgr::getInstance().get(), UserName);
+    Json::Value retVal = ret.get();
+    if (retVal["ERR"].asInt() != SQL_INFO::SQL_INFO_SUCCESS) {
         Jres["ERR"] = 1;
         Jres["ERRMSG"] = "DB ERR";
         cli->get_response().body() = Jres.toStyledString();
         std::cout << "< HUserService Error > DB Scan Error " << std::endl;
-        return false;
-    }
-    if (isExist == false) {
-        Jres["ERR"] = 1;
-        Jres["ERRMSG"] = "ID Not Exist";
-        cli->get_response().body() = Jres.toStyledString();
-        std::cout << "< HUserService Error > ID Not Exist " << std::endl;
         return false;
     }
     //生成登录码
@@ -94,21 +88,23 @@ int HUserService::regist(std::shared_ptr<HttpConnect> cli)
     }
     std::string user_id = Jinf["USER"].asString();
     std::string pwd = Jinf["PWD"].asString();
-    bool isExist = 0;
-    if (SqlMgr::getInstance()->isExist_User(user_id,Jres, isExist) != SQL_INFO_SUCCESS) {
+	std::future<Json::Value>SqlRet=SqlMgr::getInstance()->push_onlyRet_task(&SqlMgr::isExist_User, SqlMgr::getInstance().get(), user_id);
+	Json::Value retVal = SqlRet.get();
+    if (retVal["ERR"].asInt() != SQL_INFO_SUCCESS) {
         Jres["ERR"] = 1;
         Jres["ERRMSG"] = "Query Error";
         cli->get_response().body() = Jres.toStyledString();
         return false;
     }
-    if (isExist) {
+    if (retVal["isExist"].asInt()) {
         Jres["ERR"] = 1;
         Jres["ERRMSG"] = "ID IsExisted";
         cli->get_response().body() = Jres.toStyledString();
         return false;
     }
-    std::future<SQL_INFO>ret = SqlMgr::getInstance()->push_onlyRet_task(&SqlMgr::insert_User, SqlMgr::getInstance().get(), user_id, pwd, "DEFUALT");
-    if (ret.get()!= SQL_INFO_SUCCESS) {
+    std::future<Json::Value>ret = SqlMgr::getInstance()->push_onlyRet_task(&SqlMgr::insert_User, SqlMgr::getInstance().get(), user_id, pwd, "DEFUALT");
+	Json::Value retVal2 = ret.get();
+    if (retVal2["ERR"].asInt() != SQL_INFO_SUCCESS) {
         Jres["ERR"] = 1;
         Jres["ERRMSG"] = "Query Error";
         cli->get_response().body() = Jres.toStyledString();

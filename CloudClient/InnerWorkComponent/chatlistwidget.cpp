@@ -4,7 +4,6 @@
 #include "QVBoxLayout"
 #include "QPainter"
 #include "someItem/groupchatitem.h"
-#include "Core/innerdynamicinfo.h"
 #include "InnerWorkComponent/chatwidget.h"
 #include <QMenu>
 #include <QDebug>
@@ -92,7 +91,7 @@ void ChatListWidget::createChatFitem(QString id, QString name)
         return;
     }
     GroupChatItem* item = new GroupChatItem();
-    item->set_info(GroupChatItem::FRIEND,id,name,"图片");
+    item->set_info(GroupChatItem::FRIEND,id,name);
     QListWidgetItem* it = new QListWidgetItem(ui->m_listWidget);
     identityReflect[id]=it;
     QSize Hint;

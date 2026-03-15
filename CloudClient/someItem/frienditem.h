@@ -19,7 +19,7 @@ public:
 
     ~FriendItem();
 
-    void set_info(QString HeadPic,QString id,QString Name,int relation);
+    void set_info(QString id,QString Name,int relation);
 
     int getDiv();
 

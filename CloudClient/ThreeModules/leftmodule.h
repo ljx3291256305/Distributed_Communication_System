@@ -22,7 +22,9 @@ private slots:
 
     void on_FriendBtn_clicked();
 
-    void on_pushButton_clicked();
+    void on_FileBtn_clicked();
+
+    void on_SelfBtn_clicked();
 
 signals:
     void sig_devBtn_click();

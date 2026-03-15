@@ -28,6 +28,7 @@ public:
     QStackedWidget *stackedWidget;
     chatArea *chats;
     informArea *informs;
+    QWidget *friDetail;
 
     void setupUi(QWidget *rightModule)
     {
@@ -66,6 +67,9 @@ public:
         informs = new informArea();
         informs->setObjectName(QString::fromUtf8("informs"));
         stackedWidget->addWidget(informs);
+        friDetail = new QWidget();
+        friDetail->setObjectName(QString::fromUtf8("friDetail"));
+        stackedWidget->addWidget(friDetail);
 
         verticalLayout_2->addWidget(stackedWidget);
 

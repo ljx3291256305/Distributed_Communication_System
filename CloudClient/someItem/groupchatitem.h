@@ -27,7 +27,7 @@ public:
 
     QString name();
 
-    void set_info(TYPE type,QString id,QString name,QString head_pic);
+    void set_info(TYPE type,QString id,QString name);
 
     void new_info_coming(QString name,QString text);
 

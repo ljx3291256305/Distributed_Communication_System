@@ -25,10 +25,6 @@ private:
 
 	void HandlerRead_body(std::shared_ptr<TcpConnect>self, boost::system::error_code err, std::size_t sz);
 
-	void connect_to_status();
-
-	
-
 	void disconnect_to_status();
 	
 

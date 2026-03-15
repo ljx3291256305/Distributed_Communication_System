@@ -1,6 +1,5 @@
 #include "friendservice.h"
 #include "Tool/parsetool.h"
-#include "Core/innerdynamicinfo.h"
 #include "someItem/groupchatitem.h"
 #include <QDebug>
 void FriendService::FriendWork()

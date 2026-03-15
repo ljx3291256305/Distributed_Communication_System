@@ -7,6 +7,9 @@
 #include<QObject>
 #include<QPixmap>
 typedef unsigned long myuint;
+//文件
+#define SUSER_DATA_TRAIL "./userData"
+#define CUSER_DATA_TRAIL "./userData"
 
 #define FILE_BLOCK 1024*20
 /*HTTP*/
@@ -29,6 +32,8 @@ enum MOD_USER {
     USER_ERR=0,
     LOGIN_REQ,
     LOGIN_RES,
+
+    TCP_CONNECTED,
 };
 enum MOD_SEARCH{
     SH_ERR=0,
@@ -57,6 +62,8 @@ enum MOD_FILE{
     FILE_ERR=0,
     FILE_PG_REQUEST,
     FILE_PG_ACK,
+    FILE_UH_REQ,
+    FILE_UH_ACK,
 };
 enum MOD_DEV{
     DEV_ERR=0,

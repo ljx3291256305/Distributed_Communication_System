@@ -6,6 +6,9 @@
 #include "Global/Global.h"
 #include "Core/tcpclient.h"
 #include <fstream>
+#include<Core/selfinfomgr.h>
+#include <Core/filemgr.h>
+#include <QMetaObject>
 FileWidget::FileWidget(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::FileWidget)
@@ -53,4 +56,10 @@ void FileWidget::on_trainsmit_btn_clicked()
     file.close();
     emit TcpClient::GetInstance()->Sig_SendMsg(SERV_MOD_FILE,FILE_PG_REQUEST,body);
 
+}
+
+void FileWidget::on_pushButton_clicked()
+{
+    QMetaObject::invokeMethod(fileMgr::GetInstance().get(),"pullFriHeadPic"
+                              ,Qt::QueuedConnection,Q_ARG(QString, "1112"));
 }

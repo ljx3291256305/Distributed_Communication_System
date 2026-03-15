@@ -1,13 +1,16 @@
 #include "friendservice.h"
 #include "dbcontroler.h"
 #include "deallogicobj.h"
-#include "statusserver.h"
+#include "UserManager.h"
 #include "TcpConnect.h"
 #include "parsetool.h"
 #include "redismgr.h"
 
 #include "SeviceFactory.h"
-
+#include "grpcpp/grpcpp.h"
+#include "message.grpc.pb.h"
+#include "GrpcServer.h"
+#include "GrpcClient.h"
 FriendService::FriendService()
 {
     pool = std::make_shared<AsioIoServicePool>(1);
@@ -151,7 +154,7 @@ void FriendService::deal_friend_chat_send(std::shared_ptr<PDU> recvPDU, std::sha
 {
     Json::Value echo;
     Json::Value InfoJson;
-
+    std::cout << ">>__<<" << __FUNCTION__ << std::endl;
     if(!ParseTool::ParsePDU(recvPDU,InfoJson)){
         echo["ERR"]=1;
         echo["ERRMASG"]="Parse Error";
@@ -167,10 +170,21 @@ void FriendService::deal_friend_chat_send(std::shared_ptr<PDU> recvPDU, std::sha
 
     std::shared_ptr<TcpConnect> tag_conn;
     //用户在线
-    if(StatusServer::getInstance()->get_userIds_conn(tag_id,tag_conn)==StatusServer::USER_EXIST){
-		boost::asio::post(tag_conn->get_context(), [tag_conn, InfoJson]() {
+	
+    if(UserManager::getInstance()->isOnline(tag_id)){
+		//获得好友所在服务器地址
+		std::string serv_addr = UserManager::getInstance()->get_servAddr(tag_id);
+        message::transmitInfoReq GrpcInfo;
+        GrpcInfo.set_op_adr(serv_addr);
+        GrpcInfo.set_self_adr(GrpcServer::getInstance()->getServerAddress());
+        GrpcInfo.set_sendid(from_id);
+        GrpcInfo.set_recvid(tag_id);
+        GrpcInfo.set_info(info);
+        GrpcClient::getInstance()->do_transmitFriendChat(GrpcInfo);
+        //
+		/*boost::asio::post(tag_conn->get_context(), [tag_conn, InfoJson]() {
 			tag_conn->Send_Msg(SERV_MOD_FRIND, FR_CHAT_Friend_SEND, InfoJson);
-			});
+			});*/
         //emit tag_conn->Sig_SendMsg(FR_CHAT_Friend_SEND,InfoJson);
     }
     else {
@@ -184,7 +198,8 @@ void FriendService::deal_friend_chat_send(std::shared_ptr<PDU> recvPDU, std::sha
 				});
             return;
         }
-        if (RedisMgr::getInstance()->Rpush_offline_list("OFFLINE:" + tag_id, offline_info) != RedisMgr::SUCCESS) {
+		std::future<RedisMgr::RET> ret = RedisMgr::getInstance()->push_redis_task(&RedisMgr::Rpush_offline_list, RedisMgr::getInstance().get(), tag_id, offline_info);
+        if (ret.get() != RedisMgr::SUCCESS) {
             echo["ERR"] = 1;
             echo["ERRMSG"] = "RD Error";
 			boost::asio::post(tcpUser->get_context(), [tcpUser, echo]() {

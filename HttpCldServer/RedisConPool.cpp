@@ -1,8 +1,23 @@
 #include "RedisConPool.h"
 #include <iostream>
-RedisConPool::RedisConPool(std::string ip, int port, std::string Pwd, std::size_t Size)
+#include "ExIO_ConfMgr.h"
+RedisConPool::RedisConPool()
+{
+	
+}
+
+void RedisConPool::init(std::string ip, int port, std::string pwd)
+{
+	this->ip = ip;
+	this->port = port;
+	this->pwd = pwd;
+	std::cout << ip << ":" << port << std::endl;
+}
+
+bool RedisConPool::PoolStart(std::size_t Size)
 {
 	stop = 0;
+	std::cout << "[ RedisConPool Notice ] Start Pool With Size: " << Size << std::endl;
 	for (int i = 0; i < Size; i++) {
 		redisContext* io = redisConnect(ip.c_str(), port);
 		if (io == nullptr || io->err) {
@@ -14,9 +29,10 @@ RedisConPool::RedisConPool(std::string ip, int port, std::string Pwd, std::size_
 			redisFree(io);
 			continue;
 		}
-		redisReply* Rplay = (redisReply*)redisCommand(io, "AUTH %s", "123456");
+		redisReply* Rplay = (redisReply*)redisCommand(io, "AUTH %s", pwd.c_str());
 		if (Rplay == nullptr || Rplay->type == REDIS_REPLY_ERROR) {
 			freeReplyObject(Rplay);
+			std::cout << "< RedisConPool Error > AUTH Fail:" << (Rplay ? Rplay->str : "NULL") << std::endl;
 			redisFree(io);
 			continue;
 		}
@@ -25,7 +41,9 @@ RedisConPool::RedisConPool(std::string ip, int port, std::string Pwd, std::size_
 	if (RContextQueue.size() == 0) {
 		stop = 1;
 		std::cout << "< RedisConPool Error > Init Pool Failed" << std::endl;
+		return false;
 	}
+	return true;
 }
 
 void RedisConPool::ret_redisContext(std::shared_ptr<redisContext> core)
@@ -40,7 +58,11 @@ std::shared_ptr<redisContext> RedisConPool::get_Context()
 {
 	std::unique_lock<std::mutex> lock(RedisMux);
 	while (!stop && RContextQueue.size() == 0) {
-		RedisCv.wait(lock);
+		std::cv_status status = RedisCv.wait_for(lock, std::chrono::seconds(3));
+		if (status == std::cv_status::timeout) {
+			std::cout << "< RedisConPool Notify > Get Context Timeout" << std::endl;
+			return nullptr;
+		}
 	}
 	if (stop) {
 		return nullptr;

@@ -9,6 +9,8 @@
 #include "RedisMgr.h"
 #include "mysql.h"
 #include "SqlMgr.h"
+#include "GrpcClient.h"
+#include "GrpcServer.h"
 int main()
 {
 	/*test();*/
@@ -16,6 +18,7 @@ int main()
 	boost::asio::io_context ioc;
 	std::shared_ptr<HttpServer> httpServer = std::make_shared<HttpServer>(ioc, 8080);
 	httpServer->Start();
+	GrpcServer::getInstance()->startServer();
 	ioc.run();
 }
 

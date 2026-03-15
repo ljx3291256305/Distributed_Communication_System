@@ -199,23 +199,24 @@ void SearchService::deal_enterActionWidget_req(std::shared_ptr<PDU> recvPDU, std
     }
     //qDebug()<<"[ SearchService Notify ] deal_enterActionWidget_req:"<<InfoJson
     std::string user_id = InfoJson["USER"].asString();
-    std::async(std::launch::async, [tcpUser, user_id]() {
-        }
-    );
+    
     std::async(std::launch::async, &SearchService::send_offline_info, this, user_id, tcpUser);
 
 }
 
 void SearchService::send_offline_info(std::string user_id, std::shared_ptr<TcpConnect> tcpUser)
 {
-    std::vector<std::string> value;
-    if (RedisMgr::getInstance()->Rgetpop_list(user_id, -1, value) != RedisMgr::SUCCESS)return;
+    Json::Value value(Json::arrayValue);
+	std::future<Json::Value> ret = RedisMgr::getInstance()->push_redis_task(&RedisMgr::Rgetpop_list, RedisMgr::getInstance().get(), user_id, -1);
+	Json::Value value_json = ret.get();
+    if ( value_json["ERR"].asInt() != RedisMgr::SUCCESS)return;
     //    qDebug()<<"[ SearchService Notify ] send_offline_info:"<<value;
+	value = value_json["VALUE"];
     for (auto info : value) {
         SERV_MOD mod;
         int type;
         Json::Value body;
-        if (!ParseTool::ParseOfflineStr(info, mod, type, body)) continue;
+        if (!ParseTool::ParseOfflineStr(info.asString(), mod, type, body)) continue;
 		boost::asio::post(tcpUser->get_context(), [tcpUser, mod, type, body]() {
 			tcpUser->Send_Msg(mod, type, body);
 			});

@@ -47,7 +47,16 @@ void Widget::HttpSlotLogin(QJsonObject Data)
 {
     if(Data["ERR"].toInt()==1){
         QMessageBox::information(this,"登录失败","<原因>:"+Data["ERRMSG"].toString());
-    }
+        return;
+    }    
+    cacheUserInfo=Data;
+    emit TcpClient::GetInstance()->tcpToAttach();
+
+}
+
+void Widget::doIdentify()
+{
+    emit TcpClient::GetInstance()->Sig_SendMsg(SERV_MOD_USER,LOGIN_REQ,this->cacheUserInfo);
 }
 
 
@@ -146,6 +155,8 @@ void Widget::LinkTcpSignalAndSlot()
 {
     connect((CUserService*)MessageDispatcher::GetInstance()->get_worker(SERV_MOD_USER),&CUserService::TcpSig_Login,
             this,&Widget::TcpSlotLogin);
+    connect((CUserService*)MessageDispatcher::GetInstance()->get_worker(SERV_MOD_USER),&CUserService::identify,
+            this,&Widget::doIdentify);
 }
 
 void Widget::LinkHttpSignalAndSlot()
@@ -161,6 +172,7 @@ void Widget::LinkHttpSignalAndSlot()
 
     connect(HttpMsgdispatcher::GetInstance().get(),
             &HttpMsgdispatcher::sig_login_to_Widget,this,&Widget::HttpSlotLogin);
+
 
 
 }

@@ -5,7 +5,21 @@
 #include <QPaintEvent>
 #include <QtWinExtras/QtWin>
 #include <QPainter>
-
+#include <QMouseEvent>
+#include <QCursor>
+#include <windows.h>
+#include <dwmapi.h>
+enum ResizeArea {
+    NoArea,         // 非缩放区域
+    RightArea,      // 右边缘
+    BottomArea,     // 下边缘
+    BottomRightArea,// 右下角
+    LeftArea,       // 左边缘
+    TopArea,        // 上边缘
+    TopRightArea,   // 右上角
+    TopLeftArea,    // 左上角
+    BottomLeftArea  // 左下角
+};
 class CglasseFfect  : public QWidget
 {
     Q_OBJECT
@@ -22,7 +36,7 @@ public:
     void setGlassBackgroundA(int A);
 
 
-    void paintEvent(QPaintEvent* ev);
+    void paintEvent(QPaintEvent* ev) override;
 
 
 
@@ -30,6 +44,56 @@ public:
 private:
     QColor*bgColor = nullptr;
 
+
+
+private:
+    ///最大化相关
+    bool m_isMaximized = false; // 记录当前是否最大化
+    QPoint m_restorePos;       // 还原时的窗口位置
+    QSize m_restoreSize;       // 还原时的窗口大小
+    void updateMaxBtnState(bool isMaximized);
+    void mouseDoubleClickEvent(QMouseEvent *event) override;
+    ///关闭相关
+    bool m_isClosing = false;
+
+    ///显示相关
+    bool m_isShowing = false;
+
+    ///最小化相关
+    bool m_isMinimizing = false;
+
+    ///拖动相关
+    bool m_isDragging = false; // 是否正在拖动
+    QPoint m_dragOffset;       // 鼠标按下时相对于窗口左上角的偏移量
+
+    /// 缩放相关
+    bool m_isResizing = false;       // 是否正在缩放
+    ResizeArea m_currentResizeArea; // 当前缩放区域
+    QPoint m_resizeStartPos;        // 缩放起始鼠标位置
+    QRect m_resizeStartRect;        // 缩放起始窗口尺寸/位置
+    int m_borderWidth = 4;          // 缩放区域宽度（边缘10px可拖拽）
+
+    /// 核心函数：判断鼠标所处的缩放区域
+    ResizeArea getResizeArea(const QPoint &pos);
+    /// 根据缩放区域切换光标
+    void updateCursor(const QPoint &mousePos);
+
+public:
+    ///进入界面显示
+    void showWithAnimation();
+    ///最小化
+    void minimizeWithAnimation();
+protected:
+    /// 重写鼠标事件（拖动核心）
+    void mousePressEvent(QMouseEvent *event) override;
+    void mouseMoveEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
+    /// 重写鼠标进入/离开事件（光标切换）
+    void leaveEvent(QEvent *event) override;
+
+    void maxWindowsAction();
+
+    void closeWindowsAction();
 
 };
 

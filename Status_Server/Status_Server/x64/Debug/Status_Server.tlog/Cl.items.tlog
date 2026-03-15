@@ -1,0 +1,12 @@
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\distServiceImpl.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\distServiceImpl.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\ExIO_ConfMgr.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\ExIO_ConfMgr.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\GrpcClient.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\GrpcClient.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\GrpcClientMgr.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\GrpcClientMgr.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\GrpcServer.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\GrpcServer.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\GrpcStubConPool.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\GrpcStubConPool.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\LoopTimer.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\LoopTimer.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\message.grpc.pb.cc;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\message.grpc.pb.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\message.pb.cc;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\message.pb.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\ParseTool.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\ParseTool.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\Status_Server.obj
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\UserStatusMgr.cpp;D:\VScode_code_information\qt_code\cloudProject\Status_Server\Status_Server\x64\Debug\UserStatusMgr.obj

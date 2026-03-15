@@ -1,0 +1,11 @@
+﻿  distServiceImpl.cpp
+D:\VScode_code_information\qt_code\cloudProject\Status_Server\GrpcClient.h(2,9): warning C4005: “_SILENCE_CXX17_ITERATOR_BASE_CLASS_DEPRECATION_WARNING”: 宏重定义
+  (编译源文件“distServiceImpl.cpp”)
+      D:\VScode_code_information\qt_code\cloudProject\Status_Server\GrpcClient.h(2,9):
+      之前在命令行上声明的“_SILENCE_CXX17_ITERATOR_BASE_CLASS_DEPRECATION_WARNING”
+  
+D:\develop_tool\VS\Community\VC\Tools\MSVC\14.44.35207\include\concepts(12): warning STL4038: The contents of <concepts> are available only with C++20 or later.
+json_vc71_libmtd.lib(json_reader.obj) : warning LNK4099: 未找到 PDB“lib_json.pdb”(使用“json_vc71_libmtd.lib(json_reader.obj)”或在“D:\VScode_code_information\qt_code\cloudProject\Status_Server\x64\Debug\lib_json.pdb”中寻找)；正在链接对象，如同没有调试信息一样
+json_vc71_libmtd.lib(json_value.obj) : warning LNK4099: 未找到 PDB“lib_json.pdb”(使用“json_vc71_libmtd.lib(json_value.obj)”或在“D:\VScode_code_information\qt_code\cloudProject\Status_Server\x64\Debug\lib_json.pdb”中寻找)；正在链接对象，如同没有调试信息一样
+json_vc71_libmtd.lib(json_writer.obj) : warning LNK4099: 未找到 PDB“lib_json.pdb”(使用“json_vc71_libmtd.lib(json_writer.obj)”或在“D:\VScode_code_information\qt_code\cloudProject\Status_Server\x64\Debug\lib_json.pdb”中寻找)；正在链接对象，如同没有调试信息一样
+  Status_Server.vcxproj -> D:\VScode_code_information\qt_code\cloudProject\Status_Server\x64\Debug\Status_Server.exe

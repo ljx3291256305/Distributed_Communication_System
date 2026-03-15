@@ -8,6 +8,9 @@ void CUserService::UserWork()
     RegistWork(MOD_USER::LOGIN_RES,[&](std::shared_ptr<PDU>Msg){
         RecvLoginRespond(Msg);
     });
+    RegistWork(MOD_USER::TCP_CONNECTED,[&](std::shared_ptr<PDU>Msg){
+        RecvTcpConnectedRespond(Msg);
+    });
 }
 CUserService::CUserService(QObject *parent) : ServiceCore(parent)
 {
@@ -38,4 +41,10 @@ void CUserService::RecvLoginRespond(std::shared_ptr<PDU>recvBag)
 
     emit TcpSig_Login(LoginStatus,LoginSay);
 
+}
+
+void CUserService::RecvTcpConnectedRespond(std::shared_ptr<PDU> recvBag)
+{
+    Q_UNUSED(recvBag);
+    emit identify();
 }

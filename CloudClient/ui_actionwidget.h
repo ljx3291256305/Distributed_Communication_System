@@ -45,20 +45,20 @@ public:
     {
         if (ActionWidget->objectName().isEmpty())
             ActionWidget->setObjectName(QString::fromUtf8("ActionWidget"));
-        ActionWidget->resize(1336, 1087);
+        ActionWidget->resize(1421, 1127);
         ActionWidget->setMinimumSize(QSize(1336, 1087));
         ActionWidget->setMaximumSize(QSize(66666, 16777215));
         ActionWidget->setStyleSheet(QString::fromUtf8(""));
         verticalLayout_4 = new QVBoxLayout(ActionWidget);
         verticalLayout_4->setSpacing(0);
         verticalLayout_4->setObjectName(QString::fromUtf8("verticalLayout_4"));
-        verticalLayout_4->setContentsMargins(0, 0, 0, 0);
+        verticalLayout_4->setContentsMargins(10, 10, 10, 10);
         titlewidget = new QWidget(ActionWidget);
         titlewidget->setObjectName(QString::fromUtf8("titlewidget"));
         titlewidget->setStyleSheet(QString::fromUtf8("#titlewidget\n"
 "{\n"
 "	background-color: transparent;\n"
-"	border-radius: 13px;\n"
+"	border-radius: 10px;\n"
 "	border: 2px solid rgb(85, 170, 255); /* 2px\345\256\275\347\232\204\346\265\205\347\201\260\350\211\262\345\256\236\347\272\277\350\276\271\346\241\206 */\n"
 "	padding: 1px;\n"
 "}"));
@@ -97,8 +97,8 @@ public:
 
         HeadPicBtn = new QPushButton(titlewidget);
         HeadPicBtn->setObjectName(QString::fromUtf8("HeadPicBtn"));
-        HeadPicBtn->setMinimumSize(QSize(65, 65));
-        HeadPicBtn->setMaximumSize(QSize(65, 65));
+        HeadPicBtn->setMinimumSize(QSize(60, 60));
+        HeadPicBtn->setMaximumSize(QSize(60, 60));
         HeadPicBtn->setLayoutDirection(Qt::LeftToRight);
         HeadPicBtn->setStyleSheet(QString::fromUtf8("/* \345\244\264\345\203\217\346\214\211\351\222\256\357\274\210QPushButton#HeadPicBtn\357\274\211\357\274\232\346\250\241\346\213\237\345\234\206\345\275\242\345\244\264\345\203\217\345\256\271\345\231\250 */\n"
 "QPushButton#HeadPicBtn {\n"
@@ -117,7 +117,7 @@ public:
 
         UserName = new QLabel(titlewidget);
         UserName->setObjectName(QString::fromUtf8("UserName"));
-        UserName->setMinimumSize(QSize(0, 30));
+        UserName->setMinimumSize(QSize(0, 70));
         QFont font;
         font.setBold(true);
         font.setWeight(75);
@@ -220,7 +220,7 @@ public:
         title->setText(QApplication::translate("ActionWidget", "Q\345\270\201", nullptr));
         label->setText(QString());
         label_2->setText(QString());
-        HeadPicBtn->setText(QApplication::translate("ActionWidget", "\345\244\264\345\203\217", nullptr));
+        HeadPicBtn->setText(QString());
         label_3->setText(QString());
         UserName->setText(QApplication::translate("ActionWidget", "\347\224\250\346\210\267\345\220\215", nullptr));
         miniBtn->setText(QString());

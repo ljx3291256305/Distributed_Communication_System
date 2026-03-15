@@ -73,6 +73,7 @@ QWidget#rightwig {
        <widget class="QStackedWidget" name="stackedWidget">
         <widget class="chatArea" name="chats"/>
         <widget class="informArea" name="informs"/>
+        <widget class="QWidget" name="friDetail"/>
        </widget>
       </item>
      </layout>

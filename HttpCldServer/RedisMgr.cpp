@@ -1,9 +1,16 @@
 #include "RedisMgr.h"
 #include "RedisConPool.h"
+#include "ExIO_ConfMgr.h"
 RedisMgr::RedisMgr()
 {
 	stop_ = 0;
+	pool_status = 0;
 	pool = std::make_shared<RedisConPool>();
+	Json::Value info = ExIO_ConfMgr::getInstance()->get_redisConf("default");
+	pool->init(info["ip"].asString(), info["port"].asInt(), info["pwd"].asString());
+	if (pool->PoolStart()) {
+		pool_status = 1;
+	}
 	thread_ = std::thread(&RedisMgr::eventLoop, this);
 
 }
@@ -121,7 +128,7 @@ void RedisMgr::GetDel(const std::string& key, std::string& value)
 		pool->ret_redisContext(context);
 		return;
 	}
-	std::cout << "[ RedisMgr Notice ] DEL Success" << std::endl;
+	std::cout << "[ RedisMgr Notify ] DEL Success" << std::endl;
 	freeReplyObject(del_reply);
 	pool->ret_redisContext(context);
 }

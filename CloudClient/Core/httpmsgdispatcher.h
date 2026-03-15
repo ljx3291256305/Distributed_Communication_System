@@ -23,7 +23,6 @@ private:
     void handerRegister(QJsonObject Data);
 
 signals:
-    void Login(QJsonObject Data);
     void Regist(QJsonObject Data);
     void sig_login_to_Widget(QJsonObject Data);
 

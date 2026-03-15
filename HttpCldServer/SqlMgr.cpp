@@ -1,19 +1,20 @@
 #include "SqlMgr.h"
-
+#include "mysqlConPool.h"
+#include "ExIO_ConfMgr.h"
+#include "mysql.h"
 SqlMgr::SqlMgr()
 {
 	status = 1;
 	stop_ = 0;
-	sqlCon = mysql_init(NULL);
-	if(sqlCon==NULL){
-		std::cout << "< SqlMgr Error > Mysql_Init Failed" << std::endl;
+	Json::Value info = ExIO_ConfMgr::getInstance()->get_mysqlConf("default");
+	pool=std::make_shared<mysqlConPool>();
+	pool->init(info["ip"].asString(), info["port"].asInt(), info["user"].asString(), info["pwd"].asString(), info["db1"].asString());
+	if(pool->start_pool()) {
 		status = 0;
-		return;
+		std::cout << "[ SqlMgr Notice ] Init Pool Success" << std::endl;
 	}
-	if (!mysql_real_connect(sqlCon, "127.0.0.1", "root", "123456LU", "clouduser", 3306, NULL, 0)) {
-		std::cout << "< SqlMgr Error > Connect Failed: " << mysql_error(sqlCon) << std::endl;
-		status = 0;
-		return;
+	else {
+		std::cout << "< SqlMgr Error > Init Pool Failed" << std::endl;
 	}
 	thread_ = std::move(std::thread(&SqlMgr::sql_eventLoop, this));
 
@@ -25,66 +26,94 @@ SqlMgr::~SqlMgr()
 	stop_ = 1;
 	cv_.notify_all();
 	if (thread_.joinable()) thread_.join();
-	mysql_close(sqlCon);
 }
 
-SQL_INFO SqlMgr::insert_User(std::string userid, std::string password, std::string name)
+Json::Value SqlMgr::insert_User(std::string userid, std::string password, std::string name)
 {
+	Json::Value ret;
 	if(is_connected()!=SQL_INFO::SQL_INFO_SUCCESS){
-		return SQL_INFO::SQL_INFO_ERROR;
+		ret["ERR"]= SQL_INFO::SQL_INFO_ERROR;
+		return ret;
 	}
 	std::string query = "INSERT INTO userinfo (user_id, password, names) VALUES ('" + userid + "', '" + password + "', '" + name + "')";
-	if (mysql_query(sqlCon, query.c_str())) {
-		std::cout << "< SqlMgr Error > Insert User Failed: " << mysql_error(sqlCon) << std::endl;
-		return SQL_INFO::SQL_INFO_INSERT_ERROR;
+	auto sqlCon = pool->get_mysqlContext();
+	if (mysql_query(sqlCon.get(), query.c_str())) {
+		std::cout << "< SqlMgr Error > Insert User Failed: " << mysql_error(sqlCon.get()) << std::endl;
+		pool->ret_mysqlContext(sqlCon);
+		ret["ERR"] = SQL_INFO::SQL_INFO_INSERT_ERROR;
+		return ret;
 	}
-	return SQL_INFO::SQL_INFO_SUCCESS;
+	pool->ret_mysqlContext(sqlCon);
+	ret["ERR"] = SQL_INFO::SQL_INFO_SUCCESS;
+	return ret;
 }
 
-SQL_INFO SqlMgr::query_User(std::string userid, std::string& out_password, std::string& out_name)
+Json::Value SqlMgr::query_User(std::string userid)
 {
-	if(is_connected()!=SQL_INFO::SQL_INFO_SUCCESS){
-		return SQL_INFO::SQL_INFO_ERROR;
+	Json::Value ret;
+	if (is_connected() != SQL_INFO::SQL_INFO_SUCCESS) {
+		ret["ERR"]=SQL_INFO::SQL_INFO_ERROR;
+		return ret;
 	}
 	std::string query = "SELECT password, names, online_status FROM userinfo WHERE user_id = '" + userid + "'";
-	if (mysql_query(sqlCon, query.c_str())) {
-		std::cout << "< SqlMgr Error > Query User Failed: " << mysql_error(sqlCon) << std::endl;
-		return SQL_INFO::SQL_INFO_ERROR;
+	auto sqlCon = pool->get_mysqlContext();
+	if (mysql_query(sqlCon.get(), query.c_str())) {
+		std::cout << "< SqlMgr Error > Query User Failed: " << mysql_error(sqlCon.get()) << std::endl;
+		pool->ret_mysqlContext(sqlCon);
+		ret["ERR"] = SQL_INFO::SQL_INFO_ERROR;
+		return ret;
 	}
-	MYSQL_RES* res = mysql_store_result(sqlCon);
+	MYSQL_RES* res = mysql_store_result(sqlCon.get());
 	if (res == NULL) {
-		std::cout << "< SqlMgr Error > Store Result Failed: " << mysql_error(sqlCon) << std::endl;
-		return SQL_INFO::SQL_INFO_ERROR;
+		std::cout << "< SqlMgr Error > Store Result Failed: " << mysql_error(sqlCon.get()) << std::endl;
+		mysql_free_result(res);
+		pool->ret_mysqlContext(sqlCon);
+		ret["ERR"] = SQL_INFO::SQL_INFO_ERROR;
+		return ret;
 	}
 	MYSQL_ROW row = mysql_fetch_row(res);
 	if (row == NULL) {
-		std::cout << "[ SqlMgr Notify ] Fetch Row Failed or No Such User: " << mysql_error(sqlCon) << std::endl;
+		std::cout << "[ SqlMgr Notify ] Fetch Row Failed or No Such User: " << mysql_error(sqlCon.get()) << std::endl;
 		mysql_free_result(res);
-		return SQL_INFO::SQL_INFO_QUERY_NOTICE_NOUSER;
+		pool->ret_mysqlContext(sqlCon);
+		ret["ERR"] = SQL_INFO::SQL_INFO_QUERY_NOTICE_NOUSER;
+		return ret;
 	}
-	out_password = row[0];
-	out_name = row[1];
-	return SQL_INFO_SUCCESS;
+
+	ret["PWD"] = row[0];
+	ret["ERR"] = SQL_INFO::SQL_INFO_SUCCESS;
+	return ret;
 }
 
-SQL_INFO SqlMgr::isExist_User(std::string userid, Json::Value & info, bool & ret)//ret ：0-不存在 ; 1-存在
+Json::Value SqlMgr::isExist_User(std::string userid)//ret ：0-不存在 ; 1-存在
 {
-	ret = true;
+	Json::Value ret;
 	if (is_connected() != SQL_INFO::SQL_INFO_SUCCESS) {
-		return SQL_INFO::SQL_INFO_ERROR;
+		ret["ERR"] = SQL_INFO::SQL_INFO_ERROR;
+		return ret;
 	}
+	auto sqlCon = pool->get_mysqlContext();
 	std::string query = "SELECT names FROM userinfo WHERE user_id = '" + userid + "'";
-	if (mysql_query(sqlCon, query.c_str())) {
-		return SQL_INFO::SQL_INFO_ERROR;
+	if (mysql_query(sqlCon.get(), query.c_str())) {
+		std::cout << "< SqlMgr Error > Query User Failed: " << mysql_error(sqlCon.get()) << std::endl;
+		pool->ret_mysqlContext(sqlCon);
+		ret["ERR"] = SQL_INFO::SQL_INFO_ERROR;
+		return ret;
 	}
-	MYSQL_RES* res = mysql_store_result(sqlCon);
+	MYSQL_RES* res = mysql_store_result(sqlCon.get());
 	MYSQL_ROW row = mysql_fetch_row(res);
 	if (row == NULL) {
-		ret = false;
-		return SQL_INFO::SQL_INFO_SUCCESS;
+		pool->ret_mysqlContext(sqlCon);
+		mysql_free_result(res);
+		ret["ERR"]=SQL_INFO::SQL_INFO_SUCCESS;
+		ret["isExist"] = 0;
 	}
-	else info["NAME"] = std::string(row[0]);
-	return SQL_INFO::SQL_INFO_SUCCESS;
+	ret["NAME"] = std::string(row[0]);
+	ret["isExist"] = 1;
+	ret["ERR"] = SQL_INFO::SQL_INFO_SUCCESS;
+	mysql_free_result(res);
+	pool->ret_mysqlContext(sqlCon);
+	return ret;
 }
 
 void SqlMgr::sql_eventLoop()
@@ -106,9 +135,11 @@ void SqlMgr::sql_eventLoop()
 
 SQL_INFO SqlMgr::is_connected()
 {
-	if (mysql_ping(sqlCon) == 0) {
+
+	if(pool->PoolStatus()) {
+		
 		return SQL_INFO::SQL_INFO_SUCCESS;
 	}
-	std::cout << "< SqlMgr Error > Ping Failed: " << mysql_error(sqlCon) << std::endl;
+	std::cout << "< DBControler Error > Disconnected from database" << std::endl;
 	return SQL_INFO::SQL_INFO_ERROR;
 }

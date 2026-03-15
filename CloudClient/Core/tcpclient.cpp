@@ -7,17 +7,16 @@
 TcpClient::TcpClient(QObject *parent) : QObject(parent)
 {
     InitFormConfig();
-    SlotForHttpClient();
     connect(&m_TcpSocket,&QTcpSocket::readyRead,this,&TcpClient::RecvMsg);
-    connect(&m_TcpSocket,&QTcpSocket::disconnected,[this](){
-        this->m_TcpSocket.close();
-    });
+    connect(this,&TcpClient::tcpToAttach,this,&TcpClient::SlotForAttach);
+    connect(&m_TcpSocket,&QTcpSocket::disconnected,[this](){this->m_TcpSocket.close();});
     connect(this,&TcpClient::Sig_Sends,this,&TcpClient::SendMsgs);
     connect(this,&TcpClient::Sig_SendMsg,this,&TcpClient::Slot_sendMsg);
     connect(&m_TcpSocket,QOverload<QAbstractSocket::SocketError>::of(&QTcpSocket::error)
             ,[](QAbstractSocket::SocketError erc){
         qDebug()<<"< TcpClient Error > Justfiy Error :"<<erc;
     });
+    connect(&m_TcpSocket,&QTcpSocket::connected,this,&TcpClient::slotConnect);
 }
 int TcpClient::InitFormConfig(QString FileName)
 {
@@ -37,20 +36,6 @@ int TcpClient::InitFormConfig(QString FileName)
 QTcpSocket& TcpClient::getUserTcp()
 {
     return m_TcpSocket;
-}
-
-void TcpClient::Justify(QJsonObject JustifyData)
-{
-    try {
-      if(m_TcpSocket.state()==QAbstractSocket::ConnectedState) return;
-      m_TcpSocket.connectToHost(this->ServerIp,this->ServerPort);
-      connect(&m_TcpSocket,&QTcpSocket::connected,[this,JustifyData](){
-          this->Slot_sendMsg(SERV_MOD_USER,MOD_USER::LOGIN_REQ,JustifyData);
-      });
-
-    } catch (std::exception & x) {
-        qDebug()<<"{ TcpClient Except } Justify Error: "<<x.what()<<endl;
-    }
 }
 
 void TcpClient::SendMsgs(myuint Type, QJsonObject Info)
@@ -105,9 +90,21 @@ void TcpClient::Slot_sendMsg(myuint Mod, myuint Type, QJsonObject Info)
     MSG=nullptr;
 }
 
-void TcpClient::SlotForHttpClient()
+void TcpClient::slotConnect()
 {
-    connect(HttpMsgdispatcher::GetInstance().get(),&HttpMsgdispatcher::Login,
-            this,&TcpClient::Justify);
+    ServiceCore * worker=MessageDispatcher::GetInstance()->get_worker(SERV_MOD_USER);
+    if(worker){
+        worker->do_work(TCP_CONNECTED,nullptr);
+    }
 }
+
+void TcpClient::SlotForAttach()
+{
+    if(m_TcpSocket.state()==QAbstractSocket::ConnectedState){
+        qDebug()<<"[ TcpClient Notify ] : "<<__FUNCTION__<<" connected";
+        return;
+    }
+    this->m_TcpSocket.connectToHost(ServerIp,ServerPort);
+}
+
 

@@ -22,12 +22,7 @@ void HttpMsgdispatcher::Reg_work(HTTP_ACT Type, std::function<void (HttpMsgdispa
 
 void HttpMsgdispatcher::handlerLoginTcp(QJsonObject Data)
 {
-    if(Data["ERR"].toInt()==1){
-        qDebug()<<"< HttpMsgdispatcher Error > handlerLoginTcp :"<<Data["ERRMSG"].toString();
-        emit sig_login_to_Widget(Data);
-        return;
-    }
-    emit Login(Data);
+    emit sig_login_to_Widget(Data);
 }
 
 void HttpMsgdispatcher::handerRegister(QJsonObject Data)

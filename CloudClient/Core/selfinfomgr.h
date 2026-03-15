@@ -17,10 +17,15 @@ public:
     void Set_SelfName(QString name);
     QString Get_SelfName();
 
+    QString get_headpicTrial();
+
+    QString get_FriHeadpicTrial(QString fid);
+
 private:
     QString UserId;
 
     QString SelfName;
+
 
 signals:
 

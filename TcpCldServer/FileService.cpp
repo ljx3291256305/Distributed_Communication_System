@@ -10,9 +10,11 @@
 #include <vector>
 #include <string>
 #include "SeviceFactory.h"
+#include <filesystem>
 REGISTER_CLASS(FileService)
+namespace fs = std::filesystem;
 FileService::FileService()
-{
+{	
 	pool = std::make_shared<AsioIoServicePool>(1);
 	file_work();
 }
@@ -21,6 +23,11 @@ void FileService::file_work()
 	RegisterWork(FILE_PG_REQUEST, [&](std::shared_ptr<PDU> Msg, std::shared_ptr<TcpConnect> tcpUser) {
 		boost::asio::post(pool->GetIoService(), [=]() {
 			deal_file_pg_request(Msg, tcpUser);
+			});
+		});
+	RegisterWork(FILE_UH_REQ, [&](std::shared_ptr<PDU> Msg, std::shared_ptr<TcpConnect> tcpUser) {
+		boost::asio::post(pool->GetIoService(), [=]() {
+			deal_file_headpic_req(Msg, tcpUser);
 			});
 		});
 }
@@ -80,18 +87,103 @@ void FileService::deal_file_pg_request(std::shared_ptr<PDU>recvPDU, std::shared_
 	file.close();
 }
 
+void FileService::deal_file_headpic_req(std::shared_ptr<PDU> recvPDU, std::shared_ptr<TcpConnect> tcpUser)
+{
+	Json::Value MsgInfo;
+	MsgInfo["ERR"] = 0;
+	//½âÎöÊ§°Ü£¬·µ»Ø´íÎó
+	if (!ParseTool::ParsePDU(recvPDU, MsgInfo)) {
+		MsgInfo["ERR"] = 1;
+		MsgInfo["ERRMSG"] = "< FileService Error > deal_file_g_request :Parse Error";
+		boost::asio::post(tcpUser->get_context(), [MsgInfo, tcpUser]() {
+			tcpUser->Send_Msg(SERV_MOD_FILE, FILE_UH_ACK, MsgInfo);
+			});
+		return;
+	}
+
+	std::string user_dir = SUSER_DATA_TRAIL + std::string("/") + MsgInfo["TAGDIR"].asString();
+	std::string file_path = user_dir +"/" + MsgInfo["FNAME"].asString();
+
+	bool create_dir = fs::create_directories(user_dir);
+	//ÅĞ¶ÏÎÄ¼şÊÇ·ñ´æÔÚ£¬Èç¹û²»´æÔÚÇÒ´´½¨Ä¿Â¼³É¹¦£¨Ä¿Â¼²»´æÔÚ=>ÎÄ¼şÒ»¶¨²»´æÔÚ£©£¬Ôò·µ»Ø´íÎó
+	if (!fs::exists(file_path)||create_dir) {
+		MsgInfo["ERR"] = 2;
+		MsgInfo["ERRMSG"] = "< FileService Error > deal_file_headpic_req: File Not Exist";
+		boost::asio::post(tcpUser->get_context(), [MsgInfo, tcpUser]() {
+			tcpUser->Send_Msg(SERV_MOD_FILE, FILE_UH_ACK, MsgInfo);
+			});
+		return;
+	}
+	std::ifstream file(file_path, std::ios::in | std::ios::binary);
+	//ÎÄ¼ş´ò¿ªÊ§°Ü£¬·µ»Ø´íÎó
+	if (!file.is_open()) {
+		MsgInfo["ERR"] = 1;
+		std::cout << "< FileService Error > deal_file_headpic_req: File Error\n";
+		boost::asio::post(tcpUser->get_context(), [MsgInfo, tcpUser]() {
+			tcpUser->Send_Msg(SERV_MOD_FILE, FILE_UH_ACK, MsgInfo);
+			});
+		return;
+	}
+	
+	int pg = MsgInfo["PG"].asInt();
+	file.seekg(pg, std::ios::beg);
+	std::vector<char>ByteStr(FILE_BLOCK);
+	file.read(ByteStr.data(), FILE_BLOCK);
+	std::streamsize readBytes = file.gcount();
+	MsgInfo["CONTANT"] = bytes_to_Base64(ByteStr, readBytes);
+	if (readBytes < FILE_BLOCK) {
+		MsgInfo["OK"] = 1;
+	}
+	MsgInfo["SIZE"] = (int)readBytes;
+	boost::asio::post(tcpUser->get_context(), [MsgInfo, tcpUser]() {
+		tcpUser->Send_Msg(SERV_MOD_FILE, FILE_UH_ACK, MsgInfo);
+		});
+	
+
+}
+
 std::vector<char> FileService::base64_decode_to_vector(const std::string& input)
 {
 	using namespace boost::beast::detail;
 
-	// é¢„åˆ†é…è¶³å¤Ÿçš„ç©ºé—´
+	// Ô¤·ÖÅä×ã¹»µÄ¿Õ¼ä
 	std::vector<char> output(base64::decoded_size(input.size()));
 
-	// è§£ç 
+	// ½âÂë
 	auto result = base64::decode(output.data(), input.data(), input.size());
 
-	// result.first æ˜¯å®é™…å†™å…¥çš„å­—èŠ‚æ•°
+	// result.first ÊÇÊµ¼ÊĞ´ÈëµÄ×Ö½ÚÊı
 	output.resize(result.first);
 
 	return output;
+}
+
+std::string FileService::bytes_to_Base64(const std::vector<char>& bs, int size)
+{
+	// 1. ÑÏ¸ñµÄ²ÎÊıĞ£Ñé£¨ºËĞÄ£º·ÀÖ¹size³¬³övectorÊµ¼Ê³¤¶È£©
+	if (size < 0) {
+		throw std::invalid_argument("bytes_to_Base64: ÊäÈë³¤¶È²»ÄÜÎª¸ºÊı");
+	}
+	if (static_cast<size_t>(size) > bs.size()) {
+		throw std::invalid_argument("bytes_to_Base64: ÊäÈë³¤¶È³¬¹ıvectorÊµ¼Ê´æ´¢µÄ×Ö½ÚÊı");
+	}
+	if (size == 0) {
+		return ""; // ¿ÕÊı¾İÖ±½Ó·µ»Ø¿Õ×Ö·û´®
+	}
+
+	// 2. ¼ÆËãBase64±àÂëºóµÄÊä³ö³¤¶È£¨Boost.Beast¹¤¾ßº¯Êı£©
+	std::size_t encode_len = boost::beast::detail::base64::encoded_size(size);
+
+	// 3. ³õÊ¼»¯Êä³ö»º³åÇø£¨°´±àÂë³¤¶È·ÖÅä£¬±ÜÃâÄÚ´æÔ½½ç£©
+	std::vector<char> output(encode_len);
+
+	// 4. Ö´ĞĞBase64±àÂë£¨vectorµÄdata()·µ»ØÁ¬ĞøÄÚ´æµÄÖ¸Õë£¬¿ÉÖ±½Ó´«Èë£©
+	auto written = boost::beast::detail::base64::encode(
+		output.data(),  // Êä³ö»º³åÇøÖ¸Õë
+		bs.data(),      // ÊäÈë×Ö½ÚÁ÷Ö¸Õë£¨vector<char>µÄÊ×µØÖ·£©
+		size            // Òª±àÂëµÄ×Ö½Ú³¤¶È
+	);
+
+	// 5. ¹¹Ôì×îÖÕµÄBase64×Ö·û´®£¨Ö¸¶¨³¤¶È£¬±ÜÃâÖÕÖ¹·ûÎÊÌâ£©
+	return std::string(output.data(), written);
 }

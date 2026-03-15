@@ -1,7 +1,8 @@
 #pragma once
+
 #include "Global.h"
 #include "Singleton.h"
-#include "mysql.h"
+class mysqlConPool;
 enum SQL_INFO {
     SQL_INFO_SUCCESS,
     SQL_INFO_ERROR,
@@ -14,13 +15,15 @@ class SqlMgr :public Singleton<SqlMgr>
 public:
 	SqlMgr();
 	~SqlMgr();
-    SQL_INFO insert_User(std::string userid, std::string password,std::string name="DEFAULT");
-	SQL_INFO query_User(std::string userid, std::string& out_password, std::string& out_name);
-	SQL_INFO isExist_User(std::string userid, Json::Value& info, bool & ret);
+public:
+	///sole ret value fuctions
+    Json::Value insert_User(std::string userid, std::string password,std::string name="DEFAULT");
+	Json::Value query_User(std::string userid);
+	Json::Value isExist_User(std::string userid);
 	template<typename Fuc,typename... Args>
 	auto push_onlyRet_task(Fuc&& f, Args&&...args) -> std::future<typename std::invoke_result<Fuc, Args ...>::type>;
 private:
-	MYSQL* sqlCon;
+	std::shared_ptr<mysqlConPool> pool;
 	int status;
 	std::thread thread_;
 	std::mutex mutex_;
