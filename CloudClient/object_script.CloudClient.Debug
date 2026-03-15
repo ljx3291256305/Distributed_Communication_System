@@ -1,3 +1,4 @@
+debug/filemgr.o
 debug/httpclient.o
 debug/httpmsgdispatcher.o
 debug/messagedispatcher.o
@@ -66,6 +67,7 @@ debug/textbubble.o
 debug/widget.o
 debug/qrc_config.o
 debug/qrc_pic.o
+debug/moc_filemgr.o
 debug/moc_httpclient.o
 debug/moc_httpmsgdispatcher.o
 debug/moc_messagedispatcher.o

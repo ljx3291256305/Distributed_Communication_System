@@ -1,6 +1,6 @@
 #include "TcpConnect.h"
 #include "deallogicobj.h"
-#include "statusserver.h"
+#include "UserManager.h"
 TcpConnect::TcpConnect(boost::asio::io_context& ioc)
 	:ioc(ioc), CoreCli(ioc), wait_time(ioc)
 {
@@ -16,7 +16,6 @@ tcp::socket& TcpConnect::get_socket()
 void TcpConnect::__Start()
 {
 	Read_Msg();
-	connect_to_status();
 	wait_time.expires_after(std::chrono::seconds(3));
 	wait_time.async_wait([this ,self=shared_from_this()](const boost::system::error_code& ec) {
 		if (ec) {
@@ -118,15 +117,9 @@ void TcpConnect::HandlerRead_body(std::shared_ptr<TcpConnect> self, boost::syste
 	Read_Msg();
 }
 
-void TcpConnect::connect_to_status()
-{
-	StatusServer::getInstance()->set_sig_conn(shared_from_this());
-}
-
 void TcpConnect::justify_ok(std::string id)
 {
 	wait_time.cancel();
-	StatusServer::getInstance()->set_userId_conn(id, shared_from_this());
 }
 
 void TcpConnect::disconnect_to_status()
@@ -135,7 +128,5 @@ void TcpConnect::disconnect_to_status()
 	if (CoreCli.is_open()) {
 		CoreCli.close();
 	}
-	
-	StatusServer::getInstance()->remove_sig_conn(shared_from_this());
-	StatusServer::getInstance()->remove_userId_conn(shared_from_this());
+	UserManager::getInstance()->MakeUserDownline(shared_from_this());
 }

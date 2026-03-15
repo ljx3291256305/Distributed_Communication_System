@@ -30,6 +30,7 @@ private:
 	std::condition_variable cv_;
 	std::queue<std::function<void()>>task_queue;
 	int stop_;
+	int pool_status;
 	void eventLoop();
 };
 

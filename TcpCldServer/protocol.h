@@ -3,10 +3,8 @@
 #include<iostream>
 #include<stdlib.h>
 #include<string.h>
+#include "MacroDef.h"
 typedef unsigned long myuint;
-
-#define FILE_BLOCK 1024*20
-
 enum HTTP_ACT {
     HTTP_ACT_MIN = 0,
     HTTP_ACT_LOGIN,
@@ -53,6 +51,8 @@ enum MOD_FILE {
     FILE_ERR = 0,
     FILE_PG_REQUEST,
     FILE_PG_ACK,
+    FILE_UH_REQ,
+    FILE_UH_ACK,
 };
 enum MOD_DEV {
     DEV_ERR=0,

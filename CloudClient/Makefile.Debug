@@ -47,7 +47,8 @@ OBJECTS_DIR   = debug
 
 ####### Files
 
-SOURCES       = Core\httpclient.cpp \
+SOURCES       = Core\filemgr.cpp \
+		Core\httpclient.cpp \
 		Core\httpmsgdispatcher.cpp \
 		Core\messagedispatcher.cpp \
 		Core\mqttclient.cpp \
@@ -114,6 +115,7 @@ SOURCES       = Core\httpclient.cpp \
 		someItem\textbubble.cpp \
 		widget.cpp debug\qrc_config.cpp \
 		debug\qrc_pic.cpp \
+		debug\moc_filemgr.cpp \
 		debug\moc_httpclient.cpp \
 		debug\moc_httpmsgdispatcher.cpp \
 		debug\moc_messagedispatcher.cpp \
@@ -172,7 +174,8 @@ SOURCES       = Core\httpclient.cpp \
 		debug\moc_friendreqitem.cpp \
 		debug\moc_groupchatitem.cpp \
 		debug\moc_widget.cpp
-OBJECTS       = debug/httpclient.o \
+OBJECTS       = debug/filemgr.o \
+		debug/httpclient.o \
 		debug/httpmsgdispatcher.o \
 		debug/messagedispatcher.o \
 		debug/mqttclient.o \
@@ -240,6 +243,7 @@ OBJECTS       = debug/httpclient.o \
 		debug/widget.o \
 		debug/qrc_config.o \
 		debug/qrc_pic.o \
+		debug/moc_filemgr.o \
 		debug/moc_httpclient.o \
 		debug/moc_httpmsgdispatcher.o \
 		debug/moc_messagedispatcher.o \
@@ -299,7 +303,8 @@ OBJECTS       = debug/httpclient.o \
 		debug/moc_groupchatitem.o \
 		debug/moc_widget.o
 
-DIST          =  Core\httpclient.h \
+DIST          =  Core\filemgr.h \
+		Core\httpclient.h \
 		Core\httpmsgdispatcher.h \
 		Core\messagedispatcher.h \
 		Core\mqttclient.h \
@@ -363,7 +368,8 @@ DIST          =  Core\httpclient.h \
 		someItem\groupchatitem.h \
 		someItem\picturebubble.h \
 		someItem\textbubble.h \
-		widget.h Core\httpclient.cpp \
+		widget.h Core\filemgr.cpp \
+		Core\httpclient.cpp \
 		Core\httpmsgdispatcher.cpp \
 		Core\messagedispatcher.cpp \
 		Core\mqttclient.cpp \
@@ -448,11 +454,11 @@ qmake: FORCE
 qmake_all: FORCE
 
 dist:
-	$(ZIP) CloudClient.zip $(SOURCES) $(DIST) CloudClient.pro ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\spec_pre.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\qdevice.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\device_config.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\sanitize.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\gcc-base.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\g++-base.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\angle.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\windows_vulkan_sdk.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\windows-vulkan.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\g++-win32.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\qconfig.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3danimation.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3danimation_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dcore.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dcore_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dextras.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dextras_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dinput.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dinput_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dlogic.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dlogic_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquick.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquick_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickanimation.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickanimation_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickextras.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickextras_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickinput.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickinput_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickrender.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickrender_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickscene2d.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickscene2d_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3drender.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3drender_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_accessibility_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axbase.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axbase_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axcontainer.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axcontainer_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axserver.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axserver_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_bluetooth.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_bluetooth_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_bootstrap_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_charts.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_charts_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_concurrent.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_concurrent_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_core.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_core_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_dbus.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_dbus_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_designer.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_designer_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_designercomponents_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_devicediscovery_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_edid_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_egl_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_eventdispatcher_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_fb_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_fontdatabase_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gamepad.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gamepad_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gui.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gui_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_help.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_help_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_location.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_location_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_mqtt.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_mqtt_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimedia.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimedia_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimediawidgets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimediawidgets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_network.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_network_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_nfc.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_nfc_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_opengl.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_opengl_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_openglextensions.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_openglextensions_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_packetprotocol_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_platformcompositor_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioning.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioning_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioningquick.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioningquick_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_printsupport.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_printsupport_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qml.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qml_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmldebug_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmldevtools_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmltest.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmltest_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qtmultimediaquicktools_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quick.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quick_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickcontrols2.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickcontrols2_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickparticles_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickshapes_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quicktemplates2.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quicktemplates2_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickwidgets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickwidgets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_remoteobjects.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_remoteobjects_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_repparser.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_repparser_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_scxml.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_scxml_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sensors.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sensors_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialbus.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialbus_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialport.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialport_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sql.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sql_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_svg.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_svg_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_testlib.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_testlib_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_texttospeech.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_texttospeech_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_theme_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_uiplugin.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_uitools.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_uitools_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_vulkan_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_webchannel.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_webchannel_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_websockets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_websockets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_widgets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_widgets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_windowsuiautomation_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_winextras.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_winextras_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xml.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xml_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xmlpatterns.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xmlpatterns_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qt_functions.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qt_config.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\win32-g++\qmake.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\spec_post.prf .qmake.stash ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\exclusive_builds.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\toolchain.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\default_pre.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\default_pre.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\resolve_config.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\exclusive_builds_post.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\default_post.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\build_pass.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qml_debug.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\precompile_header.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\warn_on.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qt.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\resources.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\moc.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\opengl.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\uic.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qmake_use.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\file_copies.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\windows.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\testcase_targets.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\exceptions.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\yacc.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\lex.prf CloudClient.pro config.qrc pic.qrc ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5WinExtrasd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Widgetsd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Guid.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Mqttd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Networkd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Concurrentd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Cored.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\qtmaind.prl   config.qrc pic.qrc ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\data\dummy.cpp Core\httpclient.h Core\httpmsgdispatcher.h Core\messagedispatcher.h Core\mqttclient.h Core\mqttmsgdispatcher.h Core\selfinfomgr.h Core\tcpclient.h Customize_tool\mytitlebar.h DeviceWidget\alldetailwidget.h DeviceWidget\devdetailwidget.h DeviceWidget\devicemainwidget.h DeviceWidget\devmonitoritem.h DeviceWidget\devregwidget.h DeviceWidget\monitemwidget.h DeviceWidget\monitorwidget.h DeviceWidget\mqttaccesswidget.h DeviceWidget\mqttconfigwidget.h Global\Global.h Global\singleton.h InnerWorkComponent\chatlistwidget.h InnerWorkComponent\chattophead.h InnerWorkComponent\chatview.h InnerWorkComponent\chatwidget.h InnerWorkComponent\filewidget.h InnerWorkComponent\findwidget.h InnerWorkComponent\friendmassager.h InnerWorkComponent\informwidget.h InnerWorkComponent\scanwidget.h MutualDataStruct\db_useraccount.h MyDefineControler\cglasseffect.h MyDefineControler\glasswidget.h MyDefineControler\qqtabswitchwidget.h OtherWidget\chatarea.h OtherWidget\informarea.h OtherWidget\mytreewidget.h ThreeModules\form.h ThreeModules\leftmodule.h ThreeModules\midmodule.h ThreeModules\rightmodule.h Tool\parsetool.h WorkServe\csearchservice.h WorkServe\cuserservice.h WorkServe\deviceservice.h WorkServe\fileservice.h WorkServe\friendservice.h WorkServe\groupservice.h WorkServe\mqdevstatusservice.h WorkServe\mqdevtrainsservice.h WorkServe\mqservcore.h WorkServe\mqttmystatusservice.h WorkServe\servicecore.h actionwidget.h allnetscanwidget.h friendrequestwidget.h myscanlineedit.h protocol.h selfinfowidget.h someItem\bubbleframe.h someItem\chatitembase.h someItem\frienditem.h someItem\friendreqitem.h someItem\groupchatitem.h someItem\picturebubble.h someItem\textbubble.h widget.h  Core\httpclient.cpp Core\httpmsgdispatcher.cpp Core\messagedispatcher.cpp Core\mqttclient.cpp Core\mqttmsgdispatcher.cpp Core\selfinfomgr.cpp Core\tcpclient.cpp Customize_tool\mytitlebar.cpp DeviceWidget\alldetailwidget.cpp DeviceWidget\devdetailwidget.cpp DeviceWidget\devicemainwidget.cpp DeviceWidget\devmonitoritem.cpp DeviceWidget\devregwidget.cpp DeviceWidget\monitemwidget.cpp DeviceWidget\monitorwidget.cpp DeviceWidget\mqttaccesswidget.cpp DeviceWidget\mqttconfigwidget.cpp Global\Global.cpp Global\singleton.cpp InnerWorkComponent\chatlistwidget.cpp InnerWorkComponent\chattophead.cpp InnerWorkComponent\chatview.cpp InnerWorkComponent\chatwidget.cpp InnerWorkComponent\filewidget.cpp InnerWorkComponent\findwidget.cpp InnerWorkComponent\friendmassager.cpp InnerWorkComponent\informwidget.cpp InnerWorkComponent\scanwidget.cpp MutualDataStruct\db_useraccount.cpp MyDefineControler\cglasseffect.cpp MyDefineControler\glasswidget.cpp MyDefineControler\qqtabswitchwidget.cpp OtherWidget\chatarea.cpp OtherWidget\informarea.cpp OtherWidget\mytreewidget.cpp ThreeModules\form.cpp ThreeModules\leftmodule.cpp ThreeModules\midmodule.cpp ThreeModules\rightmodule.cpp Tool\parsetool.cpp WorkServe\csearchservice.cpp WorkServe\cuserservice.cpp WorkServe\deviceservice.cpp WorkServe\fileservice.cpp WorkServe\friendservice.cpp WorkServe\groupservice.cpp WorkServe\mqdevstatusservice.cpp WorkServe\mqdevtrainsservice.cpp WorkServe\mqservcore.cpp WorkServe\mqttmystatusservice.cpp WorkServe\servicecore.cpp actionwidget.cpp allnetscanwidget.cpp friendrequestwidget.cpp main.cpp myscanlineedit.cpp protocol.cpp selfinfowidget.cpp someItem\bubbleframe.cpp someItem\chatitembase.cpp someItem\frienditem.cpp someItem\friendreqitem.cpp someItem\groupchatitem.cpp someItem\picturebubble.cpp someItem\textbubble.cpp widget.cpp DeviceWidget\alldetailwidget.ui DeviceWidget\devdetailwidget.ui DeviceWidget\devicemainwidget.ui DeviceWidget\devmonitoritem.ui DeviceWidget\devregwidget.ui DeviceWidget\monitemwidget.ui DeviceWidget\monitorwidget.ui DeviceWidget\mqttaccesswidget.ui DeviceWidget\mqttconfigwidget.ui InnerWorkComponent\chatlistwidget.ui InnerWorkComponent\chattophead.ui InnerWorkComponent\chatview.ui InnerWorkComponent\chatwidget.ui InnerWorkComponent\filewidget.ui InnerWorkComponent\findwidget.ui InnerWorkComponent\friendmassager.ui InnerWorkComponent\informwidget.ui InnerWorkComponent\scanwidget.ui MyDefineControler\cglasseffect.ui MyDefineControler\glasswidget.ui OtherWidget\chatarea.ui OtherWidget\informarea.ui OtherWidget\mytreewidget.ui ThreeModules\form.ui ThreeModules\leftmodule.ui ThreeModules\midmodule.ui ThreeModules\rightmodule.ui actionwidget.ui allnetscanwidget.ui friendrequestwidget.ui selfinfowidget.ui someItem\chatitembase.ui someItem\frienditem.ui someItem\friendreqitem.ui someItem\groupchatitem.ui widget.ui    
+	$(ZIP) CloudClient.zip $(SOURCES) $(DIST) CloudClient.pro ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\spec_pre.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\qdevice.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\device_config.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\sanitize.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\gcc-base.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\g++-base.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\angle.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\windows_vulkan_sdk.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\windows-vulkan.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\common\g++-win32.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\qconfig.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3danimation.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3danimation_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dcore.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dcore_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dextras.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dextras_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dinput.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dinput_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dlogic.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dlogic_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquick.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquick_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickanimation.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickanimation_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickextras.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickextras_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickinput.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickinput_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickrender.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickrender_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickscene2d.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3dquickscene2d_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3drender.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_3drender_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_accessibility_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axbase.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axbase_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axcontainer.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axcontainer_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axserver.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_axserver_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_bluetooth.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_bluetooth_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_bootstrap_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_charts.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_charts_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_concurrent.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_concurrent_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_core.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_core_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_dbus.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_dbus_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_designer.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_designer_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_designercomponents_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_devicediscovery_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_edid_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_egl_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_eventdispatcher_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_fb_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_fontdatabase_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gamepad.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gamepad_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gui.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_gui_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_help.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_help_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_location.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_location_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_mqtt.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_mqtt_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimedia.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimedia_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimediawidgets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_multimediawidgets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_network.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_network_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_nfc.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_nfc_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_opengl.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_opengl_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_openglextensions.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_openglextensions_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_packetprotocol_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_platformcompositor_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioning.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioning_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioningquick.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_positioningquick_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_printsupport.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_printsupport_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qml.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qml_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmldebug_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmldevtools_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmltest.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qmltest_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_qtmultimediaquicktools_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quick.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quick_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickcontrols2.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickcontrols2_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickparticles_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickshapes_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quicktemplates2.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quicktemplates2_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickwidgets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_quickwidgets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_remoteobjects.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_remoteobjects_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_repparser.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_repparser_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_scxml.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_scxml_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sensors.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sensors_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialbus.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialbus_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialport.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_serialport_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sql.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_sql_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_svg.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_svg_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_testlib.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_testlib_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_texttospeech.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_texttospeech_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_theme_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_uiplugin.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_uitools.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_uitools_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_vulkan_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_webchannel.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_webchannel_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_websockets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_websockets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_widgets.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_widgets_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_windowsuiautomation_support_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_winextras.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_winextras_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xml.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xml_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xmlpatterns.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\modules\qt_lib_xmlpatterns_private.pri ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qt_functions.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qt_config.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\win32-g++\qmake.conf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\spec_post.prf .qmake.stash ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\exclusive_builds.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\toolchain.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\default_pre.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\default_pre.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\resolve_config.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\exclusive_builds_post.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\default_post.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\build_pass.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qml_debug.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\precompile_header.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\warn_on.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qt.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\resources.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\moc.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\opengl.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\uic.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\qmake_use.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\file_copies.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\win32\windows.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\testcase_targets.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\exceptions.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\yacc.prf ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\lex.prf CloudClient.pro config.qrc pic.qrc ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5WinExtrasd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Widgetsd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Guid.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Mqttd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Networkd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Concurrentd.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\Qt5Cored.prl ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\lib\qtmaind.prl   config.qrc pic.qrc ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\data\dummy.cpp Core\filemgr.h Core\httpclient.h Core\httpmsgdispatcher.h Core\messagedispatcher.h Core\mqttclient.h Core\mqttmsgdispatcher.h Core\selfinfomgr.h Core\tcpclient.h Customize_tool\mytitlebar.h DeviceWidget\alldetailwidget.h DeviceWidget\devdetailwidget.h DeviceWidget\devicemainwidget.h DeviceWidget\devmonitoritem.h DeviceWidget\devregwidget.h DeviceWidget\monitemwidget.h DeviceWidget\monitorwidget.h DeviceWidget\mqttaccesswidget.h DeviceWidget\mqttconfigwidget.h Global\Global.h Global\singleton.h InnerWorkComponent\chatlistwidget.h InnerWorkComponent\chattophead.h InnerWorkComponent\chatview.h InnerWorkComponent\chatwidget.h InnerWorkComponent\filewidget.h InnerWorkComponent\findwidget.h InnerWorkComponent\friendmassager.h InnerWorkComponent\informwidget.h InnerWorkComponent\scanwidget.h MutualDataStruct\db_useraccount.h MyDefineControler\cglasseffect.h MyDefineControler\glasswidget.h MyDefineControler\qqtabswitchwidget.h OtherWidget\chatarea.h OtherWidget\informarea.h OtherWidget\mytreewidget.h ThreeModules\form.h ThreeModules\leftmodule.h ThreeModules\midmodule.h ThreeModules\rightmodule.h Tool\parsetool.h WorkServe\csearchservice.h WorkServe\cuserservice.h WorkServe\deviceservice.h WorkServe\fileservice.h WorkServe\friendservice.h WorkServe\groupservice.h WorkServe\mqdevstatusservice.h WorkServe\mqdevtrainsservice.h WorkServe\mqservcore.h WorkServe\mqttmystatusservice.h WorkServe\servicecore.h actionwidget.h allnetscanwidget.h friendrequestwidget.h myscanlineedit.h protocol.h selfinfowidget.h someItem\bubbleframe.h someItem\chatitembase.h someItem\frienditem.h someItem\friendreqitem.h someItem\groupchatitem.h someItem\picturebubble.h someItem\textbubble.h widget.h  Core\filemgr.cpp Core\httpclient.cpp Core\httpmsgdispatcher.cpp Core\messagedispatcher.cpp Core\mqttclient.cpp Core\mqttmsgdispatcher.cpp Core\selfinfomgr.cpp Core\tcpclient.cpp Customize_tool\mytitlebar.cpp DeviceWidget\alldetailwidget.cpp DeviceWidget\devdetailwidget.cpp DeviceWidget\devicemainwidget.cpp DeviceWidget\devmonitoritem.cpp DeviceWidget\devregwidget.cpp DeviceWidget\monitemwidget.cpp DeviceWidget\monitorwidget.cpp DeviceWidget\mqttaccesswidget.cpp DeviceWidget\mqttconfigwidget.cpp Global\Global.cpp Global\singleton.cpp InnerWorkComponent\chatlistwidget.cpp InnerWorkComponent\chattophead.cpp InnerWorkComponent\chatview.cpp InnerWorkComponent\chatwidget.cpp InnerWorkComponent\filewidget.cpp InnerWorkComponent\findwidget.cpp InnerWorkComponent\friendmassager.cpp InnerWorkComponent\informwidget.cpp InnerWorkComponent\scanwidget.cpp MutualDataStruct\db_useraccount.cpp MyDefineControler\cglasseffect.cpp MyDefineControler\glasswidget.cpp MyDefineControler\qqtabswitchwidget.cpp OtherWidget\chatarea.cpp OtherWidget\informarea.cpp OtherWidget\mytreewidget.cpp ThreeModules\form.cpp ThreeModules\leftmodule.cpp ThreeModules\midmodule.cpp ThreeModules\rightmodule.cpp Tool\parsetool.cpp WorkServe\csearchservice.cpp WorkServe\cuserservice.cpp WorkServe\deviceservice.cpp WorkServe\fileservice.cpp WorkServe\friendservice.cpp WorkServe\groupservice.cpp WorkServe\mqdevstatusservice.cpp WorkServe\mqdevtrainsservice.cpp WorkServe\mqservcore.cpp WorkServe\mqttmystatusservice.cpp WorkServe\servicecore.cpp actionwidget.cpp allnetscanwidget.cpp friendrequestwidget.cpp main.cpp myscanlineedit.cpp protocol.cpp selfinfowidget.cpp someItem\bubbleframe.cpp someItem\chatitembase.cpp someItem\frienditem.cpp someItem\friendreqitem.cpp someItem\groupchatitem.cpp someItem\picturebubble.cpp someItem\textbubble.cpp widget.cpp DeviceWidget\alldetailwidget.ui DeviceWidget\devdetailwidget.ui DeviceWidget\devicemainwidget.ui DeviceWidget\devmonitoritem.ui DeviceWidget\devregwidget.ui DeviceWidget\monitemwidget.ui DeviceWidget\monitorwidget.ui DeviceWidget\mqttaccesswidget.ui DeviceWidget\mqttconfigwidget.ui InnerWorkComponent\chatlistwidget.ui InnerWorkComponent\chattophead.ui InnerWorkComponent\chatview.ui InnerWorkComponent\chatwidget.ui InnerWorkComponent\filewidget.ui InnerWorkComponent\findwidget.ui InnerWorkComponent\friendmassager.ui InnerWorkComponent\informwidget.ui InnerWorkComponent\scanwidget.ui MyDefineControler\cglasseffect.ui MyDefineControler\glasswidget.ui OtherWidget\chatarea.ui OtherWidget\informarea.ui OtherWidget\mytreewidget.ui ThreeModules\form.ui ThreeModules\leftmodule.ui ThreeModules\midmodule.ui ThreeModules\rightmodule.ui actionwidget.ui allnetscanwidget.ui friendrequestwidget.ui selfinfowidget.ui someItem\chatitembase.ui someItem\frienditem.ui someItem\friendreqitem.ui someItem\groupchatitem.ui widget.ui    
 
 clean: compiler_clean 
-	-$(DEL_FILE) debug\httpclient.o debug\httpmsgdispatcher.o debug\messagedispatcher.o debug\mqttclient.o debug\mqttmsgdispatcher.o debug\selfinfomgr.o debug\tcpclient.o debug\mytitlebar.o debug\alldetailwidget.o debug\devdetailwidget.o debug\devicemainwidget.o debug\devmonitoritem.o debug\devregwidget.o debug\monitemwidget.o debug\monitorwidget.o debug\mqttaccesswidget.o debug\mqttconfigwidget.o debug\Global.o debug\singleton.o debug\chatlistwidget.o debug\chattophead.o debug\chatview.o debug\chatwidget.o debug\filewidget.o debug\findwidget.o debug\friendmassager.o debug\informwidget.o debug\scanwidget.o debug\db_useraccount.o debug\cglasseffect.o debug\glasswidget.o debug\qqtabswitchwidget.o debug\chatarea.o debug\informarea.o debug\mytreewidget.o debug\form.o debug\leftmodule.o debug\midmodule.o debug\rightmodule.o debug\parsetool.o debug\csearchservice.o debug\cuserservice.o debug\deviceservice.o debug\fileservice.o debug\friendservice.o debug\groupservice.o debug\mqdevstatusservice.o debug\mqdevtrainsservice.o debug\mqservcore.o debug\mqttmystatusservice.o debug\servicecore.o debug\actionwidget.o debug\allnetscanwidget.o debug\friendrequestwidget.o debug\main.o debug\myscanlineedit.o debug\protocol.o debug\selfinfowidget.o debug\bubbleframe.o debug\chatitembase.o debug\frienditem.o debug\friendreqitem.o debug\groupchatitem.o debug\picturebubble.o debug\textbubble.o debug\widget.o debug\qrc_config.o debug\qrc_pic.o debug\moc_httpclient.o debug\moc_httpmsgdispatcher.o debug\moc_messagedispatcher.o debug\moc_mqttclient.o debug\moc_mqttmsgdispatcher.o debug\moc_selfinfomgr.o debug\moc_tcpclient.o debug\moc_mytitlebar.o debug\moc_alldetailwidget.o debug\moc_devdetailwidget.o debug\moc_devicemainwidget.o debug\moc_devmonitoritem.o debug\moc_devregwidget.o debug\moc_monitemwidget.o debug\moc_monitorwidget.o debug\moc_mqttaccesswidget.o debug\moc_mqttconfigwidget.o debug\moc_chatlistwidget.o debug\moc_chattophead.o debug\moc_chatview.o debug\moc_chatwidget.o debug\moc_filewidget.o debug\moc_findwidget.o
-	-$(DEL_FILE) debug\moc_friendmassager.o debug\moc_informwidget.o debug\moc_scanwidget.o debug\moc_cglasseffect.o debug\moc_glasswidget.o debug\moc_qqtabswitchwidget.o debug\moc_chatarea.o debug\moc_informarea.o debug\moc_mytreewidget.o debug\moc_form.o debug\moc_leftmodule.o debug\moc_midmodule.o debug\moc_rightmodule.o debug\moc_csearchservice.o debug\moc_cuserservice.o debug\moc_deviceservice.o debug\moc_fileservice.o debug\moc_friendservice.o debug\moc_groupservice.o debug\moc_mqdevstatusservice.o debug\moc_mqdevtrainsservice.o debug\moc_mqservcore.o debug\moc_mqttmystatusservice.o debug\moc_servicecore.o debug\moc_actionwidget.o debug\moc_allnetscanwidget.o debug\moc_friendrequestwidget.o debug\moc_myscanlineedit.o debug\moc_selfinfowidget.o debug\moc_bubbleframe.o debug\moc_chatitembase.o debug\moc_frienditem.o debug\moc_friendreqitem.o debug\moc_groupchatitem.o debug\moc_widget.o
+	-$(DEL_FILE) debug\filemgr.o debug\httpclient.o debug\httpmsgdispatcher.o debug\messagedispatcher.o debug\mqttclient.o debug\mqttmsgdispatcher.o debug\selfinfomgr.o debug\tcpclient.o debug\mytitlebar.o debug\alldetailwidget.o debug\devdetailwidget.o debug\devicemainwidget.o debug\devmonitoritem.o debug\devregwidget.o debug\monitemwidget.o debug\monitorwidget.o debug\mqttaccesswidget.o debug\mqttconfigwidget.o debug\Global.o debug\singleton.o debug\chatlistwidget.o debug\chattophead.o debug\chatview.o debug\chatwidget.o debug\filewidget.o debug\findwidget.o debug\friendmassager.o debug\informwidget.o debug\scanwidget.o debug\db_useraccount.o debug\cglasseffect.o debug\glasswidget.o debug\qqtabswitchwidget.o debug\chatarea.o debug\informarea.o debug\mytreewidget.o debug\form.o debug\leftmodule.o debug\midmodule.o debug\rightmodule.o debug\parsetool.o debug\csearchservice.o debug\cuserservice.o debug\deviceservice.o debug\fileservice.o debug\friendservice.o debug\groupservice.o debug\mqdevstatusservice.o debug\mqdevtrainsservice.o debug\mqservcore.o debug\mqttmystatusservice.o debug\servicecore.o debug\actionwidget.o debug\allnetscanwidget.o debug\friendrequestwidget.o debug\main.o debug\myscanlineedit.o debug\protocol.o debug\selfinfowidget.o debug\bubbleframe.o debug\chatitembase.o debug\frienditem.o debug\friendreqitem.o debug\groupchatitem.o debug\picturebubble.o debug\textbubble.o debug\widget.o debug\qrc_config.o debug\qrc_pic.o debug\moc_filemgr.o debug\moc_httpclient.o debug\moc_httpmsgdispatcher.o debug\moc_messagedispatcher.o debug\moc_mqttclient.o debug\moc_mqttmsgdispatcher.o debug\moc_selfinfomgr.o debug\moc_tcpclient.o debug\moc_mytitlebar.o debug\moc_alldetailwidget.o debug\moc_devdetailwidget.o debug\moc_devicemainwidget.o debug\moc_devmonitoritem.o debug\moc_devregwidget.o debug\moc_monitemwidget.o debug\moc_monitorwidget.o debug\moc_mqttaccesswidget.o debug\moc_mqttconfigwidget.o debug\moc_chatlistwidget.o debug\moc_chattophead.o debug\moc_chatview.o debug\moc_chatwidget.o debug\moc_filewidget.o
+	-$(DEL_FILE) debug\moc_findwidget.o debug\moc_friendmassager.o debug\moc_informwidget.o debug\moc_scanwidget.o debug\moc_cglasseffect.o debug\moc_glasswidget.o debug\moc_qqtabswitchwidget.o debug\moc_chatarea.o debug\moc_informarea.o debug\moc_mytreewidget.o debug\moc_form.o debug\moc_leftmodule.o debug\moc_midmodule.o debug\moc_rightmodule.o debug\moc_csearchservice.o debug\moc_cuserservice.o debug\moc_deviceservice.o debug\moc_fileservice.o debug\moc_friendservice.o debug\moc_groupservice.o debug\moc_mqdevstatusservice.o debug\moc_mqdevtrainsservice.o debug\moc_mqservcore.o debug\moc_mqttmystatusservice.o debug\moc_servicecore.o debug\moc_actionwidget.o debug\moc_allnetscanwidget.o debug\moc_friendrequestwidget.o debug\moc_myscanlineedit.o debug\moc_selfinfowidget.o debug\moc_bubbleframe.o debug\moc_chatitembase.o debug\moc_frienditem.o debug\moc_friendreqitem.o debug\moc_groupchatitem.o debug\moc_widget.o
 
 distclean: clean 
 	-$(DEL_FILE) .qmake.stash
@@ -503,9 +509,133 @@ compiler_moc_predefs_clean:
 debug/moc_predefs.h: ../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/features/data/dummy.cpp
 	g++ -fno-keep-inline-dllexport -g -std=gnu++11 -Wall -W -Wextra -dM -E -o debug\moc_predefs.h ..\..\..\..\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\mkspecs\features\data\dummy.cpp
 
-compiler_moc_header_make_all: debug/moc_httpclient.cpp debug/moc_httpmsgdispatcher.cpp debug/moc_messagedispatcher.cpp debug/moc_mqttclient.cpp debug/moc_mqttmsgdispatcher.cpp debug/moc_selfinfomgr.cpp debug/moc_tcpclient.cpp debug/moc_mytitlebar.cpp debug/moc_alldetailwidget.cpp debug/moc_devdetailwidget.cpp debug/moc_devicemainwidget.cpp debug/moc_devmonitoritem.cpp debug/moc_devregwidget.cpp debug/moc_monitemwidget.cpp debug/moc_monitorwidget.cpp debug/moc_mqttaccesswidget.cpp debug/moc_mqttconfigwidget.cpp debug/moc_chatlistwidget.cpp debug/moc_chattophead.cpp debug/moc_chatview.cpp debug/moc_chatwidget.cpp debug/moc_filewidget.cpp debug/moc_findwidget.cpp debug/moc_friendmassager.cpp debug/moc_informwidget.cpp debug/moc_scanwidget.cpp debug/moc_cglasseffect.cpp debug/moc_glasswidget.cpp debug/moc_qqtabswitchwidget.cpp debug/moc_chatarea.cpp debug/moc_informarea.cpp debug/moc_mytreewidget.cpp debug/moc_form.cpp debug/moc_leftmodule.cpp debug/moc_midmodule.cpp debug/moc_rightmodule.cpp debug/moc_csearchservice.cpp debug/moc_cuserservice.cpp debug/moc_deviceservice.cpp debug/moc_fileservice.cpp debug/moc_friendservice.cpp debug/moc_groupservice.cpp debug/moc_mqdevstatusservice.cpp debug/moc_mqdevtrainsservice.cpp debug/moc_mqservcore.cpp debug/moc_mqttmystatusservice.cpp debug/moc_servicecore.cpp debug/moc_actionwidget.cpp debug/moc_allnetscanwidget.cpp debug/moc_friendrequestwidget.cpp debug/moc_myscanlineedit.cpp debug/moc_selfinfowidget.cpp debug/moc_bubbleframe.cpp debug/moc_chatitembase.cpp debug/moc_frienditem.cpp debug/moc_friendreqitem.cpp debug/moc_groupchatitem.cpp debug/moc_widget.cpp
+compiler_moc_header_make_all: debug/moc_filemgr.cpp debug/moc_httpclient.cpp debug/moc_httpmsgdispatcher.cpp debug/moc_messagedispatcher.cpp debug/moc_mqttclient.cpp debug/moc_mqttmsgdispatcher.cpp debug/moc_selfinfomgr.cpp debug/moc_tcpclient.cpp debug/moc_mytitlebar.cpp debug/moc_alldetailwidget.cpp debug/moc_devdetailwidget.cpp debug/moc_devicemainwidget.cpp debug/moc_devmonitoritem.cpp debug/moc_devregwidget.cpp debug/moc_monitemwidget.cpp debug/moc_monitorwidget.cpp debug/moc_mqttaccesswidget.cpp debug/moc_mqttconfigwidget.cpp debug/moc_chatlistwidget.cpp debug/moc_chattophead.cpp debug/moc_chatview.cpp debug/moc_chatwidget.cpp debug/moc_filewidget.cpp debug/moc_findwidget.cpp debug/moc_friendmassager.cpp debug/moc_informwidget.cpp debug/moc_scanwidget.cpp debug/moc_cglasseffect.cpp debug/moc_glasswidget.cpp debug/moc_qqtabswitchwidget.cpp debug/moc_chatarea.cpp debug/moc_informarea.cpp debug/moc_mytreewidget.cpp debug/moc_form.cpp debug/moc_leftmodule.cpp debug/moc_midmodule.cpp debug/moc_rightmodule.cpp debug/moc_csearchservice.cpp debug/moc_cuserservice.cpp debug/moc_deviceservice.cpp debug/moc_fileservice.cpp debug/moc_friendservice.cpp debug/moc_groupservice.cpp debug/moc_mqdevstatusservice.cpp debug/moc_mqdevtrainsservice.cpp debug/moc_mqservcore.cpp debug/moc_mqttmystatusservice.cpp debug/moc_servicecore.cpp debug/moc_actionwidget.cpp debug/moc_allnetscanwidget.cpp debug/moc_friendrequestwidget.cpp debug/moc_myscanlineedit.cpp debug/moc_selfinfowidget.cpp debug/moc_bubbleframe.cpp debug/moc_chatitembase.cpp debug/moc_frienditem.cpp debug/moc_friendreqitem.cpp debug/moc_groupchatitem.cpp debug/moc_widget.cpp
 compiler_moc_header_clean:
-	-$(DEL_FILE) debug\moc_httpclient.cpp debug\moc_httpmsgdispatcher.cpp debug\moc_messagedispatcher.cpp debug\moc_mqttclient.cpp debug\moc_mqttmsgdispatcher.cpp debug\moc_selfinfomgr.cpp debug\moc_tcpclient.cpp debug\moc_mytitlebar.cpp debug\moc_alldetailwidget.cpp debug\moc_devdetailwidget.cpp debug\moc_devicemainwidget.cpp debug\moc_devmonitoritem.cpp debug\moc_devregwidget.cpp debug\moc_monitemwidget.cpp debug\moc_monitorwidget.cpp debug\moc_mqttaccesswidget.cpp debug\moc_mqttconfigwidget.cpp debug\moc_chatlistwidget.cpp debug\moc_chattophead.cpp debug\moc_chatview.cpp debug\moc_chatwidget.cpp debug\moc_filewidget.cpp debug\moc_findwidget.cpp debug\moc_friendmassager.cpp debug\moc_informwidget.cpp debug\moc_scanwidget.cpp debug\moc_cglasseffect.cpp debug\moc_glasswidget.cpp debug\moc_qqtabswitchwidget.cpp debug\moc_chatarea.cpp debug\moc_informarea.cpp debug\moc_mytreewidget.cpp debug\moc_form.cpp debug\moc_leftmodule.cpp debug\moc_midmodule.cpp debug\moc_rightmodule.cpp debug\moc_csearchservice.cpp debug\moc_cuserservice.cpp debug\moc_deviceservice.cpp debug\moc_fileservice.cpp debug\moc_friendservice.cpp debug\moc_groupservice.cpp debug\moc_mqdevstatusservice.cpp debug\moc_mqdevtrainsservice.cpp debug\moc_mqservcore.cpp debug\moc_mqttmystatusservice.cpp debug\moc_servicecore.cpp debug\moc_actionwidget.cpp debug\moc_allnetscanwidget.cpp debug\moc_friendrequestwidget.cpp debug\moc_myscanlineedit.cpp debug\moc_selfinfowidget.cpp debug\moc_bubbleframe.cpp debug\moc_chatitembase.cpp debug\moc_frienditem.cpp debug\moc_friendreqitem.cpp debug\moc_groupchatitem.cpp debug\moc_widget.cpp
+	-$(DEL_FILE) debug\moc_filemgr.cpp debug\moc_httpclient.cpp debug\moc_httpmsgdispatcher.cpp debug\moc_messagedispatcher.cpp debug\moc_mqttclient.cpp debug\moc_mqttmsgdispatcher.cpp debug\moc_selfinfomgr.cpp debug\moc_tcpclient.cpp debug\moc_mytitlebar.cpp debug\moc_alldetailwidget.cpp debug\moc_devdetailwidget.cpp debug\moc_devicemainwidget.cpp debug\moc_devmonitoritem.cpp debug\moc_devregwidget.cpp debug\moc_monitemwidget.cpp debug\moc_monitorwidget.cpp debug\moc_mqttaccesswidget.cpp debug\moc_mqttconfigwidget.cpp debug\moc_chatlistwidget.cpp debug\moc_chattophead.cpp debug\moc_chatview.cpp debug\moc_chatwidget.cpp debug\moc_filewidget.cpp debug\moc_findwidget.cpp debug\moc_friendmassager.cpp debug\moc_informwidget.cpp debug\moc_scanwidget.cpp debug\moc_cglasseffect.cpp debug\moc_glasswidget.cpp debug\moc_qqtabswitchwidget.cpp debug\moc_chatarea.cpp debug\moc_informarea.cpp debug\moc_mytreewidget.cpp debug\moc_form.cpp debug\moc_leftmodule.cpp debug\moc_midmodule.cpp debug\moc_rightmodule.cpp debug\moc_csearchservice.cpp debug\moc_cuserservice.cpp debug\moc_deviceservice.cpp debug\moc_fileservice.cpp debug\moc_friendservice.cpp debug\moc_groupservice.cpp debug\moc_mqdevstatusservice.cpp debug\moc_mqdevtrainsservice.cpp debug\moc_mqservcore.cpp debug\moc_mqttmystatusservice.cpp debug\moc_servicecore.cpp debug\moc_actionwidget.cpp debug\moc_allnetscanwidget.cpp debug\moc_friendrequestwidget.cpp debug\moc_myscanlineedit.cpp debug\moc_selfinfowidget.cpp debug\moc_bubbleframe.cpp debug\moc_chatitembase.cpp debug\moc_frienditem.cpp debug\moc_friendreqitem.cpp debug\moc_groupchatitem.cpp debug\moc_widget.cpp
+debug/moc_filemgr.cpp: Core/filemgr.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QObject \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobject.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobjectdefs.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qnamespace.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qconfig-bootstrapped.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qconfig.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtcore-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsystemdetection.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qprocessordetection.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcompilerdetection.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtypeinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsysinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qlogging.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qflags.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbasicatomic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic_bootstrap.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qgenericatomic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic_cxx11.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic_msvc.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qglobalstatic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmutex.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qnumeric.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qversiontagging.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobjectdefs_impl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstring.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qchar.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbytearray.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qrefcount.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qarraydata.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringliteral.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringalgorithms.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringview.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringbuilder.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qlist.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qalgorithms.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qiterator.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qhashfunctions.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qpair.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbytearraylist.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringlist.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qregexp.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringmatcher.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcoreevent.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qscopedpointer.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmetatype.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qvarlengtharray.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcontainerfwd.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobject_impl.h \
+		Global/singleton.h \
+		Global/Global.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QRegularExpression \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qregularexpression.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qshareddata.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qhash.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qvariant.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmap.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdebug.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtextstream.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qiodevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qlocale.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qvector.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qpoint.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qset.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcontiguouscache.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsharedpointer.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsharedpointer_impl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QJsonArray \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsonarray.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsonvalue.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QJsonObject \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsonobject.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QJsonDocument \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsondocument.h \
+		Core/selfinfomgr.h \
+		Core/tcpclient.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QTcpSocket \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtcpsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetworkglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetwork-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qabstractsocket.h \
+		protocol.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/QPixmap \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpixmap.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtguiglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtgui-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpaintdevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qwindowdefs.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qwindowdefs_win.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qrect.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmargins.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsize.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qcolor.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qrgb.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qrgba64.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qimage.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpixelformat.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtransform.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qmatrix.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpolygon.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qregion.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdatastream.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qline.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpainterpath.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QFile \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfile.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfiledevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/QList \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qevent.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qkeysequence.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qurl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qurlquery.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qvector2d.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtouchdevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVariant \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMap \
+		debug/moc_predefs.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/bin/moc.exe
+	D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\bin\moc.exe $(DEFINES) --include D:/VScode_code_information/qt_code/cloudProject/CloudClient/debug/moc_predefs.h -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/win32-g++ -ID:/VScode_code_information/qt_code/cloudProject/CloudClient -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWinExtras -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtANGLE -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtConcurrent -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++ -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++/x86_64-w64-mingw32 -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++/backward -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include-fixed -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/x86_64-w64-mingw32/include Core\filemgr.h -o debug\moc_filemgr.cpp
+
 debug/moc_httpclient.cpp: Core/httpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QObject \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobject.h \
@@ -901,6 +1031,11 @@ debug/moc_messagedispatcher.cpp: Core/messagedispatcher.h \
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		debug/moc_predefs.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/bin/moc.exe
@@ -4447,6 +4582,11 @@ debug/moc_mytreewidget.cpp: OtherWidget/mytreewidget.h \
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		Core/tcpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
@@ -4459,7 +4599,6 @@ debug/moc_mytreewidget.cpp: OtherWidget/mytreewidget.h \
 		Core/selfinfomgr.h \
 		InnerWorkComponent/informwidget.h \
 		someItem/friendreqitem.h \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		InnerWorkComponent/chatwidget.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QMenu \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qmenu.h \
@@ -5654,6 +5793,11 @@ debug/moc_fileservice.cpp: WorkServe/fileservice.h \
 		Global/Global.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QRegularExpression \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qregularexpression.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		debug/moc_predefs.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/bin/moc.exe
 	D:\develop_tool\Qt\qt_creat5.12\5.12.8\mingw73_64\bin\moc.exe $(DEFINES) --include D:/VScode_code_information/qt_code/cloudProject/CloudClient/debug/moc_predefs.h -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/mkspecs/win32-g++ -ID:/VScode_code_information/qt_code/cloudProject/CloudClient -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWinExtras -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtANGLE -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtConcurrent -ID:/develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++ -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++/x86_64-w64-mingw32 -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include/c++/backward -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/lib/gcc/x86_64-w64-mingw32/7.3.0/include-fixed -ID:/develop_tool/Qt/qt_creat5.12/Tools/mingw730_64/x86_64-w64-mingw32/include WorkServe\fileservice.h -o debug\moc_fileservice.cpp
@@ -8796,6 +8940,11 @@ ui_friendmassager.h: InnerWorkComponent/friendmassager.ui \
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		Core/tcpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
@@ -8808,7 +8957,6 @@ ui_friendmassager.h: InnerWorkComponent/friendmassager.ui \
 		Core/selfinfomgr.h \
 		InnerWorkComponent/informwidget.h \
 		someItem/friendreqitem.h \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		InnerWorkComponent/chatwidget.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QMenu \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qmenu.h \
@@ -9496,6 +9644,131 @@ compiler_clean: compiler_rcc_clean compiler_moc_predefs_clean compiler_moc_heade
 
 ####### Compile
 
+debug/filemgr.o: Core/filemgr.cpp Core/filemgr.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QObject \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobject.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobjectdefs.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qnamespace.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qconfig-bootstrapped.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qconfig.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtcore-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsystemdetection.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qprocessordetection.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcompilerdetection.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtypeinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsysinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qlogging.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qflags.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbasicatomic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic_bootstrap.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qgenericatomic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic_cxx11.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qatomic_msvc.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qglobalstatic.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmutex.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qnumeric.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qversiontagging.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobjectdefs_impl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstring.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qchar.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbytearray.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qrefcount.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qarraydata.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringliteral.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringalgorithms.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringview.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringbuilder.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qlist.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qalgorithms.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qiterator.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qhashfunctions.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qpair.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qbytearraylist.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringlist.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qregexp.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qstringmatcher.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcoreevent.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qscopedpointer.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmetatype.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qvarlengtharray.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcontainerfwd.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobject_impl.h \
+		Global/singleton.h \
+		Global/Global.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QRegularExpression \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qregularexpression.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qshareddata.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qhash.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qvariant.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmap.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdebug.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qtextstream.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qiodevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qlocale.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qvector.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qpoint.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qset.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcontiguouscache.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsharedpointer.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsharedpointer_impl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QJsonArray \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsonarray.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsonvalue.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QJsonObject \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsonobject.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QJsonDocument \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qjsondocument.h \
+		Core/selfinfomgr.h \
+		Core/tcpclient.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QTcpSocket \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtcpsocket.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetworkglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qtnetwork-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qabstractsocket.h \
+		protocol.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/QPixmap \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpixmap.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtguiglobal.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtgui-config.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpaintdevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qwindowdefs.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qwindowdefs_win.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qrect.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qmargins.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qsize.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qcolor.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qrgb.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qrgba64.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qimage.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpixelformat.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtransform.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qmatrix.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpolygon.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qregion.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdatastream.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qline.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qpainterpath.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QFile \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfile.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfiledevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/QList \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qevent.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qkeysequence.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qurl.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qurlquery.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qvector2d.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/qtouchdevice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVariant \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMap \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\filemgr.o Core\filemgr.cpp
+
 debug/httpclient.o: Core/httpclient.cpp Core/httpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QObject \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qobject.h \
@@ -9889,8 +10162,12 @@ debug/messagedispatcher.o: Core/messagedispatcher.cpp Core/messagedispatcher.h \
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
-		WorkServe/deviceservice.h \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
+		WorkServe/deviceservice.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\messagedispatcher.o Core\messagedispatcher.cpp
 
 debug/mqttclient.o: Core/mqttclient.cpp Core/mqttclient.h \
@@ -10364,13 +10641,17 @@ debug/tcpclient.o: Core/tcpclient.cpp Core/tcpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qrubberband.h \
 		WorkServe/csearchservice.h \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		Core/httpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkAccessManager \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkaccessmanager.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkrequest.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QSharedDataPointer \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QUrl \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVector \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslConfiguration \
@@ -10848,6 +11129,11 @@ debug/devdetailwidget.o: DeviceWidget/devdetailwidget.cpp DeviceWidget/devdetail
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qrubberband.h \
 		WorkServe/csearchservice.h \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QMessageBox \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qmessagebox.h \
@@ -10858,9 +11144,7 @@ debug/devdetailwidget.o: DeviceWidget/devdetailwidget.cpp DeviceWidget/devdetail
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqttglobal.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqttauthenticationproperties.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqtttype.h \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QSharedDataPointer \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVector \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QHash \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqttconnectionproperties.h \
@@ -11413,6 +11697,11 @@ debug/devregwidget.o: DeviceWidget/devregwidget.cpp DeviceWidget/devregwidget.h 
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qrubberband.h \
 		WorkServe/csearchservice.h \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\devregwidget.o DeviceWidget\devregwidget.cpp
 
@@ -11777,6 +12066,11 @@ debug/monitorwidget.o: DeviceWidget/monitorwidget.cpp DeviceWidget/monitorwidget
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QMenu \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qmenu.h \
@@ -12472,6 +12766,10 @@ debug/chatlistwidget.o: InnerWorkComponent/chatlistwidget.cpp InnerWorkComponent
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		WorkServe/deviceservice.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\chatlistwidget.o InnerWorkComponent\chatlistwidget.cpp
 
@@ -13099,7 +13397,9 @@ debug/filewidget.o: InnerWorkComponent/filewidget.cpp InnerWorkComponent/filewid
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtGui/QList \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMap \
-		Global/singleton.h
+		Global/singleton.h \
+		Core/selfinfomgr.h \
+		Core/filemgr.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\filewidget.o InnerWorkComponent\filewidget.cpp
 
 debug/findwidget.o: InnerWorkComponent/findwidget.cpp InnerWorkComponent/findwidget.h \
@@ -13308,6 +13608,11 @@ debug/findwidget.o: InnerWorkComponent/findwidget.cpp InnerWorkComponent/findwid
 		WorkServe/friendservice.h \
 		WorkServe/csearchservice.h \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		Core/selfinfomgr.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\findwidget.o InnerWorkComponent\findwidget.cpp
@@ -13482,6 +13787,11 @@ debug/friendmassager.o: InnerWorkComponent/friendmassager.cpp InnerWorkComponent
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		Core/tcpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
@@ -13494,7 +13804,6 @@ debug/friendmassager.o: InnerWorkComponent/friendmassager.cpp InnerWorkComponent
 		Core/selfinfomgr.h \
 		InnerWorkComponent/informwidget.h \
 		someItem/friendreqitem.h \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		InnerWorkComponent/chatwidget.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QMenu \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qmenu.h \
@@ -13694,6 +14003,10 @@ debug/informwidget.o: InnerWorkComponent/informwidget.cpp InnerWorkComponent/inf
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		WorkServe/deviceservice.h \
 		Core/tcpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
@@ -14483,6 +14796,11 @@ debug/chatarea.o: OtherWidget/chatarea.cpp OtherWidget/chatarea.h \
 		WorkServe/cuserservice.h \
 		WorkServe/csearchservice.h \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\chatarea.o OtherWidget\chatarea.cpp
 
@@ -14790,6 +15108,11 @@ debug/mytreewidget.o: OtherWidget/mytreewidget.cpp OtherWidget/mytreewidget.h \
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		Core/tcpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
@@ -14802,7 +15125,6 @@ debug/mytreewidget.o: OtherWidget/mytreewidget.cpp OtherWidget/mytreewidget.h \
 		Core/selfinfomgr.h \
 		InnerWorkComponent/informwidget.h \
 		someItem/friendreqitem.h \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		InnerWorkComponent/chatwidget.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/QMenu \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtWidgets/qmenu.h \
@@ -16248,8 +16570,12 @@ debug/fileservice.o: WorkServe/fileservice.cpp WorkServe/fileservice.h \
 		Global/Global.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QRegularExpression \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qregularexpression.h \
-		Tool/parsetool.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
+		Tool/parsetool.h \
 		Core/tcpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QMutex \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QTcpSocket \
@@ -16259,7 +16585,11 @@ debug/fileservice.o: WorkServe/fileservice.cpp WorkServe/fileservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qabstractsocket.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QFile \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVariant \
-		Global/singleton.h
+		Global/singleton.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QByteArray \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QCoreApplication \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qcoreapplication.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qeventloop.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\fileservice.o WorkServe\fileservice.cpp
 
 debug/friendservice.o: WorkServe/friendservice.cpp WorkServe/friendservice.h \
@@ -17389,6 +17719,11 @@ debug/allnetscanwidget.o: allnetscanwidget.cpp allnetscanwidget.h \
 		WorkServe/friendservice.h \
 		WorkServe/csearchservice.h \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\allnetscanwidget.o allnetscanwidget.cpp
 
@@ -17778,6 +18113,11 @@ debug/main.o: main.cpp widget.h \
 		WorkServe/csearchservice.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QPair \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		WorkServe/deviceservice.h \
 		InnerWorkComponent/informwidget.h \
 		someItem/friendreqitem.h \
@@ -17790,9 +18130,7 @@ debug/main.o: main.cpp widget.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqttglobal.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqttauthenticationproperties.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqtttype.h \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDebug \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QSharedDataPointer \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVector \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QHash \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtMqtt/qmqttconnectionproperties.h \
@@ -19334,13 +19672,16 @@ debug/widget.o: widget.cpp widget.h \
 		WorkServe/friendservice.h \
 		WorkServe/csearchservice.h \
 		WorkServe/fileservice.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QDir \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qdir.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/qfileinfo.h \
+		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		WorkServe/deviceservice.h \
 		Core/httpclient.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QNetworkAccessManager \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkaccessmanager.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/qnetworkrequest.h \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QSharedDataPointer \
-		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QString \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QUrl \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtCore/QVector \
 		../../../../develop_tool/Qt/qt_creat5.12/5.12.8/mingw73_64/include/QtNetwork/QSslConfiguration \
@@ -19369,6 +19710,9 @@ debug/qrc_config.o: debug/qrc_config.cpp
 
 debug/qrc_pic.o: debug/qrc_pic.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\qrc_pic.o debug\qrc_pic.cpp
+
+debug/moc_filemgr.o: debug/moc_filemgr.cpp 
+	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\moc_filemgr.o debug\moc_filemgr.cpp
 
 debug/moc_httpclient.o: debug/moc_httpclient.cpp 
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\moc_httpclient.o debug\moc_httpclient.cpp

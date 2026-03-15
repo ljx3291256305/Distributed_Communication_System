@@ -6,6 +6,7 @@
 
 #include "json/json.h"
 #include "singleton.h"
+#include "mysqlConPool.h"
 struct MYSQL;
 class DBControler:public Singleton<DBControler>
 {
@@ -76,7 +77,7 @@ public:
 
 private:
 
-    MYSQL* db;
+	std::shared_ptr<mysqlConPool> dbpool;
 
     DB_INFO is_work();
 

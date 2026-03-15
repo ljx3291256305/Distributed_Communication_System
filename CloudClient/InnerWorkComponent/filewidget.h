@@ -20,6 +20,8 @@ private slots:
 
     void on_trainsmit_btn_clicked();
 
+    void on_pushButton_clicked();
+
 private:
     Ui::FileWidget *ui;
 };

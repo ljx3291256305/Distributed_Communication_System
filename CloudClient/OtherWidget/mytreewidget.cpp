@@ -64,7 +64,7 @@ void MyTreeWidget::linkTcp()
     }
 }
 
-void MyTreeWidget::setFriendItem(QString HeadPic, QString id, QString Name, int Div)
+void MyTreeWidget::setFriendItem(QString id, QString Name, int Div)
 {
 
     QTreeWidgetItem *GetTypeItem=FriendDivideHandler[Div];
@@ -74,7 +74,7 @@ void MyTreeWidget::setFriendItem(QString HeadPic, QString id, QString Name, int 
     }
     QTreeWidgetItem *item=new QTreeWidgetItem(GetTypeItem);
     FriendItem* itemWidget = new FriendItem();
-    itemWidget->set_info(HeadPic,id,Name,Div);
+    itemWidget->set_info(id,Name,Div);
     ui->treeWidget->setItemWidget(item,0,itemWidget);
 }
 
@@ -126,7 +126,7 @@ void MyTreeWidget::actFriendListRespond(QJsonArray list)
     }
     for(int i=0;i<list.size();i++){
         QJsonObject one=list[i].toObject();
-        setFriendItem("头像",one["FID"].toString(),one["NAME"].toString(),one["RELATE"].toInt());
+        setFriendItem(one["FID"].toString(),one["NAME"].toString(),one["RELATE"].toInt());
     }
 
 }

@@ -31,6 +31,7 @@ public:
     Widget(QWidget *parent = nullptr);
 
     ~Widget();
+    QJsonObject cacheUserInfo;
 
 public slots:
 
@@ -39,6 +40,8 @@ public slots:
     void HttpSlotRegist(QJsonObject Data);
 
     void HttpSlotLogin(QJsonObject Data);
+
+    void doIdentify();
 
 private slots:
 

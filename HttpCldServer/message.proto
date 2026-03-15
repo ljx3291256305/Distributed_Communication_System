@@ -1,0 +1,13 @@
+syntax = "proto3";
+package message;
+service DistService{
+	rpc do_test (testReq) returns (testResp){}
+}
+
+message testReq{
+	string say=1;
+}
+
+message testResp{	
+	string Ack=1;
+}

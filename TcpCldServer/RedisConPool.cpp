@@ -1,5 +1,6 @@
 #include "RedisConPool.h"
 #include <iostream>
+#include "mysqlConPool.h"
 RedisConPool::RedisConPool()
 {
 	
@@ -50,11 +51,17 @@ void RedisConPool::ret_redisContext(std::shared_ptr<redisContext> core)
 	RedisCv.notify_one();
 }
 
+
+
 std::shared_ptr<redisContext> RedisConPool::get_Context()
 {
 	std::unique_lock<std::mutex> lock(RedisMux);
 	while (!stop && RContextQueue.size() == 0) {
-		RedisCv.wait(lock);
+		std::cv_status status = RedisCv.wait_for(lock,std::chrono::seconds(3));
+		if(status == std::cv_status::timeout){
+			std::cout << "< RedisConPool Notify > Get Context Timeout" << std::endl;
+			return nullptr;
+		}
 	}
 	if (stop) {
 		return nullptr;

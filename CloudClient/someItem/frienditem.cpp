@@ -1,6 +1,7 @@
 #include "frienditem.h"
 #include "ui_frienditem.h"
 #include <QPainter>
+#include "Core/selfinfomgr.h"
 FriendItem::FriendItem(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::FriendItem)
@@ -13,12 +14,15 @@ FriendItem::~FriendItem()
     delete ui;
 }
 
-void FriendItem::set_info(QString HeadPic,QString id,QString Name,int relation)
+void FriendItem::set_info(QString id, QString Name, int relation)
 {
     div=relation;
     obj_id=id;
-    ui->Headpic->setText(HeadPic);
     ui->Name->setText(Name);
+
+    QIcon btnIcon(SelfInfoMgr::GetInstance()->get_FriHeadpicTrial(id));
+    ui->HeadPic->setIcon(btnIcon);
+    ui->HeadPic->setIconSize(QSize(60, 60));
 
 }
 

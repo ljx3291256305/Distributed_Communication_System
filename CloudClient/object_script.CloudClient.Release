@@ -1,3 +1,4 @@
+release/filemgr.o
 release/httpclient.o
 release/httpmsgdispatcher.o
 release/messagedispatcher.o
@@ -66,6 +67,7 @@ release/textbubble.o
 release/widget.o
 release/qrc_config.o
 release/qrc_pic.o
+release/moc_filemgr.o
 release/moc_httpclient.o
 release/moc_httpmsgdispatcher.o
 release/moc_messagedispatcher.o

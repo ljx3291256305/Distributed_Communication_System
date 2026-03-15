@@ -5,6 +5,9 @@
 #include <mysql.h>
 #include <fstream>
 #include "protocol.h"
+#include "ExIO_ConfMgr.h"
+#include "GrpcClient.h"
+#include "GrpcServer.h"
 void file_text() {
 	std::ifstream file("ServiceConfig.json",std::ios::binary);
 
@@ -26,6 +29,7 @@ void file_text() {
 int main()
 {	
 	std::cout << "🚀 TcpCldServer Starting..." << std::endl;
+	ExIO_ConfMgr::getInstance();
 	boost::asio::io_context ec;
 	boost::asio::signal_set signals(ec, SIGINT, SIGTERM);
 	signals.async_wait([&](auto, auto) {
@@ -33,5 +37,6 @@ int main()
 		ec.stop();
 		});
 	std::make_shared<TcpServer>(ec,8888)->Start(); 
+	GrpcServer::getInstance()->startServer();
 	ec.run();	
 }

@@ -21,8 +21,8 @@ QT_BEGIN_MOC_NAMESPACE
 QT_WARNING_PUSH
 QT_WARNING_DISABLE_DEPRECATED
 struct qt_meta_stringdata_Widget_t {
-    QByteArrayData data[23];
-    char stringdata0[269];
+    QByteArrayData data[24];
+    char stringdata0[280];
 };
 #define QT_MOC_LITERAL(idx, ofs, len) \
     Q_STATIC_BYTE_ARRAY_DATA_HEADER_INITIALIZER_WITH_OFFSET(len, \
@@ -49,20 +49,22 @@ QT_MOC_LITERAL(14, 123, 6), // "Replay"
 QT_MOC_LITERAL(15, 130, 14), // "HttpSlotRegist"
 QT_MOC_LITERAL(16, 145, 4), // "Data"
 QT_MOC_LITERAL(17, 150, 13), // "HttpSlotLogin"
-QT_MOC_LITERAL(18, 164, 19), // "on_LoginBtn_clicked"
-QT_MOC_LITERAL(19, 184, 20), // "on_DeleteBtn_clicked"
-QT_MOC_LITERAL(20, 205, 22), // "on_RegisterBtn_clicked"
-QT_MOC_LITERAL(21, 228, 21), // "on___register_clicked"
-QT_MOC_LITERAL(22, 250, 18) // "on___login_clicked"
+QT_MOC_LITERAL(18, 164, 10), // "doIdentify"
+QT_MOC_LITERAL(19, 175, 19), // "on_LoginBtn_clicked"
+QT_MOC_LITERAL(20, 195, 20), // "on_DeleteBtn_clicked"
+QT_MOC_LITERAL(21, 216, 22), // "on_RegisterBtn_clicked"
+QT_MOC_LITERAL(22, 239, 21), // "on___register_clicked"
+QT_MOC_LITERAL(23, 261, 18) // "on___login_clicked"
 
     },
     "Widget\0sig_register\0\0myuint\0Type\0Info\0"
     "httpSig_Login\0mod\0Body\0HTTP_ACT\0"
     "ExecModule\0httpSig_Register\0TcpSlotLogin\0"
     "LoginStatus\0Replay\0HttpSlotRegist\0"
-    "Data\0HttpSlotLogin\0on_LoginBtn_clicked\0"
-    "on_DeleteBtn_clicked\0on_RegisterBtn_clicked\0"
-    "on___register_clicked\0on___login_clicked"
+    "Data\0HttpSlotLogin\0doIdentify\0"
+    "on_LoginBtn_clicked\0on_DeleteBtn_clicked\0"
+    "on_RegisterBtn_clicked\0on___register_clicked\0"
+    "on___login_clicked"
 };
 #undef QT_MOC_LITERAL
 
@@ -72,7 +74,7 @@ static const uint qt_meta_data_Widget[] = {
        8,       // revision
        0,       // classname
        0,    0, // classinfo
-      11,   14, // methods
+      12,   14, // methods
        0,    0, // properties
        0,    0, // enums/sets
        0,    0, // constructors
@@ -80,19 +82,20 @@ static const uint qt_meta_data_Widget[] = {
        3,       // signalCount
 
  // signals: name, argc, parameters, tag, flags
-       1,    2,   69,    2, 0x06 /* Public */,
-       6,    3,   74,    2, 0x06 /* Public */,
-      11,    3,   81,    2, 0x06 /* Public */,
+       1,    2,   74,    2, 0x06 /* Public */,
+       6,    3,   79,    2, 0x06 /* Public */,
+      11,    3,   86,    2, 0x06 /* Public */,
 
  // slots: name, argc, parameters, tag, flags
-      12,    2,   88,    2, 0x0a /* Public */,
-      15,    1,   93,    2, 0x0a /* Public */,
-      17,    1,   96,    2, 0x0a /* Public */,
-      18,    0,   99,    2, 0x08 /* Private */,
-      19,    0,  100,    2, 0x08 /* Private */,
-      20,    0,  101,    2, 0x08 /* Private */,
-      21,    0,  102,    2, 0x08 /* Private */,
-      22,    0,  103,    2, 0x08 /* Private */,
+      12,    2,   93,    2, 0x0a /* Public */,
+      15,    1,   98,    2, 0x0a /* Public */,
+      17,    1,  101,    2, 0x0a /* Public */,
+      18,    0,  104,    2, 0x0a /* Public */,
+      19,    0,  105,    2, 0x08 /* Private */,
+      20,    0,  106,    2, 0x08 /* Private */,
+      21,    0,  107,    2, 0x08 /* Private */,
+      22,    0,  108,    2, 0x08 /* Private */,
+      23,    0,  109,    2, 0x08 /* Private */,
 
  // signals: parameters
     QMetaType::Void, 0x80000000 | 3, QMetaType::QJsonObject,    4,    5,
@@ -103,6 +106,7 @@ static const uint qt_meta_data_Widget[] = {
     QMetaType::Void, QMetaType::Int, QMetaType::QString,   13,   14,
     QMetaType::Void, QMetaType::QJsonObject,   16,
     QMetaType::Void, QMetaType::QJsonObject,   16,
+    QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
     QMetaType::Void,
@@ -124,11 +128,12 @@ void Widget::qt_static_metacall(QObject *_o, QMetaObject::Call _c, int _id, void
         case 3: _t->TcpSlotLogin((*reinterpret_cast< int(*)>(_a[1])),(*reinterpret_cast< QString(*)>(_a[2]))); break;
         case 4: _t->HttpSlotRegist((*reinterpret_cast< QJsonObject(*)>(_a[1]))); break;
         case 5: _t->HttpSlotLogin((*reinterpret_cast< QJsonObject(*)>(_a[1]))); break;
-        case 6: _t->on_LoginBtn_clicked(); break;
-        case 7: _t->on_DeleteBtn_clicked(); break;
-        case 8: _t->on_RegisterBtn_clicked(); break;
-        case 9: _t->on___register_clicked(); break;
-        case 10: _t->on___login_clicked(); break;
+        case 6: _t->doIdentify(); break;
+        case 7: _t->on_LoginBtn_clicked(); break;
+        case 8: _t->on_DeleteBtn_clicked(); break;
+        case 9: _t->on_RegisterBtn_clicked(); break;
+        case 10: _t->on___register_clicked(); break;
+        case 11: _t->on___login_clicked(); break;
         default: ;
         }
     } else if (_c == QMetaObject::IndexOfMethod) {
@@ -186,13 +191,13 @@ int Widget::qt_metacall(QMetaObject::Call _c, int _id, void **_a)
     if (_id < 0)
         return _id;
     if (_c == QMetaObject::InvokeMetaMethod) {
-        if (_id < 11)
+        if (_id < 12)
             qt_static_metacall(this, _c, _id, _a);
-        _id -= 11;
+        _id -= 12;
     } else if (_c == QMetaObject::RegisterMethodArgumentMetaType) {
-        if (_id < 11)
+        if (_id < 12)
             *reinterpret_cast<int*>(_a[0]) = -1;
-        _id -= 11;
+        _id -= 12;
     }
     return _id;
 }

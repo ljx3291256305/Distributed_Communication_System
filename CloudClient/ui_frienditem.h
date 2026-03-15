@@ -13,6 +13,7 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
+#include <QtWidgets/QPushButton>
 #include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
@@ -24,7 +25,7 @@ class Ui_FriendItem
 public:
     QVBoxLayout *verticalLayout;
     QHBoxLayout *horizontalLayout;
-    QLabel *Headpic;
+    QPushButton *HeadPic;
     QVBoxLayout *verticalLayout_2;
     QSpacerItem *verticalSpacer;
     QLabel *Name;
@@ -50,19 +51,18 @@ public:
         horizontalLayout->setSpacing(16);
         horizontalLayout->setObjectName(QString::fromUtf8("horizontalLayout"));
         horizontalLayout->setContentsMargins(10, -1, -1, -1);
-        Headpic = new QLabel(FriendItem);
-        Headpic->setObjectName(QString::fromUtf8("Headpic"));
-        Headpic->setMinimumSize(QSize(55, 55));
-        Headpic->setMaximumSize(QSize(55, 55));
-        Headpic->setSizeIncrement(QSize(0, 0));
-        QFont font;
-        font.setPointSize(13);
-        Headpic->setFont(font);
-        Headpic->setPixmap(QPixmap(QString::fromUtf8(":/pic/default_head_pic.png")));
-        Headpic->setScaledContents(true);
-        Headpic->setAlignment(Qt::AlignCenter);
+        HeadPic = new QPushButton(FriendItem);
+        HeadPic->setObjectName(QString::fromUtf8("HeadPic"));
+        HeadPic->setMinimumSize(QSize(60, 60));
+        HeadPic->setMaximumSize(QSize(60, 60));
+        HeadPic->setStyleSheet(QString::fromUtf8("/* \345\244\264\345\203\217\346\214\211\351\222\256\357\274\210QPushButton#HeadPicBtn\357\274\211\357\274\232\346\250\241\346\213\237\345\234\206\345\275\242\345\244\264\345\203\217\345\256\271\345\231\250 */\n"
+"QPushButton#HeadPic {\n"
+"    border: 2px solid #3498DB; /* \350\223\235\350\211\262\350\276\271\346\241\206\345\274\272\350\260\203\345\244\264\345\203\217\345\214\272 */\n"
+"    border-radius: 30px;        /* \345\234\206\345\275\242\350\276\271\346\241\206\357\274\214\347\254\246\345\220\210\345\244\264\345\203\217\350\247\206\350\247\211\344\271\240\346\203\257 */\n"
+"    padding: 2px;              /* \350\276\271\346\241\206\344\270\216\345\206\205\351\203\250\345\244\264\345\203\217\347\232\204\351\227\264\350\267\235 */\n"
+"}"));
 
-        horizontalLayout->addWidget(Headpic);
+        horizontalLayout->addWidget(HeadPic);
 
         verticalLayout_2 = new QVBoxLayout();
         verticalLayout_2->setSpacing(0);
@@ -76,11 +76,11 @@ public:
         Name->setObjectName(QString::fromUtf8("Name"));
         Name->setMinimumSize(QSize(0, 30));
         Name->setMaximumSize(QSize(16777215, 30));
-        QFont font1;
-        font1.setPointSize(10);
-        font1.setBold(true);
-        font1.setWeight(75);
-        Name->setFont(font1);
+        QFont font;
+        font.setPointSize(10);
+        font.setBold(true);
+        font.setWeight(75);
+        Name->setFont(font);
         Name->setAlignment(Qt::AlignCenter);
         Name->setIndent(0);
 
@@ -96,9 +96,9 @@ public:
         status->setObjectName(QString::fromUtf8("status"));
         status->setMinimumSize(QSize(55, 25));
         status->setMaximumSize(QSize(16777215, 25));
-        QFont font2;
-        font2.setItalic(true);
-        status->setFont(font2);
+        QFont font1;
+        font1.setItalic(true);
+        status->setFont(font1);
         status->setAlignment(Qt::AlignCenter);
 
         horizontalLayout_2->addWidget(status);
@@ -133,7 +133,7 @@ public:
     void retranslateUi(QWidget *FriendItem)
     {
         FriendItem->setWindowTitle(QApplication::translate("FriendItem", "Form", nullptr));
-        Headpic->setText(QString());
+        HeadPic->setText(QString());
         Name->setText(QApplication::translate("FriendItem", "\345\220\215\347\247\260", nullptr));
         status->setText(QApplication::translate("FriendItem", "\347\255\276\345\220\215:", nullptr));
         Sign->setText(QApplication::translate("FriendItem", "\344\275\240\345\245\275\344\270\226\347\225\214", nullptr));

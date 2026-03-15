@@ -1,0 +1,29 @@
+{
+  "mysql": {
+    "ip": "localhost",
+    "port": 3306,
+    "user": "root",
+    "pwd": "123456LU",
+    "db1": "clouduser"
+  },
+  "redis": {
+    "ip": "localhost",
+    "port": 6379,
+    "pwd": "123456"
+  },
+  "dist_this": {
+    "ip": "localhost",
+    "port": "50051"
+  },
+  "dist_client": {
+    "cli_1": {
+      "ip": "localhost",
+      "port": "54321"
+    },
+    "cli_2": {
+      "ip": "localhost",
+      "port": "54322"
+    }
+  }
+
+}

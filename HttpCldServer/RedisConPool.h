@@ -7,7 +7,10 @@
 class RedisConPool
 {
 public:
-	RedisConPool(std::string ip="127.0.0.1", int port=6379, std::string Pwd="123456", std::size_t Size = std::thread::hardware_concurrency());
+	RedisConPool();
+	void init(std::string ip, int port, std::string pwd);
+
+	bool PoolStart(std::size_t Size = std::thread::hardware_concurrency());
 
 	void ret_redisContext(std::shared_ptr<redisContext> core);
 
@@ -25,6 +28,10 @@ private:
 	std::mutex RedisMux;
 
 	bool stop;
+
+	std::string ip;
+	int port;
+	std::string pwd;
 
 };
 

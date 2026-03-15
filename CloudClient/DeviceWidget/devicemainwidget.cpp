@@ -2,7 +2,6 @@
 #include "ui_devicemainwidget.h"
 #include "Core/tcpclient.h"
 #include "Core/selfinfomgr.h"
-#include "Core/innerdynamicinfo.h"
 DeviceMainWidget::DeviceMainWidget(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::DeviceMainWidget)

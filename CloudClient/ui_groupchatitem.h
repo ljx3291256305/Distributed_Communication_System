@@ -13,6 +13,7 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLabel>
+#include <QtWidgets/QPushButton>
 #include <QtWidgets/QSpacerItem>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
@@ -23,7 +24,7 @@ class Ui_GroupChatItem
 {
 public:
     QHBoxLayout *horizontalLayout;
-    QLabel *head_pic;
+    QPushButton *HeadPic;
     QVBoxLayout *verticalLayout;
     QSpacerItem *verticalSpacer_2;
     QLabel *name;
@@ -69,18 +70,18 @@ public:
 "}"));
         horizontalLayout = new QHBoxLayout(GroupChatItem);
         horizontalLayout->setObjectName(QString::fromUtf8("horizontalLayout"));
-        head_pic = new QLabel(GroupChatItem);
-        head_pic->setObjectName(QString::fromUtf8("head_pic"));
-        head_pic->setMinimumSize(QSize(60, 60));
-        head_pic->setMaximumSize(QSize(55, 55));
-        QFont font;
-        font.setPointSize(22);
-        head_pic->setFont(font);
-        head_pic->setPixmap(QPixmap(QString::fromUtf8(":/pic/default_head_pic.png")));
-        head_pic->setScaledContents(true);
-        head_pic->setAlignment(Qt::AlignCenter);
+        HeadPic = new QPushButton(GroupChatItem);
+        HeadPic->setObjectName(QString::fromUtf8("HeadPic"));
+        HeadPic->setMinimumSize(QSize(60, 60));
+        HeadPic->setMaximumSize(QSize(60, 60));
+        HeadPic->setStyleSheet(QString::fromUtf8("/* \345\244\264\345\203\217\346\214\211\351\222\256\357\274\210QPushButton#HeadPicBtn\357\274\211\357\274\232\346\250\241\346\213\237\345\234\206\345\275\242\345\244\264\345\203\217\345\256\271\345\231\250 */\n"
+"QPushButton#HeadPic {\n"
+"    border: 2px solid #3498DB; /* \350\223\235\350\211\262\350\276\271\346\241\206\345\274\272\350\260\203\345\244\264\345\203\217\345\214\272 */\n"
+"    border-radius: 30px;        /* \345\234\206\345\275\242\350\276\271\346\241\206\357\274\214\347\254\246\345\220\210\345\244\264\345\203\217\350\247\206\350\247\211\344\271\240\346\203\257 */\n"
+"    padding: 2px;              /* \350\276\271\346\241\206\344\270\216\345\206\205\351\203\250\345\244\264\345\203\217\347\232\204\351\227\264\350\267\235 */\n"
+"}"));
 
-        horizontalLayout->addWidget(head_pic);
+        horizontalLayout->addWidget(HeadPic);
 
         verticalLayout = new QVBoxLayout();
         verticalLayout->setObjectName(QString::fromUtf8("verticalLayout"));
@@ -93,12 +94,12 @@ public:
         name->setObjectName(QString::fromUtf8("name"));
         name->setMinimumSize(QSize(150, 30));
         name->setMaximumSize(QSize(16777215, 30));
-        QFont font1;
-        font1.setFamily(QString::fromUtf8("Arial Rounded MT Bold"));
-        font1.setPointSize(13);
-        font1.setBold(false);
-        font1.setWeight(50);
-        name->setFont(font1);
+        QFont font;
+        font.setFamily(QString::fromUtf8("Arial Rounded MT Bold"));
+        font.setPointSize(13);
+        font.setBold(false);
+        font.setWeight(50);
+        name->setFont(font);
 
         verticalLayout->addWidget(name);
 
@@ -110,10 +111,10 @@ public:
         now_info->setObjectName(QString::fromUtf8("now_info"));
         now_info->setMinimumSize(QSize(0, 20));
         now_info->setMaximumSize(QSize(16777215, 20));
-        QFont font2;
-        font2.setUnderline(false);
-        font2.setStrikeOut(false);
-        now_info->setFont(font2);
+        QFont font1;
+        font1.setUnderline(false);
+        font1.setStrikeOut(false);
+        now_info->setFont(font1);
 
         verticalLayout->addWidget(now_info);
 
@@ -135,9 +136,9 @@ public:
         time->setObjectName(QString::fromUtf8("time"));
         time->setMinimumSize(QSize(100, 20));
         time->setMaximumSize(QSize(16777215, 20));
-        QFont font3;
-        font3.setItalic(true);
-        time->setFont(font3);
+        QFont font2;
+        font2.setItalic(true);
+        time->setFont(font2);
         time->setAlignment(Qt::AlignCenter);
 
         verticalLayout_2->addWidget(time);
@@ -181,7 +182,7 @@ public:
     void retranslateUi(QWidget *GroupChatItem)
     {
         GroupChatItem->setWindowTitle(QApplication::translate("GroupChatItem", "Form", nullptr));
-        head_pic->setText(QString());
+        HeadPic->setText(QString());
         name->setText(QApplication::translate("GroupChatItem", "\345\220\215\345\255\227", nullptr));
         now_info->setText(QApplication::translate("GroupChatItem", "\344\277\241\346\201\257:", nullptr));
         time->setText(QApplication::translate("GroupChatItem", "2025/10/27", nullptr));

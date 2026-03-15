@@ -29,7 +29,7 @@ public:
     QPushButton *DevBtn;
     QPushButton *InfoBtn;
     QPushButton *FriendBtn;
-    QPushButton *pushButton;
+    QPushButton *FileBtn;
     QSpacerItem *verticalSpacer_3;
     QPushButton *SelfBtn;
 
@@ -114,6 +114,11 @@ public:
         DevBtn->setMaximumSize(QSize(60, 60));
         QFont font1;
         DevBtn->setFont(font1);
+        DevBtn->setStyleSheet(QString::fromUtf8(" QPushButton:checked {\n"
+"    background-color: #2d5bff; /* \347\202\271\345\207\273/\351\200\211\344\270\255\346\227\266\347\232\204\350\203\214\346\231\257\350\211\262 */\n"
+"    color: #ffffff;\n"
+"    border-left: 4px solid #ffffff; /* \345\267\246\344\276\247\351\253\230\344\272\256\346\235\241 */\n"
+"}"));
         QIcon icon;
         icon.addFile(QString::fromUtf8(":/Pic_icon/device.svg"), QSize(), QIcon::Normal, QIcon::Off);
         DevBtn->setIcon(icon);
@@ -129,6 +134,11 @@ public:
         font2.setBold(false);
         font2.setWeight(50);
         InfoBtn->setFont(font2);
+        InfoBtn->setStyleSheet(QString::fromUtf8(" QPushButton:checked {\n"
+"    background-color: #2d5bff; /* \347\202\271\345\207\273/\351\200\211\344\270\255\346\227\266\347\232\204\350\203\214\346\231\257\350\211\262 */\n"
+"    color: #ffffff;\n"
+"    border-left: 4px solid #ffffff; /* \345\267\246\344\276\247\351\253\230\344\272\256\346\235\241 */\n"
+"}"));
         QIcon icon1;
         icon1.addFile(QString::fromUtf8(":/Pic_icon/msg.svg"), QSize(), QIcon::Normal, QIcon::Off);
         InfoBtn->setIcon(icon1);
@@ -140,6 +150,11 @@ public:
         FriendBtn->setObjectName(QString::fromUtf8("FriendBtn"));
         FriendBtn->setMinimumSize(QSize(60, 60));
         FriendBtn->setMaximumSize(QSize(60, 60));
+        FriendBtn->setStyleSheet(QString::fromUtf8(" QPushButton:checked {\n"
+"    background-color: #2d5bff; /* \347\202\271\345\207\273/\351\200\211\344\270\255\346\227\266\347\232\204\350\203\214\346\231\257\350\211\262 */\n"
+"    color: #ffffff;\n"
+"    border-left: 4px solid #ffffff; /* \345\267\246\344\276\247\351\253\230\344\272\256\346\235\241 */\n"
+"}"));
         QIcon icon2;
         icon2.addFile(QString::fromUtf8(":/Pic_icon/friend.svg"), QSize(), QIcon::Normal, QIcon::Off);
         FriendBtn->setIcon(icon2);
@@ -147,16 +162,21 @@ public:
 
         verticalLayout->addWidget(FriendBtn);
 
-        pushButton = new QPushButton(SideBar);
-        pushButton->setObjectName(QString::fromUtf8("pushButton"));
-        pushButton->setMinimumSize(QSize(60, 60));
-        pushButton->setMaximumSize(QSize(60, 60));
+        FileBtn = new QPushButton(SideBar);
+        FileBtn->setObjectName(QString::fromUtf8("FileBtn"));
+        FileBtn->setMinimumSize(QSize(60, 60));
+        FileBtn->setMaximumSize(QSize(60, 60));
+        FileBtn->setStyleSheet(QString::fromUtf8(" QPushButton:checked {\n"
+"    background-color: #2d5bff; /* \347\202\271\345\207\273/\351\200\211\344\270\255\346\227\266\347\232\204\350\203\214\346\231\257\350\211\262 */\n"
+"    color: #ffffff;\n"
+"    border-left: 4px solid #ffffff; /* \345\267\246\344\276\247\351\253\230\344\272\256\346\235\241 */\n"
+"}"));
         QIcon icon3;
         icon3.addFile(QString::fromUtf8(":/Pic_icon/file.svg"), QSize(), QIcon::Normal, QIcon::Off);
-        pushButton->setIcon(icon3);
-        pushButton->setIconSize(QSize(30, 30));
+        FileBtn->setIcon(icon3);
+        FileBtn->setIconSize(QSize(30, 30));
 
-        verticalLayout->addWidget(pushButton);
+        verticalLayout->addWidget(FileBtn);
 
         verticalSpacer_3 = new QSpacerItem(20, 80, QSizePolicy::Minimum, QSizePolicy::Expanding);
 
@@ -167,7 +187,11 @@ public:
         SelfBtn->setMinimumSize(QSize(60, 60));
         SelfBtn->setMaximumSize(QSize(60, 60));
         SelfBtn->setBaseSize(QSize(0, 0));
-        SelfBtn->setStyleSheet(QString::fromUtf8(""));
+        SelfBtn->setStyleSheet(QString::fromUtf8(" QPushButton:checked {\n"
+"    background-color: #2d5bff; /* \347\202\271\345\207\273/\351\200\211\344\270\255\346\227\266\347\232\204\350\203\214\346\231\257\350\211\262 */\n"
+"    color: #ffffff;\n"
+"    border-left: 4px solid #ffffff; /* \345\267\246\344\276\247\351\253\230\344\272\256\346\235\241 */\n"
+"}"));
         QIcon icon4;
         icon4.addFile(QString::fromUtf8(":/Pic_icon/my.svg"), QSize(), QIcon::Normal, QIcon::Off);
         SelfBtn->setIcon(icon4);
@@ -190,7 +214,7 @@ public:
         DevBtn->setText(QString());
         InfoBtn->setText(QString());
         FriendBtn->setText(QString());
-        pushButton->setText(QString());
+        FileBtn->setText(QString());
         SelfBtn->setText(QString());
     } // retranslateUi
 

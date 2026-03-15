@@ -53,41 +53,29 @@
       <number>10</number>
      </property>
      <item>
-      <widget class="QLabel" name="Headpic">
+      <widget class="QPushButton" name="HeadPic">
        <property name="minimumSize">
         <size>
-         <width>55</width>
-         <height>55</height>
+         <width>60</width>
+         <height>60</height>
         </size>
        </property>
        <property name="maximumSize">
         <size>
-         <width>55</width>
-         <height>55</height>
+         <width>60</width>
+         <height>60</height>
         </size>
        </property>
-       <property name="sizeIncrement">
-        <size>
-         <width>0</width>
-         <height>0</height>
-        </size>
-       </property>
-       <property name="font">
-        <font>
-         <pointsize>13</pointsize>
-        </font>
+       <property name="styleSheet">
+        <string notr="true">/* 头像按钮（QPushButton#HeadPicBtn）：模拟圆形头像容器 */
+QPushButton#HeadPic {
+    border: 2px solid #3498DB; /* 蓝色边框强调头像区 */
+    border-radius: 30px;        /* 圆形边框，符合头像视觉习惯 */
+    padding: 2px;              /* 边框与内部头像的间距 */
+}</string>
        </property>
        <property name="text">
         <string/>
-       </property>
-       <property name="pixmap">
-        <pixmap resource="../pic.qrc">:/pic/default_head_pic.png</pixmap>
-       </property>
-       <property name="scaledContents">
-        <bool>true</bool>
-       </property>
-       <property name="alignment">
-        <set>Qt::AlignCenter</set>
        </property>
       </widget>
      </item>
@@ -229,8 +217,6 @@
    </item>
   </layout>
  </widget>
- <resources>
-  <include location="../pic.qrc"/>
- </resources>
+ <resources/>
  <connections/>
 </ui>

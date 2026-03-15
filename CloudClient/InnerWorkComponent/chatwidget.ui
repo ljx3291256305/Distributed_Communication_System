@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>467</width>
-    <height>488</height>
+    <width>462</width>
+    <height>555</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -70,52 +70,65 @@
        </widget>
       </item>
       <item>
-       <widget class="Line" name="line_2">
-        <property name="orientation">
-         <enum>Qt::Horizontal</enum>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="ChatView" name="ChatMid" native="true"/>
-      </item>
-      <item>
-       <widget class="Line" name="line">
-        <property name="orientation">
-         <enum>Qt::Horizontal</enum>
+       <widget class="ChatView" name="ChatMid" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>500</height>
+         </size>
         </property>
        </widget>
       </item>
       <item>
        <widget class="QWidget" name="ChatLow" native="true">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>225</height>
+         </size>
+        </property>
         <property name="maximumSize">
          <size>
           <width>16777215</width>
-          <height>200</height>
+          <height>325</height>
          </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QWidget#ChatLow {
+    /* 原有样式保留 */
+    border-top: 1px solid #E0E0E0;
+    background-color: #F5F5F5;
+    padding-top: 8px;
+
+    /* 新增：仅右下角圆角（关键） */
+    border-bottom-right-radius: 12px; /* 圆角半径，可根据需求调整（如8px/16px） */
+    
+    /* 可选：防止背景色溢出圆角（如果控件有子控件） */
+    background-clip: padding-box;
+}</string>
         </property>
         <layout class="QVBoxLayout" name="verticalLayout_4">
          <property name="spacing">
-          <number>0</number>
+          <number>5</number>
          </property>
          <property name="leftMargin">
           <number>0</number>
          </property>
          <property name="topMargin">
-          <number>0</number>
+          <number>2</number>
          </property>
          <property name="rightMargin">
           <number>10</number>
          </property>
          <property name="bottomMargin">
-          <number>6</number>
+          <number>20</number>
          </property>
          <item>
           <widget class="QWidget" name="ChatLowTop" native="true">
            <property name="minimumSize">
             <size>
              <width>0</width>
-             <height>25</height>
+             <height>45</height>
             </size>
            </property>
            <property name="maximumSize">
@@ -124,10 +137,182 @@
              <height>45</height>
             </size>
            </property>
+           <layout class="QHBoxLayout" name="horizontalLayout_2">
+            <property name="spacing">
+             <number>7</number>
+            </property>
+            <property name="leftMargin">
+             <number>9</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>9</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QPushButton" name="emojBtn">
+              <property name="minimumSize">
+               <size>
+                <width>38</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>38</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QPushButton {
+            /* 默认态 */
+            background-color: transparent; /* 透明背景 */
+            border: none; /* 无边框 */
+            border-radius: 18px; /* 圆形按钮（宽高36则半径18） */
+        }
+        QPushButton:hover {
+            /* 悬浮态：浅灰色背景 */
+            background-color: rgba(230, 230, 230, 0.8);
+        }
+        QPushButton:pressed {
+            /* 按下态：深灰色背景 */
+            background-color: rgba(200, 200, 200, 0.8);
+        }
+        QPushButton:disabled {
+            /* 禁用态：半透明图标 */
+            opacity: 0.5;
+        }</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="icon">
+               <iconset resource="../pic.qrc">
+                <normaloff>:/Pic_icon/emoji.svg</normaloff>:/Pic_icon/emoji.svg</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>35</width>
+                <height>35</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QPushButton" name="fileBtn">
+              <property name="minimumSize">
+               <size>
+                <width>38</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>38</width>
+                <height>38</height>
+               </size>
+              </property>
+              <property name="styleSheet">
+               <string notr="true">QPushButton {
+            /* 默认态 */
+            background-color: transparent; /* 透明背景 */
+            border: none; /* 无边框 */
+            border-radius: 18px; /* 圆形按钮（宽高36则半径18） */
+        }
+        QPushButton:hover {
+            /* 悬浮态：浅灰色背景 */
+            background-color: rgba(230, 230, 230, 0.8);
+        }
+        QPushButton:pressed {
+            /* 按下态：深灰色背景 */
+            background-color: rgba(200, 200, 200, 0.8);
+        }
+        QPushButton:disabled {
+            /* 禁用态：半透明图标 */
+            opacity: 0.5;
+        }</string>
+              </property>
+              <property name="text">
+               <string/>
+              </property>
+              <property name="icon">
+               <iconset resource="../pic.qrc">
+                <normaloff>:/Pic_icon/chat_file.svg</normaloff>:/Pic_icon/chat_file.svg</iconset>
+              </property>
+              <property name="iconSize">
+               <size>
+                <width>24</width>
+                <height>24</height>
+               </size>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <spacer name="horizontalSpacer">
+              <property name="orientation">
+               <enum>Qt::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>341</width>
+                <height>20</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+           </layout>
           </widget>
          </item>
          <item>
-          <widget class="QTextEdit" name="ChatEdit"/>
+          <widget class="QTextEdit" name="ChatEdit">
+           <property name="styleSheet">
+            <string notr="true"> QTextEdit#ChatEdit {
+            /* 浅灰背景，接近 QQ 的输入框背景 */
+            background-color: #F5F5F5;
+            /* 圆角（QQ 输入框圆角约 6px） */
+            border-radius: 6px;
+            /* 细边框，默认浅灰色（失焦状态） */
+            border: 1px solid #E0E0E0;
+            /* 内边距，让文字与边框有间距 */
+            padding: 8px 10px;
+            /* 字体大小，匹配 QQ 聊天字体 */
+            font-size: 14px;
+            /* 光标颜色（QQ 光标为蓝色） */
+            caret-color: #2196F3;
+            /* 选中文字背景色 */
+            selection-background-color: #E3F2FD;
+        }
+
+        /* 鼠标悬浮状态（背景略深） */
+        QTextEdit#ChatEdit:hover {
+            border: 1px solid #CCCCCC;
+            background-color: #F5F5F5;
+        }
+
+        /* 聚焦状态（边框高亮，QQ 聚焦时的蓝色边框） */
+        QTextEdit#ChatEdit:focus {
+            border: 1px solid #2196F3;
+            outline: none; /* 去掉默认的聚焦外框 */
+        }
+
+        /* 禁用状态（灰化） */
+        QTextEdit#ChatEdit:disabled {
+            background-color: #F9F9F9;
+            border: 1px solid #F0F0F0;
+            color: #999999;
+        }
+
+        /* 占位提示文字样式（Qt 5.2+ 支持） */
+        QTextEdit#ChatEdit QPlaceholderText {
+            color: #999999;
+            font-size: 14px;
+        }</string>
+           </property>
+          </widget>
          </item>
          <item>
           <layout class="QHBoxLayout" name="horizontalLayout_3">
@@ -146,6 +331,31 @@
            </item>
            <item>
             <widget class="QPushButton" name="ChatSendBtn">
+             <property name="minimumSize">
+              <size>
+               <width>96</width>
+               <height>35</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">QPushButton#ChatSendBtn {
+        background-color: #2196F3; /* 主蓝色，与示例一致 */
+        color: #FFFFFF;           /* 白色文字 */
+        border: none;             /* 去掉默认边框 */
+        border-radius: 10px;      /* 圆角半径，根据按钮高度调整（示例约为高度的一半） */
+        padding: 8px 16px;        /* 内边距，控制按钮大小 */
+    }
+
+    /* 鼠标悬浮状态 */
+    QPushButton#ChatSendBtn:hover {
+        background-color: #1976D2; /* 稍深的蓝色，增强交互反馈 */
+    }
+
+    /* 鼠标按下状态 */
+    QPushButton#ChatSendBtn:pressed {
+        background-color: #1565C0; /* 更深的蓝色，模拟按下效果 */
+    }</string>
+             </property>
              <property name="text">
               <string>发送</string>
              </property>
@@ -175,6 +385,8 @@
    <container>1</container>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="../pic.qrc"/>
+ </resources>
  <connections/>
 </ui>

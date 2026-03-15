@@ -44,7 +44,7 @@ typedef struct PDU {
     char caData[128];
     char tagInfo[128];
     myuint MsgLength;
-    int msgData[];
+    int  msgData[];
 }PDU;
 PDU* get_PDU(myuint size);
 #endif // PROTOCOL_H

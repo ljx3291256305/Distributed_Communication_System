@@ -14,5 +14,7 @@
         <file>Pic_icon/qq.svg</file>
         <file>Pic_icon/friendMgr.svg</file>
         <file>Pic_icon/rightarrow.svg</file>
+        <file>Pic_icon/chat_file.svg</file>
+        <file>Pic_icon/emoji.svg</file>
     </qresource>
 </RCC>

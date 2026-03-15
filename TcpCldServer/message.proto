@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+package message;
+service DistService{
+	rpc do_test (testReq) returns (testResp){}
+	rpc transmitInfo (transmitInfoReq) returns (transmitInfoResp){}
+}
+/// heart beat bag
+message testReq{
+	string say=1;
+}
+
+message testResp{	
+	string Ack=1;
+}
+
+/// friend infomation
+message transmitInfoReq{
+	string op_adr=1;
+	string self_adr=2;
+	string sendId=3;
+	string recvId=4;
+	string info=5;
+}
+
+message transmitInfoResp{
+	int32 Err=1;
+	string ErrMsg=2;
+}

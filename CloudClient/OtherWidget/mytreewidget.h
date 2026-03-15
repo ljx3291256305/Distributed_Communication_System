@@ -43,7 +43,7 @@ private:
     void setCategoryItem(int num,QString label);
     void linkTcp();
 public:
-    void setFriendItem(QString HeadPic,QString id,QString Name,int Div);
+    void setFriendItem(QString id,QString Name,int Div);
     void setCategoryFile(QString file,int Type);
 
 public slots:

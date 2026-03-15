@@ -69,6 +69,36 @@
     <ClCompile Include="SeviceFactory.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="ExIO_ConfMgr.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="mysqlConPool.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="distServiceImpl.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="GrpcClient.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="GrpcServer.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="GrpcStubConPool.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="LoopTimer.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="message.grpc.pb.cc">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="message.pb.cc">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="UserManager.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Global.h">
@@ -128,5 +158,42 @@
     <ClInclude Include="SeviceFactory.h">
       <Filter>头文件</Filter>
     </ClInclude>
+    <ClInclude Include="MacroDef.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="ExIO_ConfMgr.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="mysqlConPool.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="distServiceImpl.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="GrpcClient.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="GrpcServer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="GrpcStubConPool.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="LoopTimer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="message.grpc.pb.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="message.pb.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="UserManager.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="External_IO.json" />
+    <None Include="message.proto" />
   </ItemGroup>
 </Project>

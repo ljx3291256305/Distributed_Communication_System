@@ -24,15 +24,17 @@ public:
 
     QTcpSocket& getUserTcp();
 
-    // bool Do_Connect();
+    // bool Do_Connet();
 public slots:
-    void Justify(QJsonObject JustifyData);
-
     void SendMsgs(myuint Type,QJsonObject Info);
 
     void RecvMsg();
 
     void Slot_sendMsg(myuint Mod ,myuint Type,QJsonObject Info);
+
+    void slotConnect();
+
+    void SlotForAttach();
 
     //void SendAddFriendRespondMsg(QString TagUser,long long Status);
 signals:
@@ -40,11 +42,13 @@ signals:
 
     void Sig_SendMsg(myuint Mod ,myuint Type,QJsonObject Info);
 
+    void tcpToAttach();
+signals:
+
+
 private slots:
 
 
-private:
-    void SlotForHttpClient();
 private:
     QString ServerIp;
 

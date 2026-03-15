@@ -4,7 +4,6 @@
 #include <QMenu>
 #include <Core/selfinfomgr.h>
 #include "Core/tcpclient.h"
-#include "Core/innerdynamicinfo.h"
 MonItemWidget::MonItemWidget(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::MonItemWidget)

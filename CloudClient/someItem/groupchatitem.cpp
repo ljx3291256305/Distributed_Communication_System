@@ -2,6 +2,7 @@
 #include "ui_groupchatitem.h"
 #include <QStyleOption>
 #include <QDebug>
+#include "Core/selfinfomgr.h"
 GroupChatItem::GroupChatItem(QWidget* parent) :
     QWidget(parent),
     ui(new Ui::GroupChatItem)
@@ -38,12 +39,14 @@ QString GroupChatItem::name()
     return ui->name->text();
 }
 
-void GroupChatItem::set_info(GroupChatItem::TYPE type, QString id, QString name, QString head_pic)
+void GroupChatItem::set_info(GroupChatItem::TYPE type, QString id, QString name)
 {
     ui->name->setText(name);
     this->type=type;
     obj_id=id;
-    ui->head_pic->setText(head_pic);
+    QIcon btnIcon(SelfInfoMgr::GetInstance()->get_FriHeadpicTrial(id));
+    ui->HeadPic->setIcon(btnIcon);
+    ui->HeadPic->setIconSize(QSize(60, 60));
 }
 
 void GroupChatItem::new_info_coming(QString name, QString text)

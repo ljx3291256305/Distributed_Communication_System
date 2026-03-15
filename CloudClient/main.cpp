@@ -31,6 +31,7 @@ int main(int argc, char *argv[])
     QApplication a(argc, argv);
 
     MqttMsgDispatcher::GetInstance();
+    qRegisterMetaType<myuint>("myuint");
     Widget w;
     w.show();
     return a.exec();

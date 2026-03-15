@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1336</width>
-    <height>1087</height>
+    <width>1421</width>
+    <height>1127</height>
    </rect>
   </property>
   <property name="minimumSize">
@@ -33,16 +33,16 @@
     <number>0</number>
    </property>
    <property name="leftMargin">
-    <number>0</number>
+    <number>10</number>
    </property>
    <property name="topMargin">
-    <number>0</number>
+    <number>10</number>
    </property>
    <property name="rightMargin">
-    <number>0</number>
+    <number>10</number>
    </property>
    <property name="bottomMargin">
-    <number>0</number>
+    <number>10</number>
    </property>
    <item>
     <widget class="QWidget" name="titlewidget" native="true">
@@ -50,7 +50,7 @@
       <string notr="true">#titlewidget
 {
 	background-color: transparent;
-	border-radius: 13px;
+	border-radius: 10px;
 	border: 2px solid rgb(85, 170, 255); /* 2px宽的浅灰色实线边框 */
 	padding: 1px;
 }</string>
@@ -130,14 +130,14 @@
          <widget class="QPushButton" name="HeadPicBtn">
           <property name="minimumSize">
            <size>
-            <width>65</width>
-            <height>65</height>
+            <width>60</width>
+            <height>60</height>
            </size>
           </property>
           <property name="maximumSize">
            <size>
-            <width>65</width>
-            <height>65</height>
+            <width>60</width>
+            <height>60</height>
            </size>
           </property>
           <property name="layoutDirection">
@@ -152,7 +152,7 @@ QPushButton#HeadPicBtn {
 }</string>
           </property>
           <property name="text">
-           <string>头像</string>
+           <string/>
           </property>
          </widget>
         </item>
@@ -174,7 +174,7 @@ QPushButton#HeadPicBtn {
           <property name="minimumSize">
            <size>
             <width>0</width>
-            <height>30</height>
+            <height>70</height>
            </size>
           </property>
           <property name="font">

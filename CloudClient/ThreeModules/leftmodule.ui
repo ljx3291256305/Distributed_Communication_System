@@ -146,6 +146,13 @@ QLabel#UserName {
           <pointsize>-1</pointsize>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true"> QPushButton:checked {
+    background-color: #2d5bff; /* 点击/选中时的背景色 */
+    color: #ffffff;
+    border-left: 4px solid #ffffff; /* 左侧高亮条 */
+}</string>
+        </property>
         <property name="text">
          <string/>
         </property>
@@ -182,6 +189,13 @@ QLabel#UserName {
           <bold>false</bold>
          </font>
         </property>
+        <property name="styleSheet">
+         <string notr="true"> QPushButton:checked {
+    background-color: #2d5bff; /* 点击/选中时的背景色 */
+    color: #ffffff;
+    border-left: 4px solid #ffffff; /* 左侧高亮条 */
+}</string>
+        </property>
         <property name="text">
          <string/>
         </property>
@@ -211,6 +225,13 @@ QLabel#UserName {
           <height>60</height>
          </size>
         </property>
+        <property name="styleSheet">
+         <string notr="true"> QPushButton:checked {
+    background-color: #2d5bff; /* 点击/选中时的背景色 */
+    color: #ffffff;
+    border-left: 4px solid #ffffff; /* 左侧高亮条 */
+}</string>
+        </property>
         <property name="text">
          <string/>
         </property>
@@ -227,7 +248,7 @@ QLabel#UserName {
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="pushButton">
+       <widget class="QPushButton" name="FileBtn">
         <property name="minimumSize">
          <size>
           <width>60</width>
@@ -239,6 +260,13 @@ QLabel#UserName {
           <width>60</width>
           <height>60</height>
          </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true"> QPushButton:checked {
+    background-color: #2d5bff; /* 点击/选中时的背景色 */
+    color: #ffffff;
+    border-left: 4px solid #ffffff; /* 左侧高亮条 */
+}</string>
         </property>
         <property name="text">
          <string/>
@@ -289,7 +317,11 @@ QLabel#UserName {
          </size>
         </property>
         <property name="styleSheet">
-         <string notr="true"/>
+         <string notr="true"> QPushButton:checked {
+    background-color: #2d5bff; /* 点击/选中时的背景色 */
+    color: #ffffff;
+    border-left: 4px solid #ffffff; /* 左侧高亮条 */
+}</string>
         </property>
         <property name="text">
          <string/>
