@@ -15,9 +15,7 @@ x86/
 *.pdb
 *.ilk
 *.obj
-*.lib
 *.exe
-*.dll
 *.exp
 *.idb
 *.ipdb
