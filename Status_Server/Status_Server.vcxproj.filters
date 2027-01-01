@@ -51,6 +51,12 @@
     <ClCompile Include="LoopTimer.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
+    <ClCompile Include="RedisConPool.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="redismgr.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="message.proto">
@@ -96,6 +102,12 @@
       <Filter>头文件</Filter>
     </ClInclude>
     <ClInclude Include="LoopTimer.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="RedisConPool.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="redismgr.h">
       <Filter>头文件</Filter>
     </ClInclude>
   </ItemGroup>

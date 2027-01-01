@@ -21,6 +21,7 @@ public:
 	~RedisMgr();
 	void connect(std::string ip, int port ,std::string pwd="123456");
 	REDIS_INFO Set(const std::string & key, const std::string & value,int timout);
+
 #if 0
 	void GetDel(const std::string& key, std::string & value);
 #endif
@@ -32,6 +33,15 @@ private:
 	int stop_;
 	int pool_status;
 	void eventLoop();
+private://分布式锁
+	/// <summary>
+	/// 
+	/// </summary>
+	/// <param name="lockName">锁名</param>
+	/// <param name="gainValue">求锁时间</param>
+	/// <param name="timeout">锁的超时时间</param>
+	std::string acquireLock(std::string lockName, int gainValue, int timeout);
+	bool releaseLock(std::string lockName, std::string identifier);
 };
 
 template<typename Fuc, typename ...Args>

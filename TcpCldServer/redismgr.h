@@ -38,6 +38,9 @@ private:
     std::string ip;
     int port;
     std::string pwd;
+private://·Ö²¼Ê½Ëø
+    std::string acquireLock(std::string lockName, int gainValue = 5, int timeout = 3);
+    bool releaseLock(std::string lockName, std::string identifier);
 };
 template<typename Fuc, typename ...Args>
 inline auto RedisMgr::push_redis_task(Fuc&& fuc, Args && ...args) -> std::future<typename std::invoke_result<Fuc, Args ...>::type>
@@ -53,6 +56,7 @@ inline auto RedisMgr::push_redis_task(Fuc&& fuc, Args && ...args) -> std::future
     }
     task_cv.notify_one();
     return res;
+
 }
 #endif // REDISMGR_H
 

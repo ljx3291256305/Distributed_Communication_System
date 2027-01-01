@@ -136,6 +136,8 @@
     <ClCompile Include="message.grpc.pb.cc" />
     <ClCompile Include="message.pb.cc" />
     <ClCompile Include="ParseTool.cpp" />
+    <ClCompile Include="RedisConPool.cpp" />
+    <ClCompile Include="redismgr.cpp" />
     <ClCompile Include="Status_Server.cpp" />
     <ClCompile Include="UserStatusMgr.cpp" />
   </ItemGroup>
@@ -155,6 +157,8 @@
     <ClInclude Include="message.grpc.pb.h" />
     <ClInclude Include="message.pb.h" />
     <ClInclude Include="ParseTool.h" />
+    <ClInclude Include="RedisConPool.h" />
+    <ClInclude Include="redismgr.h" />
     <ClInclude Include="Singleton.h" />
     <ClInclude Include="UserStatusMgr.h" />
   </ItemGroup>

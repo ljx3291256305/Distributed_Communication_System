@@ -6,6 +6,16 @@
 
 #### REDIS
 
+**Lua脚本**
+
+~~~bash
+redis.call(【指令】,【参数】)## 让 Redis执行【指令】参数为【参数】
+{KETS[i],ARGV[i]} : 键和值对应Redis 中的key，value
+EVAL "A" i "B" "C" ... # 脚本执行"A"为脚本文，i为i个kv对，B-C=key-value
+~~~
+
+
+
 #### GRPC
 
 ##### 使用指南
